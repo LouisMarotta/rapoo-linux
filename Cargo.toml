@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     "crates/rapoo-core",
     "crates/rapoo-hidraw",
+    "crates/rapoo-battery",
     "crates/rapoo-cli",
     "crates/rapoo-app",
 ]

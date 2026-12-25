@@ -29,6 +29,7 @@ rapoo-linux/
 │   │       ├── demo.rs       DemoDevice + validation
 │   │       └── error.rs      Error/Result
 │   ├── rapoo-hidraw/         Linux hidapi/hidraw backend + session logic
+│   ├── rapoo-battery/        UPower battery bridge (virtual HID via /dev/uhid)
 │   ├── rapoo-cli/            `rapoo` binary (clap + shell REPL)
 │   └── rapoo-app/            `rapoo-hub` binary (egui/eframe)
 │       └── src/
@@ -178,6 +179,20 @@ Implemented for `VT_nrf54L` mice with safety rails:
    app never installs them or runs as root.
 7. Remaining work: background I/O worker (current reads/writes are synchronous
    with short timeouts), more drivers, button/lighting codecs, rollback UI.
+
+## 6b. UPower battery bridge (`rapoo-battery`)
+
+Vanilla GNOME/KDE only display peripheral batteries present in UPower, which
+only enumerates kernel `power_supply` devices (and BlueZ batteries). The
+`rapoo-battery` daemon opens the supported hidraw interface read-only, listens
+for input report `0x07`, and creates a virtual HID device via `/dev/uhid` with
+the standard Battery Strength usage (Generic Device Controls `0x06:0x20`) plus
+a harmless Mute key so `hid-input` creates an input node. The kernel exposes
+`/sys/class/power_supply/hid-rapoo-linux-battery-battery-1`; a udev rule tags
+the virtual input node as a mouse (`ID_INPUT_MOUSE=1`) so UPower reports type
+`mouse`. A sandboxed systemd service (root only for `/dev/uhid` + hidraw)
+runs it; `install`/`uninstall` manage the binary, unit and rule. It never
+writes to the mouse.
 
 ## 7. Testing strategy
 

@@ -88,6 +88,34 @@ The downloaded images are not stored in this repository.
 - Force demo mode with `cargo run -p rapoo-app -- --demo` or
   `RAPOO_BACKEND=mock`.
 
+## Battery in GNOME/KDE (UPower)
+
+KDE's Power & Battery widget / Info Center and GNOME Settings → Power → Devices
+read peripheral batteries from UPower. Rapoo's vendor report `0x07` is not
+visible to UPower, so `rapoo-battery` reads it (read-only) and republishes it
+through a virtual HID Battery Strength device via `/dev/uhid`. The kernel
+creates a `power_supply` device and UPower lists it as a mouse battery.
+
+```bash
+# read current battery once (no root)
+rapoo-battery status
+
+# install binary, sandboxed systemd service and udev rule (root)
+sudo target/release/rapoo-battery install
+
+# check
+upower -d | grep -A 12 "Rapoo"
+systemctl status rapoo-battery
+
+# remove everything again
+sudo rapoo-battery uninstall
+```
+
+`upower -d` should list `Rapoo VT2` as type `mouse`. KDE shows it in the Power
+& Battery widget / Info Center → Energy. GNOME shows it in Settings → Power →
+Devices (the GNOME top bar needs an extension to show peripheral batteries).
+The daemon only reads report `0x07`; it never changes mouse settings.
+
 ## Safety
 
 - Read-only startup; no settings are changed on the fly. Writes happen only

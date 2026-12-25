@@ -48,6 +48,18 @@
 - Rust project AGENTS.md guide:
   <https://setupkit.app/guides/agents-md-rust>
 
+## UPower / desktop battery integration
+
+- UPower Device D-Bus API: <https://upower.freedesktop.org/docs/Device.html>
+- GNOME help — check battery status (Power → Devices):
+  <https://help.gnome.org/gnome-help/power-status.html>
+- KDE bug showing a UPower mouse battery in the Power & Battery widget:
+  <https://bugs.kde.org/show_bug.cgi?id=517685>
+- Reference userspace `/dev/uhid` battery bridge:
+  <https://github.com/arkady-emelyanov/basilisk-battery>
+- GNOME extension reading UPower peripherals:
+  <https://github.com/vchlum/wireless-hid>
+
 ## Linux HID / GUI
 
 - Linux kernel hidraw documentation:

@@ -1984,6 +1984,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rapoo-battery"
+version = "0.1.0"
+dependencies = [
+ "rapoo-core",
+ "rapoo-hidraw",
+]
+
+[[package]]
 name = "rapoo-cli"
 version = "0.1.0"
 dependencies = [

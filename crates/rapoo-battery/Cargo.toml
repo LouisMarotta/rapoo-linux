@@ -1,0 +1,19 @@
+[package]
+name = "rapoo-battery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Read-only Rapoo battery bridge for UPower via a virtual HID battery"
+
+[[bin]]
+name = "rapoo-battery"
+path = "src/main.rs"
+
+[dependencies]
+rapoo-core.workspace = true
+rapoo-hidraw.workspace = true
+
+[lints]
+workspace = true

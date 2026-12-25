@@ -16,6 +16,7 @@ Rust workspace (edition 2024, MSRV 1.95 — required by eframe 0.38):
 | --- | --- |
 | `crates/rapoo-core` | Shared library: protocol codecs, register map/operations, device catalog, domain model, validation, transport trait, in-memory demo backend. No OS/GUI/network deps. |
 | `crates/rapoo-hidraw` | Linux `hidraw` backend (hidapi, pure-Rust native backend), enumeration without opening, read snapshot, explicit validated writes with read-back, JSON backups. |
+| `crates/rapoo-battery` | `rapoo-battery` daemon: reads input report `0x07` read-only and republishes battery via `/dev/uhid` as a standard HID Battery Strength device for UPower (GNOME/KDE). Also `status`, `install`, `uninstall`. |
 | `crates/rapoo-cli` | `rapoo` CLI, JSON output, offline protocol tools, `rapoo shell` interactive shell. |
 | `crates/rapoo-app` | `rapoo-hub` native desktop shell (egui/eframe, glow renderer, no webview). |
 
@@ -87,6 +88,7 @@ cargo run -p rapoo-app -- --demo --page settings --theme dark
 # User-only real-device checks (do not run as an agent)
 # cargo run -p rapoo-cli -- devices     # enumerate, no open
 # cargo run -p rapoo-cli -- read        # open first supported device read-only
+# cargo run -p rapoo-battery -- status  # read report 0x07 once (no root)
 ```
 
 Headless UI screenshot (developer check; never touches HID):
@@ -115,9 +117,13 @@ Dependency direction is strict: `rapoo-cli` and `rapoo-app` depend on
 - `rapoo-core/src/protocol/registers.rs` + `operations.rs` — `VT_nrf54L`
   profile register map, polling/DPI codecs, legacy request client, telemetry
   parsing.
-- `rapoo-hidraw` — hidapi Linux-native backend, sysfs/udev enumeration,
-  read-only snapshot, explicit `apply_changes` with per-write read-back,
-  backups. Real hardware tests are forbidden; use replay tests only.
+- `rapoo-hidraw` — hidapi Linux-native backend, report-descriptor collection
+  matching, read-only snapshot, explicit `apply_changes` with per-write
+  read-back, backups. Real hardware tests are forbidden; use replay tests only.
+- `rapoo-battery` — UPower bridge: reads report `0x07` only and creates a
+  virtual HID Battery Strength device via `/dev/uhid` (systemd service +
+  udev rule under `packaging/`). Never writes to the mouse; unit tests only
+  cover descriptor/event byte layouts.
 - `rapoo-core/src/catalog.rs` + `data/catalog.json` — embedded metadata for 108
   manifests extracted from the official bundle (86 flagged global), including
   `assets_dir`, `colors`, `current_color` and `layout_image`. Do not add

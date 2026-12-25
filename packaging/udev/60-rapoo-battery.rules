@@ -1,0 +1,3 @@
+# Tag the virtual Rapoo battery's input node as a mouse so UPower shows a mouse
+# battery. Only inputN is tagged (not eventN), so libinput ignores the device.
+SUBSYSTEM=="input", KERNEL=="input*", ATTR{uniq}=="rapoo-linux-battery", ENV{ID_INPUT_MOUSE}="1"

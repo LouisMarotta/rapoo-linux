@@ -112,6 +112,18 @@ Adversaries / failure modes:
 - No vendor firmware or minified JS is redistributed; only metadata extracted
   for interoperability.
 
+## 6b. UPower battery bridge
+
+`rapoo-battery` is a read-only helper: it opens the hidraw interface only to
+read input report `0x07`, never sends output/feature reports. It creates a
+virtual HID battery via `/dev/uhid`, which is root-only because any writer
+could create fake input devices. The installed systemd unit is sandboxed
+(`DevicePolicy=closed`, only `/dev/uhid` and `char-hidraw`, no capabilities,
+no network, no home access, `ProtectSystem=strict`, `NoNewPrivileges=yes`).
+The udev rule tags only the virtual `inputN` node as a mouse, not `eventN`,
+so libinput does not see a pointer. `sudo rapoo-battery uninstall` removes the
+service, rule and binary.
+
 ## 7. Reporting
 
 This is an unofficial project. For security issues in this code, open a private
