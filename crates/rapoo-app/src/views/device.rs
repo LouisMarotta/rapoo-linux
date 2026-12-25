@@ -110,7 +110,24 @@ fn sidebar(
             ui.label(RichText::new(battery_text).size(12.0).color(p.muted));
         });
         ui.add_space(8.0);
-        widgets::progress_bar(ui, p, f32::from(snapshot.battery) / 100.0, p.good);
+        let charging = snapshot.charging;
+        ui.horizontal(|ui| {
+            let gap = ui.spacing().item_spacing.x;
+            let icon_width = if charging { 16.0 } else { 0.0 };
+            let width = if charging {
+                (ui.available_width() - icon_width - gap).max(40.0)
+            } else {
+                ui.available_width()
+            };
+            let color = if charging { p.accent } else { p.good };
+            widgets::progress_bar_sized(ui, p, width, f32::from(snapshot.battery) / 100.0, color);
+            if charging {
+                let (rect, response) =
+                    ui.allocate_exact_size(vec2(icon_width, 16.0), Sense::hover());
+                widgets::draw_icon(ui.painter(), rect, Icon::Bolt, p.accent, 1.6);
+                response.on_hover_text("Charging");
+            }
+        });
         ui.add_space(10.0);
         widgets::divider(ui, p);
         ui.add_space(6.0);

@@ -350,9 +350,9 @@ pub fn slider_row(
     slider(ui, p, value, range, step)
 }
 
-/// Horizontal progress bar.
-pub fn progress_bar(ui: &mut Ui, p: &Palette, fraction: f32, color: Color32) {
-    let width = ui.available_width();
+/// Horizontal progress bar with a fixed width.
+pub fn progress_bar_sized(ui: &mut Ui, p: &Palette, width: f32, fraction: f32, color: Color32) {
+    let width = width.max(1.0);
     let (rect, _) = ui.allocate_exact_size(vec2(width, 6.0), Sense::hover());
     let painter = ui.painter();
     painter.rect_filled(rect, 3.0, p.track);
