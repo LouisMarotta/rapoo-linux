@@ -158,5 +158,5 @@ a host service.
 
 ## License / disclaimer
 
-MIT OR Apache-2.0. This is an unofficial community project, not affiliated with
+MIT. This is an unofficial community project, not affiliated with
 or endorsed by Rapoo. Product names are used only for interoperability.
