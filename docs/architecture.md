@@ -186,8 +186,10 @@ Vanilla GNOME/KDE only display peripheral batteries present in UPower, which
 only enumerates kernel `power_supply` devices (and BlueZ batteries). The
 `rapoo-battery` daemon opens the supported hidraw interface read-only, listens
 for input report `0x07`, and creates a virtual HID device via `/dev/uhid` with
-the standard Battery Strength usage (Generic Device Controls `0x06:0x20`) plus
-a harmless Mute key so `hid-input` creates an input node. The kernel exposes
+the standard Battery Strength usage (Generic Device Controls `0x06:0x20`), the
+Battery System Charging usage (`0x85:0x44`) and a harmless Mute key so
+`hid-input` creates an input node. Battery percentage and charging state from
+the vendor report are forwarded together. The kernel exposes
 `/sys/class/power_supply/hid-rapoo-linux-battery-battery-1`; a udev rule tags
 the virtual input node as a mouse (`ID_INPUT_MOUSE=1`) so UPower reports type
 `mouse`. A sandboxed systemd service (root only for `/dev/uhid` + hidraw)

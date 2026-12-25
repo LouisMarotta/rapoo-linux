@@ -92,8 +92,9 @@ The downloaded images are not stored in this repository.
 
 KDE's Power & Battery widget / Info Center and GNOME Settings → Power → Devices
 read peripheral batteries from UPower. Rapoo's vendor report `0x07` is not
-visible to UPower, so `rapoo-battery` reads it (read-only) and republishes it
-through a virtual HID Battery Strength device via `/dev/uhid`. The kernel
+visible to UPower, so `rapoo-battery` reads it (read-only) and republishes the
+percentage and charging state through a virtual HID Battery Strength + Battery
+System Charging device via `/dev/uhid`. The kernel
 creates a `power_supply` device and UPower lists it as a mouse battery.
 
 ```bash
@@ -111,8 +112,8 @@ systemctl status rapoo-battery
 sudo rapoo-battery uninstall
 ```
 
-`upower -d` should list `Rapoo VT2` as type `mouse`. KDE shows it in the Power
-& Battery widget / Info Center → Energy. GNOME shows it in Settings → Power →
+`upower -d` should list `Rapoo VT2` as type `mouse`, with `state: charging`
+while plugged in. KDE shows it in the Power & Battery widget / Info Center → Energy. GNOME shows it in Settings → Power →
 Devices (the GNOME top bar needs an extension to show peripheral batteries).
 The daemon only reads report `0x07`; it never changes mouse settings.
 

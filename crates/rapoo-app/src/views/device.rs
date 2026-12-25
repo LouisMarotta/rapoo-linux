@@ -29,10 +29,12 @@ pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action
     ui.horizontal_top(|ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
         widgets::column(ui, sidebar_w, |ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
             sidebar(ui, p, state, snapshot, actions);
         });
         ui.add_space(24.0);
         widgets::column(ui, main_w, |ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
             status_bar(ui, p, state, actions);
             match state.tab {
                 DeviceTab::Dpi => tab_dpi(ui, p, snapshot, actions),
@@ -325,6 +327,7 @@ fn tab_buttons(
         });
         ui.add_space(16.0);
         widgets::column(ui, right_w, |ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
             widgets::card(ui, p, |ui| {
                 if let Some(binding) = binding {
                     ui.label(

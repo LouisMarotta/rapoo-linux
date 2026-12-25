@@ -1,8 +1,8 @@
 //! Virtual HID battery device via `/dev/uhid` (safe byte-buffer encoding).
 //!
-//! The virtual device exposes a standard HID Battery Strength usage. The
-//! kernel's `hid-input` turns it into a `power_supply` device, which UPower
-//! picks up like a Bluetooth mouse battery.
+//! The virtual device exposes a standard HID Battery Strength and Charging
+//! usage. The kernel's `hid-input` turns it into a `power_supply` device, which
+//! UPower picks up like a Bluetooth mouse battery.
 
 use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
@@ -20,8 +20,9 @@ const BUS_VIRTUAL: u16 = 0x06;
 const REPORT_ID: u8 = 0x01;
 const EIO: u16 = 5;
 
-/// Report descriptor: Battery Strength (Generic Device Controls 0x06:0x20)
-/// plus a harmless, never-pressed Mute key so `hid-input` creates an input node.
+/// Report descriptor: Battery Strength (Generic Device Controls 0x06:0x20),
+/// Battery System Charging (0x85:0x44) plus a harmless, never-pressed Mute key
+/// so `hid-input` creates an input node.
 #[rustfmt::skip]
 pub const DESCRIPTOR: &[u8] = &[
     0x05, 0x0c,       // Usage Page (Consumer)
@@ -35,12 +36,19 @@ pub const DESCRIPTOR: &[u8] = &[
     0x75, 0x08,       //   Report Size (8)
     0x95, 0x01,       //   Report Count (1)
     0x81, 0x02,       //   Input (Data,Var,Abs)
+    0x05, 0x85,       //   Usage Page (Battery System)
+    0x09, 0x44,       //   Usage (Charging)
+    0x15, 0x00,       //   Logical Minimum (0)
+    0x25, 0x01,       //   Logical Maximum (1)
+    0x75, 0x01,       //   Report Size (1)
+    0x95, 0x01,       //   Report Count (1)
+    0x81, 0x02,       //   Input (Data,Var,Abs)
     0x05, 0x0c,       //   Usage Page (Consumer)
     0x09, 0xe2,       //   Usage (Mute)
     0x25, 0x01,       //   Logical Maximum (1)
     0x75, 0x01,       //   Report Size (1)
     0x81, 0x02,       //   Input (Data,Var,Abs)
-    0x75, 0x07,       //   Report Size (7)
+    0x75, 0x06,       //   Report Size (6)
     0x81, 0x03,       //   Input (Const) padding
     0xc0,             // End Collection
 ];
@@ -74,15 +82,16 @@ pub fn create_event(name: &str, uniq: &str, vendor: u32, product: u32) -> Vec<u8
     event
 }
 
-/// Build a `UHID_INPUT2` event with `[report_id, percent, 0]`.
-pub fn input_event(percent: u8) -> Vec<u8> {
+/// Build a `UHID_INPUT2` event with `[report_id, percent, flags]`.
+/// `flags` bit 0 is Charging, bit 1 is the never-pressed Mute key.
+pub fn input_event(percent: u8, charging: bool) -> Vec<u8> {
     let percent = percent.min(100);
     let mut event = vec![0u8; 4 + 2 + 3];
     put_u32(&mut event[0..4], UHID_INPUT2);
     put_u16(&mut event[4..6], 3);
     event[6] = REPORT_ID;
     event[7] = percent;
-    event[8] = 0;
+    event[8] = u8::from(charging);
     event
 }
 
@@ -141,17 +150,17 @@ impl VirtualBattery {
         })
     }
 
-    /// Publish a new battery percentage.
-    pub fn update(&self, percent: u8) -> io::Result<()> {
+    /// Publish a new battery percentage and charging state.
+    pub fn update(&self, percent: u8, charging: bool) -> io::Result<()> {
         let percent = percent.min(100);
         {
             let mut guard = self
                 .report
                 .lock()
                 .unwrap_or_else(|poison| poison.into_inner());
-            *guard = [REPORT_ID, percent, 0];
+            *guard = [REPORT_ID, percent, u8::from(charging)];
         }
-        let event = input_event(percent);
+        let event = input_event(percent, charging);
         let mut guard = self
             .writer
             .lock()
@@ -210,6 +219,8 @@ mod tests {
     fn descriptor_has_battery_strength() {
         assert!(DESCRIPTOR.windows(2).any(|pair| pair == [0x05, 0x06]));
         assert!(DESCRIPTOR.windows(2).any(|pair| pair == [0x09, 0x20]));
+        assert!(DESCRIPTOR.windows(2).any(|pair| pair == [0x05, 0x85]));
+        assert!(DESCRIPTOR.windows(2).any(|pair| pair == [0x09, 0x44]));
         assert!(DESCRIPTOR.windows(2).any(|pair| pair == [0x85, REPORT_ID]));
     }
 
@@ -227,20 +238,23 @@ mod tests {
         assert_eq!(u16::from_ne_bytes([event[262], event[263]]), BUS_VIRTUAL);
         assert_eq!(&event[280..280 + DESCRIPTOR.len()], DESCRIPTOR);
 
-        let input = input_event(87);
+        let input = input_event(87, false);
         assert_eq!(&input[0..4], &UHID_INPUT2.to_ne_bytes());
         assert_eq!(u16::from_ne_bytes([input[4], input[5]]), 3);
         assert_eq!(&input[6..9], &[REPORT_ID, 87, 0]);
+
+        let charging = input_event(87, true);
+        assert_eq!(&charging[6..9], &[REPORT_ID, 87, 1]);
     }
 
     #[test]
     fn get_report_reply_carries_current_percent() {
-        let reply = get_report_reply([1, 2, 3, 4], REPORT_ID, [REPORT_ID, 64, 0]);
+        let reply = get_report_reply([1, 2, 3, 4], REPORT_ID, [REPORT_ID, 64, 1]);
         assert_eq!(&reply[0..4], &UHID_GET_REPORT_REPLY.to_ne_bytes());
         assert_eq!(&reply[4..8], &[1, 2, 3, 4]);
         assert_eq!(u16::from_ne_bytes([reply[10], reply[11]]), 3);
-        assert_eq!(&reply[12..15], &[REPORT_ID, 64, 0]);
-        let error = get_report_reply([1, 2, 3, 4], 2, [REPORT_ID, 64, 0]);
+        assert_eq!(&reply[12..15], &[REPORT_ID, 64, 1]);
+        let error = get_report_reply([1, 2, 3, 4], 2, [REPORT_ID, 64, 1]);
         assert_eq!(error.len(), 12);
         assert_eq!(u16::from_ne_bytes([error[8], error[9]]), EIO);
     }

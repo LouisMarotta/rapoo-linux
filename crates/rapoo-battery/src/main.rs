@@ -11,6 +11,11 @@ mod uhid;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
+/// Rapoo telemetry status codes that mean the mouse is charging.
+fn is_charging(battery_status: u8) -> bool {
+    matches!(battery_status, 2 | 3)
+}
+
 use rapoo_core::protocol::operations::parse_mouse_telemetry;
 use rapoo_core::transport::{DeviceInfo as CoreDeviceInfo, HidTransport};
 use rapoo_hidraw::{EnumeratedDevice, HidrawTransport};
@@ -114,6 +119,7 @@ fn status() -> Result<(), Box<dyn std::error::Error>> {
 fn run_daemon() -> Result<(), Box<dyn std::error::Error>> {
     let mut battery: Option<VirtualBattery> = None;
     let mut last_percent: Option<u8> = None;
+    let mut last_charging: Option<bool> = None;
     let mut last_sent = Instant::now() - Duration::from_secs(60);
 
     loop {
@@ -135,6 +141,7 @@ fn run_daemon() -> Result<(), Box<dyn std::error::Error>> {
                         continue;
                     };
                     let percent = telemetry.battery_percent.min(100);
+                    let charging = is_charging(telemetry.battery_status);
                     if battery.is_none() {
                         match VirtualBattery::create(
                             &format!("Rapoo {model}"),
@@ -150,26 +157,29 @@ fn run_daemon() -> Result<(), Box<dyn std::error::Error>> {
                             }
                         }
                     }
-                    let changed = last_percent != Some(percent);
+                    let changed = last_percent != Some(percent) || last_charging != Some(charging);
                     if changed || last_sent.elapsed() >= Duration::from_secs(30) {
                         if let Some(virtual_battery) = battery.as_ref()
-                            && let Err(error) = virtual_battery.update(percent)
+                            && let Err(error) = virtual_battery.update(percent, charging)
                         {
                             eprintln!("failed to publish battery: {error}");
                         }
                         if changed {
-                            eprintln!("{model}: {percent}%");
+                            let state = if charging { " charging" } else { "" };
+                            eprintln!("{model}: {percent}%{state}");
                         }
                         last_percent = Some(percent);
+                        last_charging = Some(charging);
                         last_sent = Instant::now();
                     }
                 }
                 Ok(Some(_)) => continue,
                 Ok(None) => {
-                    if let (Some(virtual_battery), Some(percent)) = (battery.as_ref(), last_percent)
+                    if let (Some(virtual_battery), Some(percent), Some(charging)) =
+                        (battery.as_ref(), last_percent, last_charging)
                         && last_sent.elapsed() >= Duration::from_secs(30)
                     {
-                        let _ = virtual_battery.update(percent);
+                        let _ = virtual_battery.update(percent, charging);
                         last_sent = Instant::now();
                     }
                 }
