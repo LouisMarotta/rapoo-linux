@@ -8,7 +8,7 @@ a native Rust reimplementation inspired by the public **AHUB 2.0** web driver at
 > demo device. It never opens `/dev/hidraw`, never sends USB/HID reports, and
 > makes no network requests. See [docs/roadmap.md](docs/roadmap.md).
 
-![Home dashboard](docs/assets/home-light.png)
+![Device settings](docs/assets/device-dpi-light.png)
 
 ## What is here
 
@@ -42,7 +42,7 @@ cargo run -p rapoo-cli -- doctor
 cargo run -p rapoo-cli -- shell
 ```
 
-Screenshots of the basic UI are in [docs/assets](docs/assets).
+Screenshots of the current UI are in [docs/assets](docs/assets).
 
 ## Device images
 

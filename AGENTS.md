@@ -138,8 +138,10 @@ See `docs/architecture.md` for the full picture.
 - CLI and GUI must share validation/domain logic in `rapoo-core`; do not
   duplicate protocol tables or DPI/polling rules.
 - GUI: use `Palette` tokens, `widgets::card`, `choice_chip`, `slider_row`,
-  `toggle_row`, `badge`, `info_row`. Keep the "Demo · hardware off" badge
-  visible on every page until a real backend exists.
+  `toggle_row`, `info_row`. Keep the UI plain and functional: no marketing
+  hero copy, dashboards, galleries, gradients/glass panels or developer
+  metadata (driver/protocol/manifest/CLI/stack details) in the app. Keep only
+  the subtle top-bar `Demo mode` label until a real backend exists.
 - Icons: use the compile-time subsetted **Phosphor** font (`egui-phosphor`,
   `regular` variant) through `widgets::Icon` + `icons::glyph`. Add new glyphs
   to the `egui_phosphor::subset!` list in `crates/rapoo-app/src/icons.rs`.
@@ -154,8 +156,8 @@ See `docs/architecture.md` for the full picture.
    invariant. Use `ReplayTransport` for scripted exchanges.
 3. For UI changes: build with `--features screenshot`, capture affected pages
    (light + dark where relevant) under Xvfb, inspect the PNG, then remove
-   temporary files. Check text overlap, clipping at 1000×660 minimum and
-   1240×800 default.
+   temporary files. Check text overlap, clipping and consistency at the
+   1100×760 default and 900×620 minimum window sizes.
 4. `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets -- -D warnings`.
 5. Update docs (`docs/protocol.md`, `docs/ui-design.md`, `docs/roadmap.md`) when
    behavior, protocol understanding or UI structure changes.

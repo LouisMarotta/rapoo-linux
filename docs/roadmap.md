@@ -21,12 +21,13 @@ Acceptance: docs reviewed, catalog parses, no hardware/network access performed.
 - `DemoDevice` with validated mutations and shared domain model.
 - `rapoo` CLI: list/info/status/models/dpi/perf/lighting/button/profile/
   protocol/doctor/shell, `--json`.
-- `rapoo-hub` native egui shell: Home, Device (7 tabs), Settings, light/dark,
-  6 accents, vector widgets/icons, headless screenshot support.
+- `rapoo-hub` native egui shell: device-first layout (DPI, Performance,
+  Buttons, Lighting, Firmware, Device), Settings, light/dark, flat widgets,
+  Phosphor icon subset, cached device images, headless screenshot support.
 - CI workflow, fmt/clippy/test/build clean.
 
 Acceptance: `cargo test --workspace`, `clippy -D warnings`, screenshots at
-1240×800 and minimum size, top-bar demo badge everywhere, no HID/network calls.
+1100×760, subtle Demo mode label, no HID/network calls.
 
 ## Phase 2 — Read-only `hidraw` backend (next, opt-in)
 

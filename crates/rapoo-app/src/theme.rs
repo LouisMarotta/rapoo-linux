@@ -1,23 +1,13 @@
-//! Color tokens and egui style setup for the native shell.
+//! Flat, high-contrast color tokens and egui style setup.
 
 use eframe::egui::{self, Color32, Context, FontId, Stroke, TextStyle, ThemePreference};
-
-/// Accent palette offered in Settings.
-pub const ACCENTS: [(&str, u32); 6] = [
-    ("Violet", 0x7C5CFF),
-    ("Blue", 0x3B82F6),
-    ("Teal", 0x14B8A6),
-    ("Lime", 0x84CC16),
-    ("Amber", 0xF59E0B),
-    ("Rose", 0xF43F5E),
-];
 
 /// Selected appearance mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ThemeMode {
-    /// Airy light glass.
+    /// Light appearance.
     Light,
-    /// Deep dark glass.
+    /// Dark appearance.
     Dark,
 }
 
@@ -31,104 +21,79 @@ impl ThemeMode {
     }
 }
 
-/// Resolved color tokens for one theme/accent combination.
+/// Resolved color tokens for one theme.
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {
     /// True for dark mode.
     pub dark: bool,
-    /// Window background base.
+    /// Window background.
     pub bg: Color32,
-    /// Translucent glass panel fill.
+    /// Card/panel surface.
     pub panel: Color32,
-    /// Stronger panel fill for nested cards.
+    /// Slightly stronger surface for nested controls.
     pub panel_strong: Color32,
-    /// Panel outline.
+    /// Card outline.
     pub panel_stroke: Color32,
     /// Primary text.
     pub text: Color32,
     /// Secondary text.
     pub muted: Color32,
-    /// Tertiary/faint text.
+    /// Tertiary text.
     pub faint: Color32,
     /// Accent fill.
     pub accent: Color32,
-    /// Accent hover fill.
-    pub accent_hover: Color32,
     /// Low-alpha accent wash.
     pub accent_soft: Color32,
     /// Text/icon color on top of accent.
     pub on_accent: Color32,
     /// Positive status.
     pub good: Color32,
-    /// Low-alpha positive wash.
-    pub good_soft: Color32,
-    /// Warning status.
-    pub warn: Color32,
-    /// Low-alpha warning wash.
-    pub warn_soft: Color32,
-    /// Hairline borders inside cards.
+    /// Hairline borders.
     pub border: Color32,
     /// Track/disabled fill.
     pub track: Color32,
-    /// Shadow color.
-    pub shadow: Color32,
 }
 
 impl Palette {
-    /// Build a palette from theme and accent index.
-    pub fn new(theme: ThemeMode, accent_index: usize) -> Self {
-        let (_, accent_hex) = ACCENTS
-            .get(accent_index % ACCENTS.len())
-            .copied()
-            .unwrap_or(ACCENTS[0]);
-        let accent = color_from_u32(accent_hex);
+    /// Build a palette for the selected theme.
+    pub fn new(theme: ThemeMode) -> Self {
         match theme {
             ThemeMode::Light => Self {
                 dark: false,
-                bg: rgb(0xF2, 0xF3, 0xF8),
-                panel: rgba(255, 255, 255, 196),
-                panel_strong: rgba(255, 255, 255, 236),
-                panel_stroke: rgba(255, 255, 255, 230),
-                text: rgb(0x10, 0x13, 0x1A),
-                muted: rgb(0x5B, 0x64, 0x74),
-                faint: rgb(0x8A, 0x93, 0xA3),
-                accent,
-                accent_hover: lighten(accent, 0.12),
-                accent_soft: with_alpha(accent, 30),
+                bg: rgb(0xF4, 0xF5, 0xF7),
+                panel: rgb(0xFF, 0xFF, 0xFF),
+                panel_strong: rgb(0xFF, 0xFF, 0xFF),
+                panel_stroke: rgb(0xE3, 0xE6, 0xEB),
+                text: rgb(0x14, 0x17, 0x1C),
+                muted: rgb(0x5F, 0x6B, 0x7A),
+                faint: rgb(0x8A, 0x94, 0xA3),
+                accent: rgb(0x25, 0x63, 0xEB),
+                accent_soft: rgb(0xEA, 0xF1, 0xFF),
                 on_accent: Color32::WHITE,
-                good: rgb(0x0E, 0x9F, 0x6E),
-                good_soft: rgba(16, 185, 129, 28),
-                warn: rgb(0xB4, 0x53, 0x09),
-                warn_soft: rgba(245, 158, 11, 32),
-                border: rgba(15, 23, 42, 20),
-                track: rgba(15, 23, 42, 16),
-                shadow: rgba(15, 23, 42, 24),
+                good: rgb(0x12, 0x80, 0x5C),
+                border: rgb(0xE3, 0xE6, 0xEB),
+                track: rgb(0xEE, 0xF0, 0xF3),
             },
             ThemeMode::Dark => Self {
                 dark: true,
-                bg: rgb(0x0B, 0x0E, 0x14),
-                panel: rgba(22, 27, 38, 210),
-                panel_strong: rgba(28, 34, 48, 240),
-                panel_stroke: rgba(255, 255, 255, 20),
-                text: rgb(0xF2, 0xF5, 0xFA),
-                muted: rgb(0x9A, 0xA5, 0xB8),
-                faint: rgb(0x6B, 0x76, 0x8A),
-                accent,
-                accent_hover: lighten(accent, 0.12),
-                accent_soft: with_alpha(accent, 44),
+                bg: rgb(0x10, 0x11, 0x13),
+                panel: rgb(0x18, 0x1A, 0x1D),
+                panel_strong: rgb(0x1D, 0x20, 0x24),
+                panel_stroke: rgb(0x2A, 0x2D, 0x33),
+                text: rgb(0xF1, 0xF3, 0xF5),
+                muted: rgb(0x9A, 0xA3, 0xAF),
+                faint: rgb(0x6B, 0x72, 0x80),
+                accent: rgb(0x4D, 0x8D, 0xFF),
+                accent_soft: rgba(77, 141, 255, 36),
                 on_accent: Color32::WHITE,
-                good: rgb(0x34, 0xD3, 0x99),
-                good_soft: rgba(52, 211, 153, 30),
-                warn: rgb(0xFB, 0xBF, 0x24),
-                warn_soft: rgba(251, 191, 36, 28),
-                border: rgba(255, 255, 255, 18),
-                track: rgba(255, 255, 255, 14),
-                shadow: rgba(0, 0, 0, 90),
+                good: rgb(0x34, 0xC3, 0x8F),
+                border: rgb(0x2A, 0x2D, 0x33),
+                track: rgb(0x24, 0x27, 0x2C),
             },
         }
     }
 
-    /// A panel fill with an extra alpha multiplier for nested surfaces.
+    /// Slightly different fill for hovered/selected rows.
     pub fn subtle_fill(&self) -> Color32 {
         if self.dark {
             rgba(255, 255, 255, 8)
@@ -146,14 +111,14 @@ pub fn apply_style(ctx: &Context, palette: &Palette) {
         ThemePreference::Light
     });
     ctx.all_styles_mut(|style| {
-        style.spacing.item_spacing = egui::vec2(10.0, 10.0);
-        style.spacing.button_padding = egui::vec2(14.0, 8.0);
+        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
+        style.spacing.button_padding = egui::vec2(12.0, 6.0);
         style.spacing.slider_width = 260.0;
         style.spacing.interact_size.y = 32.0;
 
         style
             .text_styles
-            .insert(TextStyle::Heading, FontId::proportional(26.0));
+            .insert(TextStyle::Heading, FontId::proportional(20.0));
         style
             .text_styles
             .insert(TextStyle::Body, FontId::proportional(14.0));
@@ -170,10 +135,10 @@ pub fn apply_style(ctx: &Context, palette: &Palette) {
         let visuals = &mut style.visuals;
         visuals.dark_mode = palette.dark;
         visuals.override_text_color = Some(palette.text);
-        visuals.panel_fill = Color32::TRANSPARENT;
-        visuals.window_fill = palette.panel_strong;
+        visuals.panel_fill = palette.bg;
+        visuals.window_fill = palette.panel;
         visuals.window_stroke = Stroke::new(1.0, palette.panel_stroke);
-        visuals.window_corner_radius = 18.into();
+        visuals.window_corner_radius = 10.into();
         visuals.faint_bg_color = palette.subtle_fill();
         visuals.extreme_bg_color = palette.track;
         visuals.selection.bg_fill = palette.accent_soft;
@@ -188,14 +153,14 @@ pub fn apply_style(ctx: &Context, palette: &Palette) {
             &mut widgets.active,
             &mut widgets.open,
         ] {
-            widget.corner_radius = 12.into();
+            widget.corner_radius = 8.into();
         }
         widgets.noninteractive.bg_fill = Color32::TRANSPARENT;
         widgets.noninteractive.weak_bg_fill = Color32::TRANSPARENT;
         widgets.noninteractive.bg_stroke = Stroke::new(1.0, palette.border);
         widgets.noninteractive.fg_stroke = Stroke::new(1.0, palette.muted);
         widgets.inactive.bg_fill = palette.track;
-        widgets.inactive.weak_bg_fill = palette.subtle_fill();
+        widgets.inactive.weak_bg_fill = palette.panel_strong;
         widgets.inactive.bg_stroke = Stroke::new(1.0, palette.border);
         widgets.inactive.fg_stroke = Stroke::new(1.0, palette.text);
         widgets.hovered.bg_fill = palette.accent_soft;
@@ -223,44 +188,12 @@ pub fn rgba(r: u8, g: u8, b: u8, a: u8) -> Color32 {
     Color32::from_rgba_unmultiplied(r, g, b, a)
 }
 
-/// Convert a packed `0xRRGGBB` value to a color.
-pub const fn color_from_u32(value: u32) -> Color32 {
-    Color32::from_rgb(
-        ((value >> 16) & 0xFF) as u8,
-        ((value >> 8) & 0xFF) as u8,
-        (value & 0xFF) as u8,
-    )
-}
-
 /// Parse `#rrggbb`.
 pub fn parse_hex_color(text: &str) -> Option<Color32> {
     let value = u32::from_str_radix(text.trim().trim_start_matches('#'), 16).ok()?;
-    Some(color_from_u32(value))
-}
-
-/// Set alpha on a color.
-pub fn with_alpha(color: Color32, alpha: u8) -> Color32 {
-    Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), alpha)
-}
-
-/// Lighten a color toward white by `amount` in 0..=1.
-pub fn lighten(color: Color32, amount: f32) -> Color32 {
-    let amount = amount.clamp(0.0, 1.0);
-    let lerp = |channel: u8| -> u8 {
-        (f32::from(channel) + (255.0 - f32::from(channel)) * amount).round() as u8
-    };
-    Color32::from_rgb(lerp(color.r()), lerp(color.g()), lerp(color.b()))
-}
-
-/// Mix two colors.
-pub fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
-    let t = t.clamp(0.0, 1.0);
-    let lerp =
-        |x: u8, y: u8| -> u8 { (f32::from(x) + (f32::from(y) - f32::from(x)) * t).round() as u8 };
-    Color32::from_rgba_unmultiplied(
-        lerp(a.r(), b.r()),
-        lerp(a.g(), b.g()),
-        lerp(a.b(), b.b()),
-        lerp(a.a(), b.a()),
-    )
+    Some(Color32::from_rgb(
+        ((value >> 16) & 0xFF) as u8,
+        ((value >> 8) & 0xFF) as u8,
+        (value & 0xFF) as u8,
+    ))
 }

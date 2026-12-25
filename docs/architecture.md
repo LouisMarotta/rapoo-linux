@@ -118,7 +118,7 @@ GUI behave identically.
 
 ```text
 frame:
-  Palette::new(theme, accent) + theme::apply_style if changed
+  Palette::new(theme) + theme::apply_style if changed
   CentralPanel → draw_background → top_bar → ScrollArea → page view
   views take &AppState + &Palette and push Action values
   after painting: for action in actions { RapooApp::apply(action) }
@@ -132,14 +132,14 @@ and makes it easy to move actions onto a worker thread later.
 
 - `eframe` with `glow` renderer, X11 + Wayland features, default fonts, no
   wgpu (smaller dependency tree / binary for this milestone).
-- All chrome is hand-painted: glass cards, pills, sliders, switches, mouse
-  illustration, background glows. Icons use a compile-time subset of
-  [Phosphor](https://phosphoricons.com/) via `egui-phosphor` (only the ~25
-  glyphs referenced in `icons.rs` are embedded), so there is no external icon
-  font or image icon set.
+- Flat, plain chrome: solid cards with 1 px borders, standard buttons/chips,
+  custom sliders/switches, no gradients/glass/background effects. Icons use a
+  compile-time subset of [Phosphor](https://phosphoricons.com/) via
+  `egui-phosphor` (only the ten glyphs referenced in `icons.rs` are embedded),
+  so there is no external icon font or image icon set.
 - Cached device PNGs (`thumb_<key>.png`, `func_<key>.png`) are decoded with the
   pure-Rust `png` crate into egui textures at startup; missing files fall back
-  to the vector mouse artwork. The home gallery shows a few featured models.
+  to a simple icon placeholder.
 - Theme/accent changes update the egui style and the palette in one place.
 - Default window 1240×800, minimum 1000×660; content scrolls vertically.
 

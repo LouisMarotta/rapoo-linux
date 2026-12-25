@@ -22,11 +22,10 @@ USAGE:
 
 OPTIONS:
     --theme <light|dark>     Start with a specific appearance
-    --page <home|device|settings>
-    --tab <overview|dpi|performance|buttons|lighting|firmware|settings>
-    --accent <0-5>           Accent index (violet, blue, teal, lime, amber, rose)
-    --width <px>             Initial window width (default 1240)
-    --height <px>            Initial window height (default 800)
+    --page <device|settings>
+    --tab <dpi|performance|buttons|lighting|firmware|device>
+    --width <px>             Initial window width (default 1100)
+    --height <px>            Initial window height (default 760)
     -h, --help               Print this help
     -V, --version            Print version
 
@@ -37,8 +36,8 @@ SAFETY:
 
 fn main() -> ExitCode {
     let mut startup = Startup::default();
-    let mut window_width = 1240.0_f32;
-    let mut window_height = 800.0_f32;
+    let mut window_width = 1100.0_f32;
+    let mut window_height = 760.0_f32;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -59,11 +58,10 @@ fn main() -> ExitCode {
                 }
             },
             "--page" => match args.next().as_deref() {
-                Some("home") => startup.page = Some(Page::Home),
                 Some("device") => startup.page = Some(Page::Device),
                 Some("settings") => startup.page = Some(Page::Settings),
                 other => {
-                    eprintln!("error: --page expects home, device or settings, got {other:?}");
+                    eprintln!("error: --page expects device or settings, got {other:?}");
                     return ExitCode::from(2);
                 }
             },
@@ -88,16 +86,6 @@ fn main() -> ExitCode {
                     return ExitCode::from(2);
                 }
             },
-            "--accent" => match args.next().as_deref().and_then(|v| v.parse::<usize>().ok()) {
-                Some(index) if index < theme::ACCENTS.len() => startup.accent = Some(index),
-                _ => {
-                    eprintln!(
-                        "error: --accent expects an index 0..={}",
-                        theme::ACCENTS.len() - 1
-                    );
-                    return ExitCode::from(2);
-                }
-            },
             other => {
                 eprintln!("error: unknown argument {other:?}\nTry --help.");
                 return ExitCode::from(2);
@@ -110,7 +98,7 @@ fn main() -> ExitCode {
             .with_title("Rapoo Linux — Native Hub")
             .with_app_id("rapoo-linux")
             .with_inner_size([window_width, window_height])
-            .with_min_inner_size([1000.0, 660.0]),
+            .with_min_inner_size([900.0, 620.0]),
         ..Default::default()
     };
 

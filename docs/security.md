@@ -23,8 +23,9 @@ Adversaries / failure modes:
   is compiled into the workspace.
 - `AGENTS.md` forbids hardware access, network access and risky commands for
   agents, tests and CI.
-- Top bar always shows `DEMO · HARDWARE OFF`; Home shows a safety card; Device
-  shows `MOCK SNAPSHOT`; firmware controls are disabled and explained.
+- Top bar shows a subtle `Demo mode` label with a tooltip; Settings states
+  `Demo mode`; firmware controls are disabled and explained. No dashboard or
+  technical safety panels clutter the UI.
 - Workspace lints: `unsafe_code = "forbid"`, `unwrap_used`/`expect_used` warn;
   errors are typed via `thiserror`, input validation returns errors.
 - No network client in the default build, no telemetry, no account, no ads, no
