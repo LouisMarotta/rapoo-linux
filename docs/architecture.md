@@ -147,6 +147,11 @@ and makes it easy to move actions onto a worker thread later.
 - Cached device PNGs (`thumb_<key>.png`, `func_<key>.png`) are decoded with the
   pure-Rust `png` crate into egui textures at startup; missing files fall back
   to a simple icon placeholder.
+- Battery updates for real devices use a passive background reader
+  (`battery.rs`): blocking hidraw reads wait for the device's own report `0x07`
+  heartbeat (~3 s), push only changes to the UI over an mpsc channel and call
+  `request_repaint()`. No periodic HID queries, no UI-thread I/O and no wakeups
+  of the device are involved.
 - Theme/accent changes update the egui style and the palette in one place.
 - Default window 1240×800, minimum 1000×660; content scrolls vertically.
 

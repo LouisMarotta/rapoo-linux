@@ -1,6 +1,7 @@
 //! Native desktop shell entry point.
 
 mod app;
+mod battery;
 mod icons;
 mod textures;
 mod theme;

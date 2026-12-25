@@ -1,12 +1,11 @@
 //! Application state, action loop and eframe integration.
 
-use std::time::{Duration, Instant};
-
 use eframe::egui::{self, Frame, Margin};
 use rapoo_core::demo::DemoDevice;
 use rapoo_core::model::{DeviceSnapshot, LightEffect};
 use rapoo_hidraw::{DeviceSession, HidrawTransport};
 
+use crate::battery::{self, BatteryUpdate};
 use crate::textures::DeviceTextures;
 use crate::theme::{self, Palette, ThemeMode};
 use crate::views;
@@ -89,8 +88,8 @@ pub struct AppState {
     pub selected_button: u8,
     /// Cached device images loaded into egui textures.
     pub textures: DeviceTextures,
-    /// Last time input telemetry was polled from a real device.
-    pub last_battery_poll: Instant,
+    /// Passive background battery monitor updates.
+    pub battery_rx: Option<std::sync::mpsc::Receiver<BatteryUpdate>>,
 }
 
 impl AppState {
@@ -114,7 +113,7 @@ impl AppState {
             status: None,
             selected_button: 7,
             textures: DeviceTextures::default(),
-            last_battery_poll: Instant::now(),
+            battery_rx: None,
         }
     }
 
@@ -137,21 +136,12 @@ impl AppState {
         }
     }
 
-    /// Non-blocking poll of input report 7 for battery/telemetry updates.
-    pub fn poll_battery(&mut self) {
-        let Some(session) = self.real.as_mut() else {
-            return;
-        };
-        let Ok(Some(telemetry)) = session.poll_telemetry(0) else {
-            return;
-        };
-        let wired = self.device.snapshot().connection == rapoo_core::model::Connection::Wired;
-        let charging = matches!(telemetry.battery_status, 2 | 3) || wired;
-        let battery = telemetry.battery_percent;
-        self.device.snapshot_mut().battery = battery;
-        self.device.snapshot_mut().charging = charging;
-        self.applied.battery = battery;
-        self.applied.charging = charging;
+    /// Apply one passive battery update from the background monitor.
+    pub fn apply_battery_update(&mut self, update: BatteryUpdate) {
+        self.device.snapshot_mut().battery = update.percent;
+        self.device.snapshot_mut().charging = update.charging;
+        self.applied.battery = update.percent;
+        self.applied.charging = update.charging;
     }
 
     /// Top-bar mode tooltip.
@@ -234,6 +224,11 @@ impl RapooApp {
         let mut state = AppState::new(startup);
         if !startup.demo {
             load_real_device(&mut state);
+        }
+        if let Some(session) = state.real.as_ref() {
+            let device = session.enumerated.clone();
+            let wired = session.connection == rapoo_core::model::Connection::Wired;
+            state.battery_rx = Some(battery::spawn(device, wired, cc.egui_ctx.clone()));
         }
         state.textures = DeviceTextures::load(&cc.egui_ctx, &state.device.snapshot().model);
         let palette = Palette::new(state.theme);
@@ -397,6 +392,15 @@ impl eframe::App for RapooApp {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        if let Some(receiver) = self.state.battery_rx.as_ref() {
+            let mut updates = Vec::new();
+            while let Ok(update) = receiver.try_recv() {
+                updates.push(update);
+            }
+            for update in updates {
+                self.state.apply_battery_update(update);
+            }
+        }
         let palette = Palette::new(self.state.theme);
         if self.applied_style != Some(self.state.theme) {
             theme::apply_style(ui.ctx(), &palette);
@@ -447,15 +451,6 @@ impl eframe::App for RapooApp {
 
         for action in actions {
             self.apply(action);
-        }
-
-        if self.state.is_real() {
-            let now = Instant::now();
-            if now.duration_since(self.state.last_battery_poll) >= Duration::from_millis(500) {
-                self.state.last_battery_poll = now;
-                self.state.poll_battery();
-            }
-            ui.ctx().request_repaint_after(Duration::from_millis(1000));
         }
     }
 }
