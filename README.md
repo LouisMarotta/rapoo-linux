@@ -43,11 +43,27 @@ cargo run -p rapoo-cli -- shell
 
 Screenshots of the basic UI are in [docs/assets](docs/assets).
 
+## Device images
+
+The manifest's `ui.assetsDir` and `ui.colors.series[].key` drive the official
+image names (`thumb_<key>.png`, `func_<key>.png`, `frame-light.png`, ...). The
+app loads them from a local cache (`~/.cache/rapoo-linux/assets`) and falls
+back to vector artwork when the cache is empty. The default build performs no
+network I/O; an optional, explicit CLI command fills the cache:
+
+```bash
+cargo run -p rapoo-cli -- assets status
+cargo run -p rapoo-cli --features assets-fetch -- assets fetch
+```
+
+The downloaded images are not stored in this repository.
+
 ## Safety
 
 - Default and only backend: `DemoDevice` (in-memory, `mocked: true`).
 - No hardware access, no firmware flashing, no cloud login, no ads, no
-  analytics, no auto-update.
+  analytics, no auto-update. The only network-capable code is the optional
+  `assets-fetch` CLI feature invoked explicitly by the user.
 - Workspace crates forbid `unsafe`.
 - A future `hidraw` backend must be opt-in, read-only first, feature-gated and
   covered by replay fixtures before any write support is considered.

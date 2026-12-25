@@ -7,7 +7,7 @@ use std::ops::RangeInclusive;
 
 use eframe::egui::{
     self, Align, Align2, Color32, CornerRadius, CursorIcon, FontId, Frame, Layout, Margin, Pos2,
-    Rect, Response, RichText, Sense, Shadow, Shape, Stroke, StrokeKind, Ui, vec2,
+    Rect, Response, RichText, Sense, Shadow, Shape, Stroke, StrokeKind, TextureHandle, Ui, vec2,
 };
 
 use crate::theme::{Palette, mix, with_alpha};
@@ -728,6 +728,44 @@ pub fn mouse_art(ui: &mut Ui, p: &Palette, width: f32, height: f32) {
         ],
         Stroke::new(2.0, with_alpha(p.muted, 120)),
     );
+}
+
+/// Paint a cached device image fitted into the allocated area.
+///
+/// Falls back to a soft glow + vector icon when no texture is available, so the
+/// UI still works on machines where no assets have been cached.
+pub fn device_picture(
+    ui: &mut Ui,
+    p: &Palette,
+    texture: Option<&TextureHandle>,
+    width: f32,
+    height: f32,
+    fallback: Icon,
+) {
+    let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
+    let painter = ui.painter();
+    if let Some(texture) = texture {
+        let size = texture.resolution_vec2();
+        let scale = (width / size.x.max(1.0)).min(height / size.y.max(1.0));
+        let draw_size = size * scale;
+        let draw_rect = Rect::from_center_size(rect.center(), draw_size);
+        painter.image(
+            texture.id(),
+            draw_rect,
+            Rect::from_min_max(Pos2::new(0.0, 0.0), Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+    } else {
+        let diameter = width.min(height) * 0.42;
+        glow_circle(painter, rect.center(), diameter * 1.1, p.accent, 36);
+        draw_icon(
+            painter,
+            Rect::from_center_size(rect.center(), vec2(diameter * 0.6, diameter * 0.6)),
+            fallback,
+            p.muted,
+            1.6,
+        );
+    }
 }
 
 /// Full-width toggle row with title, subtitle and a switch on the right.

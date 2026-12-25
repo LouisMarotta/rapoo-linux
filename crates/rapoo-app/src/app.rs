@@ -4,6 +4,7 @@ use eframe::egui::{self, Frame, Margin};
 use rapoo_core::demo::DemoDevice;
 use rapoo_core::model::LightEffect;
 
+use crate::textures::DeviceTextures;
 use crate::theme::{self, Palette, ThemeMode};
 use crate::views;
 use crate::widgets;
@@ -83,6 +84,8 @@ pub struct AppState {
     pub selected_button: u8,
     /// Small status line shown in the top bar after an action.
     pub status: String,
+    /// Cached device images loaded into egui textures.
+    pub textures: DeviceTextures,
 }
 
 impl AppState {
@@ -98,6 +101,7 @@ impl AppState {
             demo,
             selected_button: 7,
             status: String::new(),
+            textures: DeviceTextures::default(),
         }
     }
 }
@@ -156,7 +160,8 @@ pub struct RapooApp {
 impl RapooApp {
     /// Create the app and apply the initial style.
     pub fn new(cc: &eframe::CreationContext<'_>, startup: Startup) -> Self {
-        let state = AppState::new(startup);
+        let mut state = AppState::new(startup);
+        state.textures = DeviceTextures::load(&cc.egui_ctx, &state.demo.snapshot().model);
         let palette = Palette::new(state.theme, state.accent);
         let applied = (state.theme, state.accent);
         theme::apply_style(&cc.egui_ctx, &palette);

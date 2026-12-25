@@ -31,7 +31,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESPR5",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESPR5.Raspberry_Pink"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESPR5.Gray_Black_Red"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESPR7",
@@ -65,7 +81,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESPR7",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Emerald_Wind",
+        "value": "#00BFDE",
+        "name": "common.products.ESPR7.Emerald_Wind"
+      },
+      {
+        "key": "Blazing_Sun_Orange",
+        "value": "#EE6E40",
+        "name": "common.products.ESPR7.Blazing_Sun_Orange"
+      }
+    ],
+    "current_color": "Emerald_Wind"
   },
   {
     "model": "ESPR7PRO",
@@ -99,7 +131,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESPR7PRO",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Gray_Black_Red",
+        "value": "#F21111",
+        "name": "common.products.ESPR7PRO.Gray_Black_Red"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESPR7PRO.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Gray_Black_Red"
   },
   {
     "model": "ESPR8",
@@ -123,7 +171,43 @@
         "usage_page": 65280,
         "usage": 2
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESPR8",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7C3CDC",
+        "name": "common.products.ESPR8.Black_Purple_Green"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#FFF04C",
+        "name": "common.products.ESPR8.White_Black_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESPR8.Raspberry_Pink"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#A9DB32",
+        "name": "common.products.ESPR8.Black_Gray_Green"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FF672E",
+        "name": "common.products.ESPR8.Black_Gray_Orange"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#F21111",
+        "name": "common.products.ESPR8.Gray_Black_Red"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESPR8PRO",
@@ -162,7 +246,26 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESPR8PRO",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Iridescent_Green",
+        "value": [
+          "#296B47",
+          "#3D233F"
+        ],
+        "name": "common.products.ESPR8PRO.Iridescent_Green"
+      },
+      {
+        "key": "Phantom_Green",
+        "value": "#376F37",
+        "name": "common.products.ESPR8PRO.Phantom_Green"
+      }
+    ],
+    "current_color": "Iridescent_Green"
   },
   {
     "model": "P5 PLUS",
@@ -192,7 +295,33 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/P5 PLUS",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.P5_PLUS.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.P5_PLUS.White"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.P5_PLUS.Raspberry_Pink"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.P5_PLUS.Flame_Orange"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "P6 PLUS",
@@ -222,7 +351,23 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/P6 PLUS",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.P6_PLUS.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.P6_PLUS.White"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VPR8 PLUS",
@@ -262,7 +407,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VPR8 PLUS",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VPR8_PLUS.Black"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VPR8 RT MASTER",
@@ -302,7 +458,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VPR8 RT MASTER",
+    "icon": "Hardware-Wireframe-Base",
+    "layout_image": "devices/base/base.png",
+    "colors": [
+      {
+        "key": "First_Light",
+        "value": "#312F2F",
+        "name": "common.products.VPR8_RT_MASTER.First_Light"
+      },
+      {
+        "key": "Night_Erosion",
+        "value": "#FF6CB6",
+        "name": "common.products.VPR8_RT_MASTER.Night_Erosion"
+      },
+      {
+        "key": "Void",
+        "value": "#828282",
+        "name": "common.products.VPR8_RT_MASTER.Void"
+      },
+      {
+        "key": "Ink_Veil",
+        "value": "#404040",
+        "name": "common.products.VPR8_RT_MASTER.Ink_Veil"
+      }
+    ],
+    "current_color": "First_Light"
   },
   {
     "model": "VT2 RT NANO",
@@ -327,7 +509,12 @@
         "usage_page": 65280,
         "usage": 2
       }
-    ]
+    ],
+    "assets_dir": null,
+    "icon": null,
+    "layout_image": null,
+    "colors": [],
+    "current_color": ""
   },
   {
     "model": "A83 Air",
@@ -358,7 +545,18 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/A83 Air",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Glass_Blue",
+        "value": "#F2F2F2",
+        "name": "common.products.A83_Air.Glass_Blue"
+      }
+    ],
+    "current_color": "Glass_Blue"
   },
   {
     "model": "Ace 68 Turbo",
@@ -387,7 +585,12 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/Ace 68 Turbo",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [],
+    "current_color": "Default"
   },
   {
     "model": "ESK800-75RT",
@@ -411,7 +614,18 @@
         "usage_page": 65440,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESK900-75RT",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Blade_Pink",
+        "value": "#E54F4F",
+        "name": "common.products.ESK900_75RT.Blade_Pink"
+      }
+    ],
+    "current_color": "Blade_Pink"
   },
   {
     "model": "ESK900-75RT",
@@ -440,7 +654,18 @@
         "usage_page": 65392,
         "usage": 113
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESK900-75RT",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Blade_Pink",
+        "value": "#E54F4F",
+        "name": "common.products.ESK900_75RT.Blade_Pink"
+      }
+    ],
+    "current_color": "Blade_Pink"
   },
   {
     "model": "ESK900-83RT",
@@ -469,7 +694,28 @@
         "usage_page": 65392,
         "usage": 113
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESK900-83RT",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Phantom_Green",
+        "value": "#376F37",
+        "name": "common.products.ESK900_83RT.Phantom_Green"
+      },
+      {
+        "key": "Translucent_Black",
+        "value": "#E54F4F",
+        "name": "common.products.ESK900_83RT.Translucent_Black"
+      },
+      {
+        "key": "Black_Mist",
+        "value": "#2B2B2B",
+        "name": "common.products.ESK900_83RT.Black_Mist"
+      }
+    ],
+    "current_color": "Translucent_Black"
   },
   {
     "model": "ESK900-98RT",
@@ -498,7 +744,38 @@
         "usage_page": 65392,
         "usage": 113
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESK900-98RT",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Infernal_Asura",
+        "value": "#FF8226",
+        "name": "common.products.ESK900_98RT.Infernal_Asura"
+      },
+      {
+        "key": "Blaze_Wing_Star",
+        "value": "#FFD600",
+        "name": "common.products.ESK900_98RT.Blaze_Wing_Star"
+      },
+      {
+        "key": "Hacker_Agent",
+        "value": "#C1F627",
+        "name": "common.products.ESK900_98RT.Hacker_Agent"
+      },
+      {
+        "key": "Abyss_Ranger",
+        "value": "#8F23EC",
+        "name": "common.products.ESK900_98RT.Abyss_Ranger"
+      },
+      {
+        "key": "Zero_Flame",
+        "value": "#D61E1E",
+        "name": "common.products.ESK900_98RT.Zero_Flame"
+      }
+    ],
+    "current_color": "Infernal_Asura"
   },
   {
     "model": "V700diy-75",
@@ -529,7 +806,28 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/V700diy-75",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "White_Gray_Blue",
+        "value": "#145EFF",
+        "name": "common.products.V700diy_75.White_Gray_Blue"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#CAF176",
+        "name": "common.products.V700diy_75.Black_Gray_Green"
+      },
+      {
+        "key": "Blue_Gray_Pink",
+        "value": "#FFD1F1",
+        "name": "common.products.V700diy_75.Blue_Gray_Pink"
+      }
+    ],
+    "current_color": "White_Gray_Blue"
   },
   {
     "model": "V700diy-87",
@@ -560,7 +858,28 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/V700diy-87",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "White_Gray_Blue",
+        "value": "#145EFF",
+        "name": "common.products.V700diy_87.White_Gray_Blue"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#CAF176",
+        "name": "common.products.V700diy_87.Black_Gray_Green"
+      },
+      {
+        "key": "Blue_Gray_Pink",
+        "value": "#FFD1F1",
+        "name": "common.products.V700diy_87.Blue_Gray_Pink"
+      }
+    ],
+    "current_color": "White_Gray_Blue"
   },
   {
     "model": "V700diy-98",
@@ -591,7 +910,28 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/V700diy-98",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "White_Gray_Blue",
+        "value": "#145EFF",
+        "name": "common.products.V700diy_98.White_Gray_Blue"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#CAF176",
+        "name": "common.products.V700diy_98.Black_Gray_Green"
+      },
+      {
+        "key": "Blue_Gray_Pink",
+        "value": "#FFD1F1",
+        "name": "common.products.V700diy_98.Blue_Gray_Pink"
+      }
+    ],
+    "current_color": "White_Gray_Blue"
   },
   {
     "model": "V700diy-98",
@@ -622,7 +962,28 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/V700diy-98",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "White_Gray_Blue",
+        "value": "#145EFF",
+        "name": "common.products.V700diy_98.White_Gray_Blue"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#CAF176",
+        "name": "common.products.V700diy_98.Black_Gray_Green"
+      },
+      {
+        "key": "Blue_Gray_Pink",
+        "value": "#FFD1F1",
+        "name": "common.products.V700diy_98.Blue_Gray_Pink"
+      }
+    ],
+    "current_color": "White_Gray_Blue"
   },
   {
     "model": "VT68",
@@ -651,7 +1012,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT68",
+    "icon": "Hardware-Wireframe-Keyboard",
+    "layout_image": "frame",
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#040404",
+        "name": "common.products.VT68.Black"
+      },
+      {
+        "key": "Yellow",
+        "value": "#dfff27",
+        "name": "common.products.VT68.Yellow"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "ESM612ACE",
@@ -685,7 +1062,53 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM612ACE",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESM612ACE.Raspberry_Pink"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM612ACE.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM612ACE.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM612ACE.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM612ACE.Black_Purple_Green"
+      },
+      {
+        "key": "Vajra_Red",
+        "value": "#F51D00",
+        "name": "common.products.ESM612ACE.Vajra_Red"
+      },
+      {
+        "key": "Darkthorn",
+        "value": "#00D0F5",
+        "name": "common.products.ESM612ACE.Darkthorn"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM612ACE.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESM612MAX",
@@ -719,7 +1142,56 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM612MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESM612MAX.Raspberry_Pink"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM612MAX.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM612MAX.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM612MAX.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM612MAX.Black_Purple_Green"
+      },
+      {
+        "key": "Vajra_Red",
+        "value": "#F51D00",
+        "name": "common.products.ESM612MAX.Vajra_Red"
+      },
+      {
+        "key": "Iridescent_Green",
+        "value": [
+          "#43008F",
+          "#8BAC9B"
+        ],
+        "name": "common.products.ESM612MAX.Iridescent_Green"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM612MAX.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESM612PRO",
@@ -753,7 +1225,58 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM612PRO",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESM612PRO.Raspberry_Pink"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM612PRO.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM612PRO.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM612PRO.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM612PRO.Black_Purple_Green"
+      },
+      {
+        "key": "Vajra_Red",
+        "value": "#F51D00",
+        "name": "common.products.ESM612PRO.Vajra_Red"
+      },
+      {
+        "key": "Emerald_Wind",
+        "value": "#00D0F5",
+        "name": "common.products.ESM612PRO.Emerald_Wind"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.ESM612PRO.Flame_Orange"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM612PRO.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESM622MAX",
@@ -787,7 +1310,43 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM622MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM622MAX.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM622MAX.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM622MAX.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM622MAX.Black_Purple_Green"
+      },
+      {
+        "key": "Phantom_Green",
+        "value": "#1B5A16",
+        "name": "common.products.ESM622MAX.Phantom_Green"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM622MAX.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Gray_Black_Red"
   },
   {
     "model": "ESM622PRO",
@@ -821,7 +1380,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM622PRO",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM622PRO.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM622PRO.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM622PRO.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM622PRO.Black_Purple_Green"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM622PRO.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Gray_Black_Red"
   },
   {
     "model": "ESM652PRO",
@@ -855,7 +1445,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM652PRO",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.ESM652PRO.Raspberry_Pink"
+      },
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM652PRO.Gray_Black_Red"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "ESM672MAX",
@@ -889,7 +1495,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM672MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM672MAX.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM672MAX.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM672MAX.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM672MAX.Black_Purple_Green"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM672MAX.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Gray_Black_Red"
   },
   {
     "model": "ESM672PRO",
@@ -923,7 +1560,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/ESM672PRO",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Gray_Black_Red",
+        "value": "#2B2B2B",
+        "name": "common.products.ESM672PRO.Gray_Black_Red"
+      },
+      {
+        "key": "Black_Gray_Orange",
+        "value": "#FFA458",
+        "name": "common.products.ESM672PRO.Black_Gray_Orange"
+      },
+      {
+        "key": "White_Black_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.ESM672PRO.White_Black_Yellow"
+      },
+      {
+        "key": "Black_Purple_Green",
+        "value": "#7131C9",
+        "name": "common.products.ESM672PRO.Black_Purple_Green"
+      },
+      {
+        "key": "Black_Gray_Green",
+        "value": "#9CEA60",
+        "name": "common.products.ESM672PRO.Black_Gray_Green"
+      }
+    ],
+    "current_color": "Gray_Black_Red"
   },
   {
     "model": "MT560",
@@ -959,7 +1627,38 @@
         "usage_page": 1,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/MT560",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Pure_Black",
+        "value": "#000000",
+        "name": "common.products.MT560.Pure_Black"
+      },
+      {
+        "key": "Warm_Tea",
+        "value": "#EBE1D4",
+        "name": "common.products.MT560.Warm_Tea"
+      },
+      {
+        "key": "Gull_Blue",
+        "value": "#C9DAE7",
+        "name": "common.products.MT560.Gull_Blue"
+      },
+      {
+        "key": "Sprout_Green",
+        "value": "#C6E5C9",
+        "name": "common.products.MT560.Sprout_Green"
+      },
+      {
+        "key": "Indigo_Purple",
+        "value": "#E9DCDC",
+        "name": "common.products.MT560.Indigo_Purple"
+      }
+    ],
+    "current_color": "Pure_Black"
   },
   {
     "model": "MT770L",
@@ -995,7 +1694,18 @@
         "usage_page": 1,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/MT770L",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Dark_Grey",
+        "value": "#2D2D2D",
+        "name": "common.products.MT770L.Dark_Grey"
+      }
+    ],
+    "current_color": "Dark_Grey"
   },
   {
     "model": "VT0",
@@ -1031,7 +1741,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT0",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Frozen_Blue",
+        "value": "#65A5C5",
+        "name": "common.products.VT0.Frozen_Blue"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT0.White"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT0.Black"
+      }
+    ],
+    "current_color": "Frozen_Blue"
   },
   {
     "model": "VT0 Air MAX",
@@ -1067,7 +1798,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT0Air MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT0Air_MAX.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT0 MAX",
@@ -1103,7 +1845,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT0 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Frozen_Blue",
+        "value": "#65A5C5",
+        "name": "common.products.VT0_MAX.Frozen_Blue"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT0_MAX.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT0_MAX.White"
+      }
+    ],
+    "current_color": "Frozen_Blue"
   },
   {
     "model": "VT0 MAX MASTER",
@@ -1139,7 +1902,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT0 MAX MASTER",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT0_MAX_MASTER.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT1",
@@ -1175,7 +1952,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT1",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT1.Flame_Orange"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT1.White"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT1.Black"
+      }
+    ],
+    "current_color": "Flame_Orange"
   },
   {
     "model": "VT1 MAX",
@@ -1211,7 +2009,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT1 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT1_MAX.Flame_Orange"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT1_MAX.White"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT1_MAX.Black"
+      }
+    ],
+    "current_color": "Flame_Orange"
   },
   {
     "model": "VT1 SE",
@@ -1242,7 +2061,18 @@
         "usage_page": 65392,
         "usage": 113
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT1 SE",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT1_SE.Black"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT1S MAX V2",
@@ -1278,7 +2108,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT1S MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT1S_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT1S_MAX_V2.White"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT1S_MAX_V2.Flame_Orange"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT1S V2",
@@ -1314,7 +2165,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT1S V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT1S_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT1S_V2.White"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT1S_V2.Flame_Orange"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT2",
@@ -1350,7 +2222,43 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT2_MAX.Raspberry_Pink"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2_MAX.Black"
+      },
+      {
+        "key": "Skyline_Violet",
+        "value": "#684091",
+        "name": "common.products.VT2_MAX.Skyline_Violet"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT2_MAX.Fluorescent_Yellow"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2_MAX.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2_MAX.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT2 Air MAX V2",
@@ -1386,7 +2294,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT2Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT2 MAX",
@@ -1422,7 +2341,43 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT2_MAX.Raspberry_Pink"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2_MAX.Black"
+      },
+      {
+        "key": "Skyline_Violet",
+        "value": "#684091",
+        "name": "common.products.VT2_MAX.Skyline_Violet"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT2_MAX.Fluorescent_Yellow"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2_MAX.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2_MAX.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT2 MAX GEN-3",
@@ -1458,7 +2413,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 MAX GEN-3",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2_MAX_GEN_3.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2_MAX_GEN_3.White"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT2 MAX MASTER V2",
@@ -1494,7 +2465,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT2_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT2 MAX V2",
@@ -1530,7 +2515,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2_MAX_V2.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2_MAX_V2.Lava_Red"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT2_MAX_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT2 RT MASTER V2",
@@ -1566,7 +2577,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 RT MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "First_Light",
+        "value": "#312F2F",
+        "name": "common.products.VT2_RT_MASTER_V2.First_Light"
+      },
+      {
+        "key": "Night_Erosion",
+        "value": "#FF6CB6",
+        "name": "common.products.VT2_RT_MASTER_V2.Night_Erosion"
+      },
+      {
+        "key": "Void",
+        "value": "#828282",
+        "name": "common.products.VT2_RT_MASTER_V2.Void"
+      },
+      {
+        "key": "Ink_Veil",
+        "value": "#404040",
+        "name": "common.products.VT2_RT_MASTER_V2.Ink_Veil"
+      }
+    ],
+    "current_color": "First_Light"
   },
   {
     "model": "VT2 RT V2",
@@ -1602,7 +2639,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 RT V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Polar_Day",
+        "value": "#DDDDDD",
+        "name": "common.products.VT2_RT_V2.Polar_Day"
+      },
+      {
+        "key": "Sakura_Glide",
+        "value": "#FF6CB6",
+        "name": "common.products.VT2_RT_V2.Sakura_Glide"
+      },
+      {
+        "key": "Moon_Quench",
+        "value": "#828282",
+        "name": "common.products.VT2_RT_V2.Moon_Quench"
+      },
+      {
+        "key": "Shadow_Veil",
+        "value": "#404040",
+        "name": "common.products.VT2_RT_V2.Shadow_Veil"
+      }
+    ],
+    "current_color": "Polar_Day"
   },
   {
     "model": "VT2 ULTRA V2",
@@ -1637,7 +2700,18 @@
         "usage_page": 65519,
         "usage": 0
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 ULTRA V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Crimson",
+        "value": "#914040",
+        "name": "common.products.VT2_ULTRA_V2.Metallic_Crimson"
+      }
+    ],
+    "current_color": "Metallic_Crimson"
   },
   {
     "model": "VT2 V2",
@@ -1673,7 +2747,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2_V2.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2_V2.Lava_Red"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT2_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT2K MAX",
@@ -1708,7 +2808,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2K MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT2K_MAX.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT2S Air MAX V2",
@@ -1744,7 +2855,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2SAir MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT2SAir_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT2S MAX MASTER V2",
@@ -1780,7 +2902,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2S MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT2S_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT2S MAX V2",
@@ -1816,7 +2952,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2S MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2S_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2S_MAX_V2.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2S_MAX_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT2S V2",
@@ -1852,7 +3009,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT2S V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT2S_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT2S_V2.White"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT2S_V2.Lava_Red"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT2S_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3",
@@ -1888,7 +3071,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3.Raspberry_Pink"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3.White"
+      },
+      {
+        "key": "Ice_Berry_Pink",
+        "value": "#BD8E9E",
+        "name": "common.products.VT3.Ice_Berry_Pink"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT3.Flame_Orange"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "VT3 Air MAX V2",
@@ -1919,7 +3133,18 @@
         "usage_page": 65280,
         "usage": 14
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT3Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT3 MAX",
@@ -1955,7 +3180,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3_MAX.Raspberry_Pink"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3_MAX.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3_MAX.White"
+      },
+      {
+        "key": "Ice_Berry_Pink",
+        "value": "#BD8E9E",
+        "name": "common.products.VT3_MAX.Ice_Berry_Pink"
+      }
+    ],
+    "current_color": "Raspberry_Pink"
   },
   {
     "model": "VT3 MAX GEN-3",
@@ -1991,7 +3242,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 MAX GEN-3",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3_MAX_GEN_3.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3_MAX_GEN_3.White"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3 MAX MASTER V2",
@@ -2027,7 +3294,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT3_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT3 MAX V2",
@@ -2063,7 +3344,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3_MAX_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3_MAX_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3_MAX_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3 PRO V2",
@@ -2099,7 +3406,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3_PRO_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3_PRO_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT3_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT3 V2",
@@ -2135,7 +3463,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT3_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3S",
@@ -2171,7 +3530,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3S.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3S.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3S.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3S.Raspberry_Pink"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT3S.Flame_Orange"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3S Air Max",
@@ -2207,7 +3597,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3SAir MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT3S_Air_Max.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT3S Air MAX V2",
@@ -2243,7 +3644,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3SAir MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT3SAir_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT3S MAX",
@@ -2279,7 +3691,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3S_MAX.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3S_MAX.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3S_MAX.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3S_MAX.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3S MAX MASTER",
@@ -2315,7 +3753,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S MAX MASTER",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT3S_MAX_MASTER.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT3S MAX MASTER V2",
@@ -2351,7 +3803,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT3S_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT3S MAX V2",
@@ -2387,7 +3853,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3S_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3S_MAX_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3S_MAX_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3S_MAX_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT3S PRO V2",
@@ -2423,7 +3915,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3S_PRO_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3S_PRO_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT3S_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT3S V2",
@@ -2459,7 +3972,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT3S V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT3S_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT3S_V2.White"
+      },
+      {
+        "key": "Fluorescent_Yellow",
+        "value": "#E1F049",
+        "name": "common.products.VT3S_V2.Fluorescent_Yellow"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT3S_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT3S_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT4 Air MAX V2",
@@ -2495,7 +4039,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT4Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT4Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT4 MAX MASTER V2",
@@ -2531,7 +4086,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT4 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT4_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT4 MAX V2",
@@ -2567,7 +4136,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT4 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT4_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT4_MAX_V2.White"
+      },
+      {
+        "key": "Mint_Green",
+        "value": "#9BDDD6",
+        "name": "common.products.VT4_MAX_V2.Mint_Green"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT4_MAX_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT4 V2",
@@ -2603,7 +4198,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT4 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT4_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT4_V2.White"
+      },
+      {
+        "key": "Mint_Green",
+        "value": "#9BDDD6",
+        "name": "common.products.VT4_V2.Mint_Green"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT4_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT6",
@@ -2639,7 +4260,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT6",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT6.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT6.White"
+      },
+      {
+        "key": "Desert_Brown",
+        "value": "#9E9083",
+        "name": "common.products.VT6.Desert_Brown"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT6 MAX",
@@ -2675,7 +4317,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT6 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT6_MAX.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT6_MAX.White"
+      },
+      {
+        "key": "Desert_Brown",
+        "value": "#9E9083",
+        "name": "common.products.VT6_MAX.Desert_Brown"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7",
@@ -2711,7 +4374,53 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7.White"
+      },
+      {
+        "key": "Deep_Blue",
+        "value": "#1757FF",
+        "name": "common.products.VT7.Deep_Blue"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7.Black"
+      },
+      {
+        "key": "Metallic_Crimson",
+        "value": "#914040",
+        "name": "common.products.VT7.Metallic_Crimson"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT7.Raspberry_Pink"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT7.Flame_Orange"
+      },
+      {
+        "key": "Metallic_Blue",
+        "value": "#4233E4",
+        "name": "common.products.VT7.Metallic_Blue"
+      },
+      {
+        "key": "Metallic_Purple",
+        "value": "#7100DE",
+        "name": "common.products.VT7.Metallic_Purple"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7 Air MAX V2",
@@ -2747,7 +4456,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT7Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT7 MAX",
@@ -2783,7 +4503,43 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7_MAX.White"
+      },
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7_MAX.Black"
+      },
+      {
+        "key": "Metallic_Crimson",
+        "value": "#914040",
+        "name": "common.products.VT7_MAX.Metallic_Crimson"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT7_MAX.Raspberry_Pink"
+      },
+      {
+        "key": "Metallic_Blue",
+        "value": "#4233E4",
+        "name": "common.products.VT7_MAX.Metallic_Blue"
+      },
+      {
+        "key": "Metallic_Purple",
+        "value": "#7100DE",
+        "name": "common.products.VT7_MAX.Metallic_Purple"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7 MAX GEN-3",
@@ -2819,7 +4575,23 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 MAX GEN-3",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7_MAX_GEN_3.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7_MAX_GEN_3.White"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7 MAX MASTER V2",
@@ -2855,7 +4627,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT7_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT7 MAX V2",
@@ -2891,7 +4677,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7_MAX_V2.White"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT7_MAX_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7_MAX_V2.Snowpeak_Blue"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7 PRO V2",
@@ -2927,7 +4739,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7_PRO_V2.White"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7_PRO_V2.Snowpeak_Blue"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT7_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT7 SE",
@@ -2958,7 +4791,18 @@
         "usage_page": 65392,
         "usage": 113
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 SE",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7_SE.Black"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7 V2",
@@ -2994,7 +4838,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7_V2.White"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT7_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7_V2.Snowpeak_Blue"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT7_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7S Air MAX V2",
@@ -3030,7 +4905,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7SAir MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT7SAir_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT7S MAX MASTER V2",
@@ -3066,7 +4952,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7S MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT7S_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT7S MAX V2",
@@ -3102,7 +5002,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7S MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7S_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7S_MAX_V2.White"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7S_MAX_V2.Snowpeak_Blue"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT7S PRO V2",
@@ -3138,7 +5059,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7S PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7S_PRO_V2.White"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7S_PRO_V2.Snowpeak_Blue"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT7S_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT7S V2",
@@ -3174,7 +5116,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT7S V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT7S_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT7S_V2.White"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT7S_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Snowpeak_Blue",
+        "value": "#47CEDD",
+        "name": "common.products.VT7S_V2.Snowpeak_Blue"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT7S_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT8 Air MAX V2",
@@ -3210,7 +5183,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT8Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT8Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT8 MAX MASTER V2",
@@ -3246,7 +5230,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT8 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT8_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT8 MAX V2",
@@ -3282,7 +5280,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT8 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT8_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT8_MAX_V2.White"
+      },
+      {
+        "key": "Misty_Shadow_Gray",
+        "value": "#979CAB",
+        "name": "common.products.VT8_MAX_V2.Misty_Shadow_Gray"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT8 V2",
@@ -3318,7 +5337,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT8 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT8_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT8_V2.White"
+      },
+      {
+        "key": "Misty_Shadow_Gray",
+        "value": "#979CAB",
+        "name": "common.products.VT8_V2.Misty_Shadow_Gray"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9",
@@ -3354,7 +5394,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9.Electric_Purple"
+      },
+      {
+        "key": "Flame_Orange",
+        "value": "#FF672E",
+        "name": "common.products.VT9.Flame_Orange"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT9.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9 Air MAX V2",
@@ -3390,7 +5461,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9Air MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT9Air_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT9 MAX",
@@ -3426,7 +5508,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9 MAX",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9_MAX.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9_MAX.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9_MAX.Electric_Purple"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9 MAX MASTER V2",
@@ -3462,7 +5565,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9 MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT9_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT9 MAX V2",
@@ -3498,7 +5615,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9_MAX_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9_MAX_V2.Electric_Purple"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9 PRO V2",
@@ -3534,7 +5672,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9 PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9_PRO_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9_PRO_V2.Electric_Purple"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT9_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT9 V2",
@@ -3570,7 +5729,38 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9 V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9_V2.Electric_Purple"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT9_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT9_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9S Air MAX V2",
@@ -3606,7 +5796,18 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9SAir MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Morning_Mist_Blue",
+        "value": "#ABD1F8",
+        "name": "common.products.VT9SAir_MAX_V2.Morning_Mist_Blue"
+      }
+    ],
+    "current_color": "Morning_Mist_Blue"
   },
   {
     "model": "VT9S MAX MASTER V2",
@@ -3642,7 +5843,21 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9S MAX MASTER V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Metallic_Iridescent",
+        "value": [
+          "#575593",
+          "#7DBFE1"
+        ],
+        "name": "common.products.VT9S_MAX_MASTER_V2.Metallic_Iridescent"
+      }
+    ],
+    "current_color": "Metallic_Iridescent"
   },
   {
     "model": "VT9S MAX V2",
@@ -3678,7 +5893,33 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9S MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9S_MAX_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9S_MAX_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9S_MAX_V2.Electric_Purple"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT9S_MAX_V2.Raspberry_Pink"
+      }
+    ],
+    "current_color": "Black"
   },
   {
     "model": "VT9S PRO V2",
@@ -3714,7 +5955,28 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9S PRO V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9S_PRO_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9S_PRO_V2.Electric_Purple"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT9S_PRO_V2.Lava_Red"
+      }
+    ],
+    "current_color": "White"
   },
   {
     "model": "VT9S V2",
@@ -3750,6 +6012,37 @@
         "usage_page": 65280,
         "usage": 1
       }
-    ]
+    ],
+    "assets_dir": "manifests/VT9S V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "layout_image": null,
+    "colors": [
+      {
+        "key": "Black",
+        "value": "#2B2B2B",
+        "name": "common.products.VT9S_V2.Black"
+      },
+      {
+        "key": "White",
+        "value": "#F8FAFF",
+        "name": "common.products.VT9S_V2.White"
+      },
+      {
+        "key": "Electric_Purple",
+        "value": "#684091",
+        "name": "common.products.VT9S_V2.Electric_Purple"
+      },
+      {
+        "key": "Raspberry_Pink",
+        "value": "#FF2558",
+        "name": "common.products.VT9S_V2.Raspberry_Pink"
+      },
+      {
+        "key": "Lava_Red",
+        "value": "#F51D00",
+        "name": "common.products.VT9S_V2.Lava_Red"
+      }
+    ],
+    "current_color": "Black"
   }
 ]

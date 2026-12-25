@@ -131,7 +131,17 @@ Manifest fields (sample: `VT9 MAX V2`):
     ]
   },
   "driver": "VT_nrf54L",
-  "ui": { "assetsDir": "manifests/VT9 MAX V2", "icon": "...", "colors": { ... } },
+  "ui": {
+    "assetsDir": "manifests/VT9 MAX V2",
+    "icon": "Hardware-Wireframe-Mouse",
+    "colors": {
+      "series": [
+        { "name": "common.products.VT9_MAX_V2.Black", "value": "#2B2B2B", "key": "Black" },
+        { "name": "common.products.VT9_MAX_V2.White", "value": "#F8FAFF", "key": "White" }
+      ],
+      "current": "Black"
+    }
+  },
   "capabilities": [
     { "type": "dpi", "config": { ... } },
     { "type": "lighting", "config": { "effects": [...] } },
@@ -152,9 +162,30 @@ update-related capabilities (`updateWCH`, `updateReceiver`, `update`). The UI
 uses these capabilities to show or hide tabs, and `layout.keys` to draw the
 keyboard/mouse maps.
 
-Our `catalog.json` keeps only compatibility metadata (model, kind, driver,
-main control, dongle model, VID/PIDs, transport, regions, global flag, HID
-filters). Full layouts and vendor artwork are not copied.
+Our `catalog.json` keeps compatibility metadata (model, kind, driver, main
+control, dongle model, VID/PIDs, transport, regions, global flag, HID filters,
+`assets_dir`, colour keys, icon/layout hints). Full layouts and vendor artwork
+are not copied into the repository.
+
+### Device image assets
+
+The bundle resolves images from the manifest's `ui.assetsDir` and colour keys
+through `I1(...)` → `https://hwsoft.rapoo.com/webdriver/AHUB_WEB/dist/<path>`:
+
+| UI usage | Relative path |
+| --- | --- |
+| Home / device card thumbnail | `<assetsDir>/thumb_<colorKey>.png` |
+| Mouse device view | `<assetsDir>/func_<colorKey>.png` |
+| Keyboard device frame | `<assetsDir>/frame-light.png` / `frame-dark.png` |
+| Dock / base preview | `<assetsDir>/func_base.png`, `func_light.png`, `func_logo.png` |
+| Report-rate artwork | `<assetsDir>/rt_<key>.png`, `rt_left.svg`, `rt_right.svg` |
+| Function key art | `<assetsDir>/func_<key>.png`, `<assetsDir>/<url>.svg` |
+
+Example: `manifests/VT9 MAX V2/thumb_Black.png` (688×494 RGBA) and
+`func_Black.png` (634×400 RGBA). Our app caches these locally via the optional
+`rapoo assets fetch` command (feature `assets-fetch`); the default build and
+GUI never download anything and fall back to vector artwork when the cache is
+empty.
 
 ## 6. Routes and screens
 

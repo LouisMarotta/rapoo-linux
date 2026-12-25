@@ -6,7 +6,9 @@
 //!   the official AHUB 2.0 web driver.
 //! * [`transport`] defines the narrow synchronous HID boundary and a scripted
 //!   in-memory implementation for tests.
-//! * [`catalog`] embeds the device metadata extracted from the official bundle.
+//! * [`catalog`] embeds the device metadata extracted from the official bundle,
+//!   and [`assets`] maps manifest asset directories/colours to official CDN
+//!   URLs and the local cache.
 //! * [`demo`] provides a deterministic, in-memory device so the CLI and UI can
 //!   be developed without opening real hardware.
 //!
@@ -15,6 +17,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod assets;
 pub mod catalog;
 pub mod demo;
 pub mod error;

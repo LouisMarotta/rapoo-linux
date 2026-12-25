@@ -27,8 +27,12 @@ Adversaries / failure modes:
   shows `MOCK SNAPSHOT`; firmware controls are disabled and explained.
 - Workspace lints: `unsafe_code = "forbid"`, `unwrap_used`/`expect_used` warn;
   errors are typed via `thiserror`, input validation returns errors.
-- No network client, no HTTP dependency, no telemetry, no account, no ads, no
-  auto-update.
+- No network client in the default build, no telemetry, no account, no ads, no
+  auto-update. The optional `assets-fetch` CLI feature (not default, not in CI)
+  can download public device images when the user runs `rapoo assets fetch`;
+  paths are validated (no traversal), writes are restricted to the cache
+  directory and files are written via a temporary file + rename. The GUI never
+  downloads anything.
 - CLI `doctor` reports: hardware backend disabled, `/dev/hidraw` not attempted,
   network/telemetry none.
 - No vendor images/firmware/JS bundles are stored in the repository.
@@ -91,8 +95,10 @@ Adversaries / failure modes:
 
 ## 6. Privacy
 
-- No network calls, no telemetry, no analytics, no ads, no login, no WeChat/QR
-  binding, no auto-update checks.
+- No network calls by default, no telemetry, no analytics, no ads, no login,
+  no WeChat/QR binding, no auto-update checks. The only exception is the
+  explicit `rapoo assets fetch` command (optional feature) downloading public
+  device images into the local cache; no account or device data is sent.
 - UI state is in memory only; no files are written in milestone 0. When
   persistence is added it should stay local (e.g. XDG config dir) and be
   documented/clearable.

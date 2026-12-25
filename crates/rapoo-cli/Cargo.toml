@@ -11,8 +11,13 @@ description = "Command-line interface and interactive native shell for Rapoo Lin
 name = "rapoo"
 path = "src/main.rs"
 
+[features]
+# Enables the explicit, user-invoked `rapoo assets fetch` downloader.
+assets-fetch = ["dep:curl"]
+
 [dependencies]
 clap.workspace = true
+curl = { version = "0.4", optional = true }
 rapoo-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true

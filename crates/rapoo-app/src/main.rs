@@ -1,6 +1,7 @@
 //! Native desktop shell entry point.
 
 mod app;
+mod textures;
 mod theme;
 mod views;
 mod widgets;
@@ -23,6 +24,8 @@ OPTIONS:
     --page <home|device|settings>
     --tab <overview|dpi|performance|buttons|lighting|firmware|settings>
     --accent <0-5>           Accent index (violet, blue, teal, lime, amber, rose)
+    --width <px>             Initial window width (default 1240)
+    --height <px>            Initial window height (default 800)
     -h, --help               Print this help
     -V, --version            Print version
 
@@ -33,6 +36,8 @@ SAFETY:
 
 fn main() -> ExitCode {
     let mut startup = Startup::default();
+    let mut window_width = 1240.0_f32;
+    let mut window_height = 800.0_f32;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -68,6 +73,20 @@ fn main() -> ExitCode {
                     return ExitCode::from(2);
                 }
             },
+            "--width" => match args.next().as_deref().and_then(|v| v.parse::<f32>().ok()) {
+                Some(value) if (800.0..=3840.0).contains(&value) => window_width = value,
+                _ => {
+                    eprintln!("error: --width expects 800..=3840");
+                    return ExitCode::from(2);
+                }
+            },
+            "--height" => match args.next().as_deref().and_then(|v| v.parse::<f32>().ok()) {
+                Some(value) if (600.0..=2160.0).contains(&value) => window_height = value,
+                _ => {
+                    eprintln!("error: --height expects 600..=2160");
+                    return ExitCode::from(2);
+                }
+            },
             "--accent" => match args.next().as_deref().and_then(|v| v.parse::<usize>().ok()) {
                 Some(index) if index < theme::ACCENTS.len() => startup.accent = Some(index),
                 _ => {
@@ -89,7 +108,7 @@ fn main() -> ExitCode {
         viewport: egui::ViewportBuilder::default()
             .with_title("Rapoo Linux — Native Hub")
             .with_app_id("rapoo-linux")
-            .with_inner_size([1240.0, 800.0])
+            .with_inner_size([window_width, window_height])
             .with_min_inner_size([1000.0, 660.0]),
         ..Default::default()
     };

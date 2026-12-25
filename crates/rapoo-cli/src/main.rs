@@ -8,6 +8,7 @@ use std::io::{self, BufRead, Write};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand, ValueEnum};
+use rapoo_core::assets;
 use rapoo_core::catalog::Catalog;
 use rapoo_core::demo::{DemoDevice, MAX_DPI, MIN_DPI, POLLING_RATES};
 use rapoo_core::model::{DeviceKind, LightEffect};
@@ -83,10 +84,41 @@ enum Command {
         #[command(subcommand)]
         action: ProtocolAction,
     },
+    /// Show or download official device images into the local cache.
+    Assets {
+        #[command(subcommand)]
+        action: AssetsAction,
+    },
     /// Print environment and safety diagnostics without touching hardware.
     Doctor,
     /// Start the interactive native shell.
     Shell,
+}
+
+#[derive(Debug, Subcommand)]
+enum AssetsAction {
+    /// Show the cache directory and how many manifest images are cached.
+    Status {
+        /// Limit to one model.
+        #[arg(long)]
+        model: Option<String>,
+    },
+    /// Download official AHUB device images into the local cache.
+    ///
+    /// Requires the optional `assets-fetch` feature. The default build has no
+    /// network client; only this explicit command downloads images, and it
+    /// only writes into the local cache directory.
+    Fetch {
+        /// Only fetch assets for this model.
+        #[arg(long)]
+        model: Option<String>,
+        /// Include all declared colour variants (not just the current one).
+        #[arg(long)]
+        all_colors: bool,
+        /// Re-download files that are already cached.
+        #[arg(long)]
+        force: bool,
+    },
 }
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
@@ -565,6 +597,7 @@ fn run(cli: &Cli, out: &Output) -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         Command::Protocol { action } => run_protocol(action, out)?,
+        Command::Assets { action } => run_assets(action, out, cli.regional)?,
         Command::Doctor => run_doctor(out),
         Command::Shell => run_shell(&mut demo)?,
     }
@@ -670,6 +703,202 @@ fn run_protocol(action: &ProtocolAction, out: &Output) -> Result<(), Box<dyn std
             );
         }
     }
+    Ok(())
+}
+
+fn run_assets(
+    action: &AssetsAction,
+    out: &Output,
+    regional: bool,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let catalog = Catalog::global();
+    match action {
+        AssetsAction::Status { model } => {
+            let entries = select_asset_entries(catalog, model.as_deref(), regional)?;
+            let mut total = 0usize;
+            let mut cached = 0usize;
+            let mut models = Vec::new();
+            for entry in &entries {
+                let candidates = assets::fetch_candidates(entry, false);
+                let entry_cached = candidates
+                    .iter()
+                    .filter(|relative| assets::is_cached(relative))
+                    .count();
+                total += candidates.len();
+                cached += entry_cached;
+                if model.is_some() {
+                    models.push(json!({
+                        "model": entry.model,
+                        "cached": entry_cached,
+                        "total": candidates.len(),
+                        "assets": candidates.iter().map(|relative| json!({
+                            "path": relative,
+                            "cached": assets::is_cached(relative),
+                            "url": assets::asset_url(relative),
+                        })).collect::<Vec<_>>(),
+                    }));
+                }
+            }
+            let payload = json!({
+                "cache_root": assets::cache_root(),
+                "assets_dir": assets::cache_assets_dir(),
+                "cached": cached,
+                "total": total,
+                "models": models,
+            });
+            out.emit(&payload, || {
+                let mut text = format!(
+                    "asset cache : {}\ncached      : {cached} / {total} files across {} models",
+                    assets::cache_assets_dir().display(),
+                    entries.len()
+                );
+                for row in &models {
+                    text.push_str(&format!(
+                        "\n  {:<22} {} / {} files",
+                        row["model"], row["cached"], row["total"]
+                    ));
+                }
+                if entries.len() > 1 {
+                    text.push_str(
+                        "\nRun `rapoo assets status --model <name>` to see individual files.",
+                    );
+                }
+                text
+            });
+        }
+        AssetsAction::Fetch {
+            model,
+            all_colors,
+            force,
+        } => {
+            #[cfg(not(feature = "assets-fetch"))]
+            {
+                let _ = (model, all_colors, force);
+                return Err(
+                    "asset fetching requires the optional feature: cargo run -p rapoo-cli --features assets-fetch -- assets fetch".into(),
+                );
+            }
+            #[cfg(feature = "assets-fetch")]
+            {
+                let entries = select_asset_entries(catalog, model.as_deref(), regional)?;
+                let mut fetched = 0usize;
+                let mut existing = 0usize;
+                let mut missing = 0usize;
+                let mut failed = 0usize;
+                for entry in &entries {
+                    for relative in assets::fetch_candidates(entry, *all_colors) {
+                        if !force && assets::is_cached(&relative) {
+                            existing += 1;
+                            continue;
+                        }
+                        let Some(url) = assets::asset_url(&relative) else {
+                            failed += 1;
+                            continue;
+                        };
+                        match download_asset(&url) {
+                            Ok(Some(bytes)) if !bytes.is_empty() => {
+                                match write_cached_asset(&relative, &bytes) {
+                                    Ok(()) => fetched += 1,
+                                    Err(error) => {
+                                        eprintln!("warn: {relative}: {error}");
+                                        failed += 1;
+                                    }
+                                }
+                            }
+                            Ok(_) => missing += 1,
+                            Err(error) => {
+                                eprintln!("warn: {url}: {error}");
+                                failed += 1;
+                            }
+                        }
+                    }
+                }
+                let payload = json!({
+                    "fetched": fetched,
+                    "already_cached": existing,
+                    "missing_on_cdn": missing,
+                    "failed": failed,
+                    "cache_root": assets::cache_root(),
+                    "assets_dir": assets::cache_assets_dir(),
+                });
+                out.emit(&payload, || {
+                    format!(
+                        "downloaded   : {fetched}\nalready cached: {existing}\nmissing on CDN: {missing}\nfailed       : {failed}\ncache        : {}",
+                        assets::cache_assets_dir().display()
+                    )
+                });
+            }
+        }
+    }
+    Ok(())
+}
+
+fn select_asset_entries(
+    catalog: &'static Catalog,
+    model: Option<&str>,
+    regional: bool,
+) -> Result<Vec<&'static rapoo_core::catalog::CatalogEntry>, Box<dyn std::error::Error>> {
+    if let Some(name) = model {
+        let entry = catalog
+            .find(name)
+            .ok_or_else(|| format!("model not found: {name}"))?;
+        Ok(vec![entry])
+    } else {
+        Ok(catalog.filter(None, regional, ""))
+    }
+}
+
+#[cfg(feature = "assets-fetch")]
+fn download_asset(url: &str) -> Result<Option<Vec<u8>>, String> {
+    use curl::easy::Easy;
+    use std::sync::{Arc, Mutex};
+
+    let mut easy = Easy::new();
+    easy.url(url).map_err(|error| error.to_string())?;
+    easy.follow_location(true)
+        .map_err(|error| error.to_string())?;
+    easy.useragent("rapoo-linux asset cache (offline app)")
+        .map_err(|error| error.to_string())?;
+    easy.fail_on_error(false)
+        .map_err(|error| error.to_string())?;
+
+    let buffer = Arc::new(Mutex::new(Vec::new()));
+    let sink = Arc::clone(&buffer);
+    {
+        let mut transfer = easy.transfer();
+        transfer
+            .write_function(move |chunk| {
+                let mut guard = sink.lock().unwrap_or_else(|poison| poison.into_inner());
+                guard.extend_from_slice(chunk);
+                Ok(chunk.len())
+            })
+            .map_err(|error| error.to_string())?;
+        transfer.perform().map_err(|error| error.to_string())?;
+    }
+    let status = easy.response_code().map_err(|error| error.to_string())?;
+    let bytes = buffer
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner())
+        .clone();
+    match status {
+        200 => Ok(Some(bytes)),
+        403 | 404 => Ok(None),
+        other => Err(format!("HTTP {other}")),
+    }
+}
+
+#[cfg(feature = "assets-fetch")]
+fn write_cached_asset(relative: &str, bytes: &[u8]) -> Result<(), String> {
+    let path =
+        assets::cache_path(relative).ok_or_else(|| format!("unsafe asset path: {relative}"))?;
+    let parent = path
+        .parent()
+        .ok_or_else(|| format!("asset path has no parent: {relative}"))?;
+    std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
+    let file_name = assets::file_name(relative);
+    let temp = parent.join(format!(".{file_name}.tmp"));
+    std::fs::write(&temp, bytes).map_err(|error| error.to_string())?;
+    std::fs::rename(&temp, &path).map_err(|error| error.to_string())?;
     Ok(())
 }
 

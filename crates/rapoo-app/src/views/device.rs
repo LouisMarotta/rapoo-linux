@@ -80,7 +80,11 @@ fn sidebar(
 ) {
     widgets::card_with_margin(ui, p, 16, |ui| {
         ui.vertical_centered(|ui| {
-            widgets::mouse_art(ui, p, 150.0, 126.0);
+            if let Some(texture) = state.textures.thumb.as_ref() {
+                widgets::device_picture(ui, p, Some(texture), 150.0, 118.0, Icon::Mouse);
+            } else {
+                widgets::mouse_art(ui, p, 150.0, 126.0);
+            }
             ui.label(
                 RichText::new(&snapshot.model)
                     .size(15.0)
@@ -467,7 +471,16 @@ fn tab_buttons(
                 widgets::section_header(ui, p, "Buttons", "Select a physical button to remap.");
                 ui.add_space(4.0);
                 ui.vertical_centered(|ui| {
-                    widgets::mouse_art(ui, p, 132.0, 112.0);
+                    if let Some(texture) = state
+                        .textures
+                        .func
+                        .as_ref()
+                        .or(state.textures.thumb.as_ref())
+                    {
+                        widgets::device_picture(ui, p, Some(texture), 240.0, 138.0, Icon::Mouse);
+                    } else {
+                        widgets::mouse_art(ui, p, 132.0, 112.0);
+                    }
                 });
                 for button in &snapshot.buttons {
                     if list_row(

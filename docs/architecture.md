@@ -24,6 +24,7 @@ rapoo-linux/
 │   │       ├── protocol/     legacy.rs, smp.rs, cbor.rs, mod.rs
 │   │       ├── transport/    HidTransport trait + ReplayTransport
 │   │       ├── catalog.rs    embedded catalog + stats/filter
+│   │       ├── assets.rs     CDN URL + local cache path rules
 │   │       ├── model.rs      DeviceSnapshot, settings structs
 │   │       ├── demo.rs       DemoDevice + validation
 │   │       └── error.rs      Error/Result
@@ -32,6 +33,7 @@ rapoo-linux/
 │       └── src/
 │           ├── app.rs        AppState, Action, eframe::App
 │           ├── theme.rs      Palette tokens + style application
+│           ├── textures.rs   cached PNG -> egui texture loading
 │           ├── widgets.rs    vector icons + custom widgets
 │           └── views/        top bar, home, device, settings
 └── .github/workflows/ci.yml  fmt + clippy + test + build (no hardware)
@@ -80,6 +82,17 @@ writes for tests. The real backend is deliberately absent in milestone 0.
 `filters`. `Catalog::filter(kind, include_regional, query)` and `stats()` back
 the CLI and UI.
 
+### Assets and cache
+
+`assets.rs` maps catalog metadata to official asset paths/URLs
+(`encode_segment`, `asset_url`, `thumb_relative`, `device_relative`,
+`fetch_candidates`) and validates cache-relative paths against traversal. The
+cache root defaults to `$XDG_CACHE_HOME/rapoo-linux` (`~/.cache/rapoo-linux`)
+with `<root>/assets/<manifest path>` layout; `RAPOO_CACHE_DIR` overrides the
+root and `RAPOO_ASSET_DIR` adds a read-only lookup directory. No network code
+lives in `rapoo-core` or the GUI; the optional CLI feature `assets-fetch`
+performs explicit user-invoked downloads.
+
 ### Domain + demo
 
 `DeviceSnapshot` is the single read model used by the CLI and GUI: identity,
@@ -119,7 +132,10 @@ and makes it easy to move actions onto a worker thread later.
 - `eframe` with `glow` renderer, X11 + Wayland features, default fonts, no
   wgpu (smaller dependency tree / binary for this milestone).
 - All chrome is hand-painted: glass cards, pills, sliders, switches, icons,
-  mouse illustration, background glows. No images or icon fonts are loaded.
+  mouse illustration, background glows. No icon fonts are loaded.
+- Cached device PNGs (`thumb_<key>.png`, `func_<key>.png`) are decoded with the
+  pure-Rust `png` crate into egui textures at startup; missing files fall back
+  to the vector mouse artwork. The home gallery shows a few featured models.
 - Theme/accent changes update the egui style and the palette in one place.
 - Default window 1240×800, minimum 1000×660; content scrolls vertically.
 

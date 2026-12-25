@@ -48,10 +48,11 @@ illustration.
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Home:** hero text → device hero card (mouse art, chips, battery ring,
-  DPI/polling stats, actions) + safety card (hardware off, checks, read-only
-  rail) → 4 catalog stat cards → supported families + "Try the shared core"
-  CLI commands → disclaimer footer.
+- **Home:** hero text → device hero card (cached official device image or
+  vector fallback, chips, battery ring, DPI/polling stats, actions) + safety
+  card (hardware off, checks, read-only rail) → 4 catalog stat cards → device
+  gallery with cached thumbnails of featured models → supported families +
+  "Try the shared core" CLI commands → disclaimer footer.
 - **Device:** header with model/IDs and `CONNECTED` + `MOCK SNAPSHOT` badges;
   left sidebar card (mini device, battery, section nav, "Demo data only");
   main content card per tab:
@@ -89,11 +90,21 @@ padding.
 
 `widgets.rs` provides `card`, `badge`, `nav_pill`, `icon_button`,
 `primary_button`, `ghost_button`, `choice_chip`, `metric_card`, `battery_ring`,
-`mouse_art`, `toggle_row`, `slider_row` (custom slider), `info_row`,
+`mouse_art`, `device_picture` (cached texture or vector fallback), `toggle_row`,
+`slider_row` (custom slider), `info_row`,
 `sidebar_item`, `lighting_preview`, `progress_bar`, and a vector `Icon` set
 (Home, Mouse, Gear, Shield, Sun, Moon, Battery, Bolt, Palette, Sliders,
 Keyboard, Lock, Info, Check, ChevronRight, Sparkle, Warning, Layers,
 Crosshair, Key, Bulb, Chip, Grid, Reset). No image or icon-font dependency.
+
+### Device imagery
+
+The official manifests name images via `ui.assetsDir` + colour key
+(`thumb_<key>.png`, `func_<key>.png`, `frame-light/dark.png`). The app reads
+them from `~/.cache/rapoo-linux/assets` (populated only by the explicit
+`rapoo assets fetch` CLI command) and shows them in the home hero, device
+sidebar, Buttons tab and home gallery. When the cache is empty it falls back to
+the vector mouse illustration, so the UI still works offline out of the box.
 
 ### Safety labeling
 
@@ -129,6 +140,7 @@ state and notes say so; firmware actions are visibly disabled.
 
 - `docs/assets/home-light.png`
 - `docs/assets/device-overview-light.png`
+- `docs/assets/device-buttons-light.png`
 - `docs/assets/device-lighting-dark.png`
 
 ## 6. Alternatives considered

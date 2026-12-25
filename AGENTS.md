@@ -34,11 +34,15 @@ The real Linux HID transport is deliberately not implemented yet.
 3. **Never send risky commands** (firmware erase/write/reset, pairing, admin
    mode, factory reset, config/DPI/lighting/macro writes) to real hardware from
    agents, tests, scripts or CI. Firmware flashing is explicitly out of scope.
-4. **No runtime network access.** No telemetry, analytics, ads, cloud accounts,
-   WeChat/QR login, auto-update or remote asset loading. The official site's
-   `/apiAuth`, `/apiDriver`, `/apiAds`, cnzz and firmware download URLs are
-   reference material only. Firmware metadata fetching belongs to a later,
-   explicitly opt-in phase.
+4. **No runtime network access by default.** No telemetry, analytics, ads,
+   cloud accounts, WeChat/QR login, auto-update or remote asset loading. The
+   official site's `/apiAuth`, `/apiDriver`, `/apiAds`, cnzz and firmware
+   download URLs are reference material only. Firmware metadata fetching
+   belongs to a later, explicitly opt-in phase.
+   **Single explicit exception:** `rapoo assets fetch` (optional Cargo feature
+   `assets-fetch`, never in the default build/CI/GUI) downloads public device
+   images from the official AHUB CDN into the local cache when the user runs
+   it. The GUI only reads cached files; it never downloads.
 5. **No `unsafe` code** in workspace crates (`unsafe_code = "forbid"`). Do not
    remove the workspace lint.
 6. **Treat vendor data as untrusted input.** Validate lengths, CRC, bounds and
@@ -63,6 +67,11 @@ cargo run -p rapoo-cli -- models --kind mouse
 cargo run -p rapoo-cli -- protocol encode-read 0x0880
 cargo run -p rapoo-cli -- doctor
 cargo run -p rapoo-cli -- shell
+
+# Optional local image cache (explicit user-invoked download)
+cargo run -p rapoo-cli -- assets status
+cargo run -p rapoo-cli --features assets-fetch -- assets fetch
+cargo run -p rapoo-cli --features assets-fetch -- assets fetch --model "VT9 MAX V2" --all-colors
 
 # Native UI
 cargo run -p rapoo-app
@@ -94,8 +103,13 @@ Dependency direction is strict: `rapoo-cli` and `rapoo-app` depend on
 - `rapoo-core/src/transport/` — narrow synchronous `HidTransport` trait and
   `ReplayTransport` for tests. The real hidraw backend does not exist yet.
 - `rapoo-core/src/catalog.rs` + `data/catalog.json` — embedded metadata for 108
-  manifests extracted from the official bundle (86 flagged global). Do not add
+  manifests extracted from the official bundle (86 flagged global), including
+  `assets_dir`, `colors`, `current_color` and `layout_image`. Do not add
   vendor images/firmware or the minified JS bundle to this repository.
+- `rapoo-core/src/assets.rs` — official CDN URL encoding, cache lookup
+  (`~/.cache/rapoo-linux/assets`, `RAPOO_CACHE_DIR` / `RAPOO_ASSET_DIR`) and
+  asset filename rules (`thumb_<key>.png`, `func_<key>.png`, `frame-light.png`,
+  `frame-dark.png`, `func_base.png`). Pure path/URL logic, no network I/O.
 - `rapoo-core/src/model.rs` — shared `DeviceSnapshot` / settings structs.
 - `rapoo-core/src/demo.rs` — deterministic `DemoDevice` plus validation.
 - `rapoo-cli/src/main.rs` — clap CLI and interactive shell. All commands use
@@ -107,6 +121,8 @@ Dependency direction is strict: `rapoo-cli` and `rapoo-app` depend on
   `theme.rs`.
 - `rapoo-app/src/views/` — top bar, Home, Device tabs, Settings. No protocol
   logic in views.
+- `rapoo-app/src/textures.rs` — decodes cached PNGs (`png` crate) into egui
+  textures; falls back to vector art when the cache is empty. No network I/O.
 
 See `docs/architecture.md` for the full picture.
 
@@ -172,7 +188,11 @@ See `docs/architecture.md` for the full picture.
 
 `crates/rapoo-core/data/catalog.json` holds one object per manifest:
 `model`, `kind`, `driver`, `main_control`, `dongle_model`, `vid`, `pids`,
-`current_pid`, `transport`, `regions`, `global`, `filters`. Source: the static
+`current_pid`, `transport`, `regions`, `global`, `filters`, `assets_dir`,
+`icon`, `layout_image`, `colors`, `current_color`. Asset files are resolved as
+`<assets_dir>/thumb_<color>.png` (cards), `func_<color>.png` (mice),
+`frame-light.png`/`frame-dark.png` (keyboards), `func_base.png` (docks) and
+cached locally, never committed. Source: the static
 manifest objects in `index-Cb1PF5vF.js` from
 `https://hwsoft.rapoo.com/webdriver/AHUB_WEB/dist/assets/js/`. The site logged
 `[manifests] loaded 98/115`; static AST extraction recovered 108 manifest

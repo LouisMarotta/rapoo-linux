@@ -97,6 +97,11 @@ pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action
         );
     });
 
+    if !state.textures.featured.is_empty() {
+        ui.add_space(18.0);
+        gallery_card(ui, p, &state.textures.featured);
+    }
+
     ui.add_space(18.0);
 
     // Families + CLI
@@ -131,7 +136,11 @@ fn hero_card(ui: &mut Ui, p: &Palette, state: &AppState, actions: &mut Vec<Actio
     let snapshot = state.demo.snapshot();
     widgets::card(ui, p, |ui| {
         ui.horizontal_top(|ui| {
-            widgets::mouse_art(ui, p, 188.0, 238.0);
+            if let Some(texture) = state.textures.thumb.as_ref() {
+                widgets::device_picture(ui, p, Some(texture), 196.0, 220.0, Icon::Mouse);
+            } else {
+                widgets::mouse_art(ui, p, 188.0, 238.0);
+            }
             ui.add_space(12.0);
             ui.vertical(|ui| {
                 ui.horizontal_wrapped(|ui| {
@@ -305,6 +314,54 @@ fn safety_item(ui: &mut Ui, p: &Palette, icon: Icon, title: &str, detail: &str) 
             ui.add_space(1.0);
             ui.label(RichText::new(title).size(13.0).strong().color(p.text));
             ui.label(RichText::new(detail).size(11.5).color(p.muted));
+        });
+    });
+}
+
+fn gallery_card(ui: &mut Ui, p: &Palette, featured: &[crate::textures::FeaturedTexture]) {
+    widgets::card(ui, p, |ui| {
+        widgets::section_header(
+            ui,
+            p,
+            "Device gallery",
+            "Cached from the official AHUB asset tree and loaded offline.",
+        );
+        ui.add_space(6.0);
+        let count = featured.len() as f32;
+        let gap = 12.0;
+        let item_w = ((ui.available_width() - gap * (count - 1.0)) / count).max(140.0);
+        ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            for (index, item) in featured.iter().enumerate() {
+                if index > 0 {
+                    ui.add_space(gap);
+                }
+                widgets::column(ui, item_w, |ui| {
+                    egui::Frame::new()
+                        .fill(p.subtle_fill())
+                        .corner_radius(16.0)
+                        .inner_margin(egui::Margin::symmetric(10, 10))
+                        .show(ui, |ui| {
+                            ui.set_min_width(item_w - 20.0);
+                            ui.vertical_centered(|ui| {
+                                widgets::device_picture(
+                                    ui,
+                                    p,
+                                    Some(&item.texture),
+                                    item_w - 24.0,
+                                    100.0,
+                                    Icon::Mouse,
+                                );
+                                ui.label(
+                                    RichText::new(&item.model).size(13.0).strong().color(p.text),
+                                );
+                                ui.label(
+                                    RichText::new(item.kind.label()).size(11.0).color(p.muted),
+                                );
+                            });
+                        });
+                });
+            }
         });
     });
 }
