@@ -1,0 +1,3 @@
+# Tests are allowed to use unwrap/expect; library and binary code is not.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

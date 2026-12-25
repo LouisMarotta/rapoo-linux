@@ -1,0 +1,23 @@
+[package]
+name = "rapoo-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Native desktop shell for Rapoo Linux"
+
+[[bin]]
+name = "rapoo-hub"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+rapoo-core.workspace = true
+
+[features]
+# Enables eframe's built-in `EFRAME_SCREENSHOT_TO=...png` developer hook.
+screenshot = ["eframe/__screenshot"]
+
+[lints]
+workspace = true

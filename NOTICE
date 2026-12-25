@@ -1,0 +1,11 @@
+NOTICE
+
+Rapoo Linux is an unofficial community project and is not affiliated with,
+endorsed by, or sponsored by Rapoo.
+
+"Rapoo", "AHUB" and product names are trademarks of their respective owners.
+They are used here only for identification and interoperability.
+
+Protocol findings were derived from the public AHUB 2.0 web driver and public
+reverse-engineering documentation. No vendor firmware, artwork or minified
+JavaScript bundles are redistributed in this repository.

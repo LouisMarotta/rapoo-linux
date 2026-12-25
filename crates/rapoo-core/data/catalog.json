@@ -1,0 +1,3755 @@
+[
+  {
+    "model": "ESPR5",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "ESPR5",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5189
+    ],
+    "current_pid": 5189,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESPR7",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "ESPR7",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5208
+    ],
+    "current_pid": 5208,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESPR7PRO",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "ESPR7PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5200
+    ],
+    "current_pid": 5200,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESPR8",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "ESPR8",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5198
+    ],
+    "current_pid": 5198,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      }
+    ]
+  },
+  {
+    "model": "ESPR8PRO",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "ESPR8PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5185
+    ],
+    "current_pid": 5185,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      },
+      {
+        "type": "updateWCHBoot",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "P5 PLUS",
+    "kind": "base",
+    "driver": "Telink_Base",
+    "main_control": "P5 PLUS",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18471
+    ],
+    "current_pid": 18471,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "P6 PLUS",
+    "kind": "base",
+    "driver": "Telink_Base",
+    "main_control": "P6 PLUS",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18469
+    ],
+    "current_pid": 18469,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "VPR8 PLUS",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "VPR8 PLUS",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5197
+    ],
+    "current_pid": 5197,
+    "transport": "HID",
+    "regions": [
+      "global",
+      "china_game"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      },
+      {
+        "type": "updateWCHBoot",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VPR8 RT MASTER",
+    "kind": "base",
+    "driver": "VT_nrf54L_Base",
+    "main_control": "VPR8 RT MASTER",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      5210
+    ],
+    "current_pid": 5210,
+    "transport": "HID",
+    "regions": [
+      "global",
+      "china_game"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      },
+      {
+        "type": "updateWCHBoot",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 RT NANO",
+    "kind": "dongle",
+    "driver": "LM20RT",
+    "main_control": "VT2 RT NANO",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      6948
+    ],
+    "current_pid": 6948,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "pairing",
+        "usage_page": 65280,
+        "usage": 2
+      }
+    ]
+  },
+  {
+    "model": "A83 Air",
+    "kind": "keyboard",
+    "driver": "TelinkKeyboard",
+    "main_control": "A83 Air",
+    "dongle_model": "Dongle_Telink",
+    "vid": 9390,
+    "pids": [
+      18452,
+      6420
+    ],
+    "current_pid": 18452,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "globle"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "Ace 68 Turbo",
+    "kind": "keyboard",
+    "driver": "GCOME_AP",
+    "main_control": "Ace 68 Turbo",
+    "dongle_model": null,
+    "vid": 14391,
+    "pids": [
+      12326
+    ],
+    "current_pid": 12326,
+    "transport": "HID",
+    "regions": [
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 1,
+        "usage": 0
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESK800-75RT",
+    "kind": "keyboard",
+    "driver": "OHID",
+    "main_control": "ESK800-75RT",
+    "dongle_model": null,
+    "vid": 11836,
+    "pids": [
+      22341
+    ],
+    "current_pid": 22341,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65440,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESK900-75RT",
+    "kind": "keyboard",
+    "driver": "CH585M",
+    "main_control": "ESK900-75RT",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18474
+    ],
+    "current_pid": 18474,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65392,
+        "usage": 113
+      }
+    ]
+  },
+  {
+    "model": "ESK900-83RT",
+    "kind": "keyboard",
+    "driver": "CH585M",
+    "main_control": "ESK900-83RT",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18459
+    ],
+    "current_pid": 18459,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65392,
+        "usage": 113
+      }
+    ]
+  },
+  {
+    "model": "ESK900-98RT",
+    "kind": "keyboard",
+    "driver": "CH585M",
+    "main_control": "ESK900-98RT",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18458
+    ],
+    "current_pid": 18458,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65392,
+        "usage": 113
+      }
+    ]
+  },
+  {
+    "model": "V700diy-75",
+    "kind": "keyboard",
+    "driver": "TelinkKeyboard",
+    "main_control": "V700diy-75",
+    "dongle_model": "Dongle_Telink",
+    "vid": 9390,
+    "pids": [
+      18439,
+      6407
+    ],
+    "current_pid": 18439,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "V700diy-87",
+    "kind": "keyboard",
+    "driver": "TelinkKeyboard",
+    "main_control": "V700diy-87",
+    "dongle_model": "Dongle_Telink",
+    "vid": 9390,
+    "pids": [
+      18438,
+      6406
+    ],
+    "current_pid": 18438,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "V700diy-98",
+    "kind": "keyboard",
+    "driver": "TelinkKeyboard",
+    "main_control": "V700diy-98 LRV",
+    "dongle_model": "Dongle_Telink",
+    "vid": 9390,
+    "pids": [
+      18468,
+      6436
+    ],
+    "current_pid": 18468,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "V700diy-98",
+    "kind": "keyboard",
+    "driver": "TelinkKeyboard",
+    "main_control": "V700diy-98",
+    "dongle_model": "Dongle_Telink",
+    "vid": 9390,
+    "pids": [
+      18437,
+      6405
+    ],
+    "current_pid": 18437,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "VT68",
+    "kind": "keyboard",
+    "driver": "GCOME_AP",
+    "main_control": "VT68",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18482
+    ],
+    "current_pid": 18482,
+    "transport": "HID",
+    "regions": [
+      "china_game"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 1,
+        "usage": 0
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM612ACE",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM612ACE",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17997
+    ],
+    "current_pid": 17997,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM612MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM612MAX",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      18049
+    ],
+    "current_pid": 18049,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM612PRO",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM612PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17969
+    ],
+    "current_pid": 17969,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM622MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM622MAX",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17975
+    ],
+    "current_pid": 17975,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM622PRO",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM622PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17970
+    ],
+    "current_pid": 17970,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM652PRO",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM652PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17971
+    ],
+    "current_pid": 17971,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM672MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM672MAX",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17984
+    ],
+    "current_pid": 17984,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "ESM672PRO",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "ESM672PRO",
+    "dongle_model": null,
+    "vid": 9390,
+    "pids": [
+      17973
+    ],
+    "current_pid": 17973,
+    "transport": "HID",
+    "regions": [
+      "china_cybercafe"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "MT560",
+    "kind": "mouse",
+    "driver": "Telink8273_Mouse",
+    "main_control": "MT560",
+    "dongle_model": "Dongle_Telink82",
+    "vid": 9390,
+    "pids": [
+      17668,
+      6258
+    ],
+    "current_pid": 17668,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "china_office"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      },
+      {
+        "type": "updateReceiver",
+        "usage_page": 1,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "MT770L",
+    "kind": "mouse",
+    "driver": "Telink8273_Mouse",
+    "main_control": "MT770L",
+    "dongle_model": "Dongle_Telink82",
+    "vid": 9390,
+    "pids": [
+      19456,
+      7168
+    ],
+    "current_pid": 19456,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "china_office"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      },
+      {
+        "type": "updateReceiver",
+        "usage_page": 1,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "VT0",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT0",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17936,
+      5136
+    ],
+    "current_pid": 17936,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT0 Air MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT0Air MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18081,
+      5281
+    ],
+    "current_pid": 18081,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT0 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT0 MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17952,
+      5152
+    ],
+    "current_pid": 17952,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT0 MAX MASTER",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT0 MAX MASTER",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      17994,
+      5194
+    ],
+    "current_pid": 17994,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT1",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT1",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17941,
+      5141
+    ],
+    "current_pid": 17941,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT1 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT1 MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17988,
+      5188
+    ],
+    "current_pid": 17988,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT1 SE",
+    "kind": "mouse",
+    "driver": "VT_CH584",
+    "main_control": "VT1 SE",
+    "dongle_model": "Dongle_CH591",
+    "vid": 9390,
+    "pids": [
+      18961,
+      6673
+    ],
+    "current_pid": 18961,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 15
+      },
+      {
+        "type": "update",
+        "usage_page": 65392,
+        "usage": 113
+      }
+    ]
+  },
+  {
+    "model": "VT1S MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT1S MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19210,
+      6922
+    ],
+    "current_pid": 19210,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT1S V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT1S V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18026,
+      5226
+    ],
+    "current_pid": 18026,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17954,
+      5154
+    ],
+    "current_pid": 17954,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19218,
+      6930
+    ],
+    "current_pid": 19218,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2 MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17955,
+      5155
+    ],
+    "current_pid": 17955,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 MAX GEN-3",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2 MAX GEN-3",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19223,
+      6935
+    ],
+    "current_pid": 19223,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18037,
+      5237
+    ],
+    "current_pid": 18037,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19209,
+      6921
+    ],
+    "current_pid": 19209,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 RT MASTER V2",
+    "kind": "mouse",
+    "driver": "LM20RT",
+    "main_control": "VT2 RT MASTER V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19233,
+      6945
+    ],
+    "current_pid": 19233,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 RT V2",
+    "kind": "mouse",
+    "driver": "LM20RT",
+    "main_control": "VT2 RT V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19232,
+      6944
+    ],
+    "current_pid": 19232,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2 ULTRA V2",
+    "kind": "mouse",
+    "driver": "Telink3228C_Mouse",
+    "main_control": "VT2 ULTRA V2",
+    "dongle_model": "Dongle_Telink3228C",
+    "vid": 9390,
+    "pids": [
+      18034,
+      5234
+    ],
+    "current_pid": 18034,
+    "transport": "HID",
+    "regions": [
+      "china_game"
+    ],
+    "global": false,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65308,
+        "usage": 146
+      },
+      {
+        "type": "pairing",
+        "usage_page": 12,
+        "usage": 1
+      },
+      {
+        "type": "update",
+        "usage_page": 65519,
+        "usage": 0
+      }
+    ]
+  },
+  {
+    "model": "VT2 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18024,
+      5224
+    ],
+    "current_pid": 18024,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2K MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2K MAX",
+    "dongle_model": "Dongle_NordicL15",
+    "vid": 9390,
+    "pids": [
+      18084,
+      5284
+    ],
+    "current_pid": 18084,
+    "transport": "HID",
+    "regions": [
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2S Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2SAir MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19219,
+      6931
+    ],
+    "current_pid": 19219,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2S MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2S MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18038,
+      5238
+    ],
+    "current_pid": 18038,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2S MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2S MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19204,
+      6916
+    ],
+    "current_pid": 19204,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT2S V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT2S V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18013,
+      5213
+    ],
+    "current_pid": 18013,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17938,
+      5138
+    ],
+    "current_pid": 17938,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19212,
+      6924
+    ],
+    "current_pid": 19212,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      }
+    ]
+  },
+  {
+    "model": "VT3 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17943,
+      5143
+    ],
+    "current_pid": 17943,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 MAX GEN-3",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3 MAX GEN-3",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19224,
+      6936
+    ],
+    "current_pid": 19224,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18029,
+      5229
+    ],
+    "current_pid": 18029,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19206,
+      6918
+    ],
+    "current_pid": 19206,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3 PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18085,
+      5285
+    ],
+    "current_pid": 18085,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18018,
+      5218
+    ],
+    "current_pid": 18018,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17937,
+      5137
+    ],
+    "current_pid": 17937,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S Air Max",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3SAir MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18082,
+      5282
+    ],
+    "current_pid": 18082,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3SAir MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19213,
+      6925
+    ],
+    "current_pid": 19213,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17953,
+      5153
+    ],
+    "current_pid": 17953,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S MAX MASTER",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S MAX MASTER",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      17995,
+      5195
+    ],
+    "current_pid": 17995,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18030,
+      5230
+    ],
+    "current_pid": 18030,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19207,
+      6919
+    ],
+    "current_pid": 19207,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18086,
+      5286
+    ],
+    "current_pid": 18086,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT3S V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT3S V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18020,
+      5220
+    ],
+    "current_pid": 18020,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT4 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT4Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19220,
+      6932
+    ],
+    "current_pid": 19220,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT4 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT4 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18039,
+      5239
+    ],
+    "current_pid": 18039,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT4 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT4 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19203,
+      6915
+    ],
+    "current_pid": 19203,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT4 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT4 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18011,
+      5211
+    ],
+    "current_pid": 18011,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT6",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT6",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18001,
+      5201
+    ],
+    "current_pid": 18001,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT6 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT6 MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18002,
+      5202
+    ],
+    "current_pid": 18002,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17939,
+      5139
+    ],
+    "current_pid": 17939,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19214,
+      6926
+    ],
+    "current_pid": 19214,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17942,
+      5142
+    ],
+    "current_pid": 17942,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 MAX GEN-3",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7 MAX GEN-3",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19225,
+      6937
+    ],
+    "current_pid": 19225,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18032,
+      5232
+    ],
+    "current_pid": 18032,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19205,
+      6917
+    ],
+    "current_pid": 19205,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7 PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18087,
+      5287
+    ],
+    "current_pid": 18087,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7 SE",
+    "kind": "mouse",
+    "driver": "VT_CH584",
+    "main_control": "VT7 SE",
+    "dongle_model": "Dongle_CH591",
+    "vid": 9390,
+    "pids": [
+      18944,
+      6656
+    ],
+    "current_pid": 18944,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 15
+      },
+      {
+        "type": "update",
+        "usage_page": 65392,
+        "usage": 113
+      }
+    ]
+  },
+  {
+    "model": "VT7 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18016,
+      5216
+    ],
+    "current_pid": 18016,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7S Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7SAir MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19215,
+      6927
+    ],
+    "current_pid": 19215,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7S MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7S MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18033,
+      5233
+    ],
+    "current_pid": 18033,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7S MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7S MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19202,
+      6914
+    ],
+    "current_pid": 19202,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7S PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7S PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18088,
+      5288
+    ],
+    "current_pid": 18088,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT7S V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT7S V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18009,
+      5209
+    ],
+    "current_pid": 18009,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT8 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT8Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19221,
+      6933
+    ],
+    "current_pid": 19221,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT8 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT8 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18040,
+      5240
+    ],
+    "current_pid": 18040,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT8 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT8 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19211,
+      6923
+    ],
+    "current_pid": 19211,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT8 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT8 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18028,
+      5228
+    ],
+    "current_pid": 18028,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17940,
+      5140
+    ],
+    "current_pid": 17940,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9Air MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19216,
+      6928
+    ],
+    "current_pid": 19216,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 MAX",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9MAX",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      17944,
+      5144
+    ],
+    "current_pid": 17944,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9 MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18035,
+      5235
+    ],
+    "current_pid": 18035,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9 MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19208,
+      6920
+    ],
+    "current_pid": 19208,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9 PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18089,
+      5289
+    ],
+    "current_pid": 18089,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9 V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9 V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18022,
+      5222
+    ],
+    "current_pid": 18022,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9S Air MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9SAir MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19217,
+      6929
+    ],
+    "current_pid": 19217,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9S MAX MASTER V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9S MAX MASTER V2",
+    "dongle_model": "Dongle_NordicH20",
+    "vid": 9390,
+    "pids": [
+      18036,
+      5236
+    ],
+    "current_pid": 18036,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9S MAX V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9S MAX V2",
+    "dongle_model": "Dongle_NordicLM20",
+    "vid": 9390,
+    "pids": [
+      19201,
+      6913
+    ],
+    "current_pid": 19201,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9S PRO V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9S PRO V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18090,
+      5290
+    ],
+    "current_pid": 18090,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  },
+  {
+    "model": "VT9S V2",
+    "kind": "mouse",
+    "driver": "VT_nrf54L",
+    "main_control": "VT9S V2",
+    "dongle_model": "Dongle_NordicL5",
+    "vid": 9390,
+    "pids": [
+      18003,
+      5203
+    ],
+    "current_pid": 18003,
+    "transport": "HID",
+    "regions": [
+      "china_game",
+      "global"
+    ],
+    "global": true,
+    "filters": [
+      {
+        "type": "default",
+        "usage_page": 65280,
+        "usage": 2
+      },
+      {
+        "type": "update",
+        "usage_page": 65280,
+        "usage": 14
+      },
+      {
+        "type": "updateWCH",
+        "usage_page": 65280,
+        "usage": 1
+      }
+    ]
+  }
+]

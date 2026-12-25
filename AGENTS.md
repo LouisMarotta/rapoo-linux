@@ -1,0 +1,196 @@
+# AGENTS.md — Rapoo Linux
+
+Guidance for coding agents working in this repository. Read this file and the
+relevant documents under `docs/` before making changes. Keep this file short,
+actionable and up to date.
+
+## Project at a glance
+
+Unofficial, local-first Linux companion for Rapoo HID peripherals, derived from
+the public **AHUB 2.0** web driver at <https://hub.rapoo.com>. The goal is a
+fast, debloated, secure native desktop app plus a CLI that share one core.
+
+Rust workspace (edition 2024, MSRV 1.95 — required by eframe 0.38):
+
+| Crate | Binary / role |
+| --- | --- |
+| `crates/rapoo-core` | Shared library: protocol codecs, device catalog, domain model, validation, transport trait, in-memory demo backend. No OS/GUI/network deps. |
+| `crates/rapoo-cli` | `rapoo` CLI, JSON output, offline protocol tools, `rapoo shell` interactive shell. |
+| `crates/rapoo-app` | `rapoo-hub` native desktop shell (egui/eframe, glow renderer, no webview). |
+
+**Current milestone (0): planning, documentation, mock-only CLI and basic UI.**
+The real Linux HID transport is deliberately not implemented yet.
+
+## Absolute safety rules (non-negotiable)
+
+1. **Never touch real hardware in this milestone.** Do not open, enumerate,
+   read, write or probe `/dev/hidraw*`, `/dev/usb*`, `/sys/bus/usb`, usbhid,
+   WebHID, WebUSB, vendor control requests or any real mouse/keyboard/dock.
+   This includes "just testing", examples, tests and CI.
+2. **The default backend is always `DemoDevice`** (in-memory, deterministic).
+   Never add a default code path that opens hardware. A future real backend
+   must be behind a non-default Cargo feature **and** an explicit runtime flag
+   / user consent, starting read-only.
+3. **Never send risky commands** (firmware erase/write/reset, pairing, admin
+   mode, factory reset, config/DPI/lighting/macro writes) to real hardware from
+   agents, tests, scripts or CI. Firmware flashing is explicitly out of scope.
+4. **No runtime network access.** No telemetry, analytics, ads, cloud accounts,
+   WeChat/QR login, auto-update or remote asset loading. The official site's
+   `/apiAuth`, `/apiDriver`, `/apiAds`, cnzz and firmware download URLs are
+   reference material only. Firmware metadata fetching belongs to a later,
+   explicitly opt-in phase.
+5. **No `unsafe` code** in workspace crates (`unsafe_code = "forbid"`). Do not
+   remove the workspace lint.
+6. **Treat vendor data as untrusted input.** Validate lengths, CRC, bounds and
+   paths; never trust manifest strings, firmware archives or report lengths.
+7. If a task appears to need real hardware access, stop and ask the user.
+   Propose a mock, replay fixture or offline codec instead.
+
+## Commands
+
+```bash
+# Build / test / lint
+cargo build --workspace
+cargo test --workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+
+# CLI (mock only, no hardware)
+cargo run -p rapoo-cli -- --help
+cargo run -p rapoo-cli -- list
+cargo run -p rapoo-cli -- info
+cargo run -p rapoo-cli -- models --kind mouse
+cargo run -p rapoo-cli -- protocol encode-read 0x0880
+cargo run -p rapoo-cli -- doctor
+cargo run -p rapoo-cli -- shell
+
+# Native UI
+cargo run -p rapoo-app
+cargo run -p rapoo-app -- --page device --tab dpi
+cargo run -p rapoo-app -- --page settings --theme dark
+```
+
+Headless UI screenshot (developer check; never touches HID):
+
+```bash
+cargo build -p rapoo-app --features screenshot
+env -u WAYLAND_DISPLAY -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 \
+  EFRAME_SCREENSHOT_TO=/tmp/rapoo-home.png \
+  xvfb-run -a -s "-screen 0 1440x900x24" \
+  ./target/debug/rapoo-hub --page home
+```
+
+`EFRAME_SCREENSHOT_TO` requires the `screenshot` feature and the `glow`
+renderer. Unset `WAYLAND_DISPLAY`/`DISPLAY` so winit chooses Xvfb's X11 display.
+
+## Architecture and boundaries
+
+Dependency direction is strict: `rapoo-cli` and `rapoo-app` depend on
+`rapoo-core`; `rapoo-core` depends on nothing in the workspace.
+
+- `rapoo-core/src/protocol/` — pure codecs. `legacy.rs` (output `0x06` /
+  feature `0x08` register transport), `smp.rs` (chunked base64 + CRC-16/XMODEM),
+  `cbor.rs` (ciborium helpers). Every frame/codec change needs unit tests.
+- `rapoo-core/src/transport/` — narrow synchronous `HidTransport` trait and
+  `ReplayTransport` for tests. The real hidraw backend does not exist yet.
+- `rapoo-core/src/catalog.rs` + `data/catalog.json` — embedded metadata for 108
+  manifests extracted from the official bundle (86 flagged global). Do not add
+  vendor images/firmware or the minified JS bundle to this repository.
+- `rapoo-core/src/model.rs` — shared `DeviceSnapshot` / settings structs.
+- `rapoo-core/src/demo.rs` — deterministic `DemoDevice` plus validation.
+- `rapoo-cli/src/main.rs` — clap CLI and interactive shell. All commands use
+  `DemoDevice`; keep `--json` output stable and machine-readable.
+- `rapoo-app/src/app.rs` — state + `Action` enum (Elm-like loop). Views emit
+  actions; `RapooApp::apply` validates via core and mutates the demo snapshot.
+- `rapoo-app/src/widgets.rs` — hand-drawn vector widgets/icons. No image or
+  icon-font assets. Use `Palette` tokens; no hardcoded colors outside
+  `theme.rs`.
+- `rapoo-app/src/views/` — top bar, Home, Device tabs, Settings. No protocol
+  logic in views.
+
+See `docs/architecture.md` for the full picture.
+
+## Coding standards
+
+- Rust 2024. Public items need doc comments (`missing_docs = "warn"`).
+- Errors: use `rapoo_core::Error` (`thiserror`); never panic on user/device
+  input. Avoid `unwrap`/`expect` outside tests.
+- Keep dependencies minimal. Current: `serde`, `serde_json`, `thiserror`,
+  `ciborium`, `base64`, `clap` (CLI), `eframe`/`egui` (GUI). Justify any new
+  dependency in the PR/commit and prefer a small pure-Rust crate.
+- CLI and GUI must share validation/domain logic in `rapoo-core`; do not
+  duplicate protocol tables or DPI/polling rules.
+- GUI: use `Palette` tokens, `widgets::card`, `choice_chip`, `slider_row`,
+  `toggle_row`, `badge`, `info_row`. Keep the "Demo · hardware off" badge
+  visible on every page until a real backend exists.
+- Do not use emoji or external icon fonts in the UI; extend `widgets::Icon`
+  with vector drawing instead.
+- Keep source files focused; prefer small pure functions and tests.
+- Formatting: `cargo fmt --all` before finishing. Clippy `-D warnings` clean.
+
+## Testing and verification
+
+1. `cargo test --workspace` — must pass; no test may open real hardware.
+2. Add tests for every new protocol frame, CRC, validation rule or catalog
+   invariant. Use `ReplayTransport` for scripted exchanges.
+3. For UI changes: build with `--features screenshot`, capture affected pages
+   (light + dark where relevant) under Xvfb, inspect the PNG, then remove
+   temporary files. Check text overlap, clipping at 1000×660 minimum and
+   1240×800 default.
+4. `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets -- -D warnings`.
+5. Update docs (`docs/protocol.md`, `docs/ui-design.md`, `docs/roadmap.md`) when
+   behavior, protocol understanding or UI structure changes.
+6. Definition of done: tests pass, lint/fmt clean, no hardware/network calls,
+   docs updated, mock labeling preserved.
+
+## Agent workflow
+
+1. Read this file, `docs/README.md`, and the docs relevant to the task.
+2. State assumptions and plan a small change; keep the safety rules visible.
+3. Implement core logic + tests first, then CLI, then UI.
+4. Verify with the commands above; never run anything that opens a device.
+5. Update the roadmap/ADRs if a decision or phase changes.
+6. Never commit: vendor binaries/firmware, extracted full JS bundles, secrets,
+   `analysis/` dumps or anything containing personal device data.
+
+## Documentation map
+
+- `docs/README.md` — index and reading order.
+- `docs/reverse-engineering.md` — how the official bundle was analysed, what
+  it contains, routes/drivers/APIs, WebHID vs WebUSB clarification.
+- `docs/protocol.md` — wire formats, report IDs, command tables, SMP/CBOR,
+  firmware flows, open questions.
+- `docs/architecture.md` — workspace design, state/action loop, future phases.
+- `docs/ui-design.md` — OEM UI survey and our design system/pages.
+- `docs/security.md` — threat model, safety rails, future udev/hidraw rules.
+- `docs/roadmap.md` — phased plan with acceptance criteria.
+- `docs/adr/` — architecture decision records.
+- `docs/references/README.md` — external sources and snapshot hashes.
+- `docs/assets/` — screenshots of the native shell.
+
+## Device catalog notes
+
+`crates/rapoo-core/data/catalog.json` holds one object per manifest:
+`model`, `kind`, `driver`, `main_control`, `dongle_model`, `vid`, `pids`,
+`current_pid`, `transport`, `regions`, `global`, `filters`. Source: the static
+manifest objects in `index-Cb1PF5vF.js` from
+`https://hwsoft.rapoo.com/webdriver/AHUB_WEB/dist/assets/js/`. The site logged
+`[manifests] loaded 98/115`; static AST extraction recovered 108 manifest
+objects, 86 flagged global (region lists include a vendor typo `globle`).
+Keep the JSON schema backward compatible or update `catalog.rs` + tests.
+
+## References (online)
+
+- AGENTS.md conventions: <https://agents.md/>
+- Rust project AGENTS.md example: <https://github.com/rust-lang/rust/blob/main/AGENTS.md>
+- Microsoft Pragmatic Rust Guidelines: <https://microsoft.github.io/rust-guidelines/>
+- Rust API guidelines: <https://rust-lang.github.io/api-guidelines/>
+- egui/eframe docs: <https://docs.rs/egui> and <https://docs.rs/eframe>
+- Linux hidraw: <https://docs.kernel.org/hid/hidraw.html>
+- hidapi: <https://github.com/libusb/hidapi>
+- Rapoo protocol prior art:
+  - <https://github.com/OpenMouse-Project/mouse-protocol/blob/main/docs/rapoo-vt2.md>
+  - <https://github.com/OpenMouse-Project/mouse-protocol/blob/main/docs/rapoo-vt9-pro-testing.md>
+  - <https://github.com/pedro3z0/rapoo-software-linux>
+- Official web driver analysed: <https://hub.rapoo.com> (assets on
+  `hwsoft.rapoo.com/webdriver/AHUB_WEB/dist/`)
