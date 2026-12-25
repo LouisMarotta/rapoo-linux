@@ -105,13 +105,7 @@ impl<'a, T: HidTransport> LegacyClient<'a, T> {
         }))
     }
 
-    /// Read a register block.
-    pub fn read_block(&mut self, link: u8, address: u32, length: u8) -> Result<Vec<u8>> {
-        if length == 0 {
-            return Ok(Vec::new());
-        }
-        let payload = legacy::read_request(link, address, length);
-        let reply = self.exchange(&payload)?;
+    fn parse_read_reply(reply: &FeatureReply, address: u32, length: u8) -> Result<Vec<u8>> {
         let data = reply.payload();
         let expected = usize::from(length);
         if data.len() < expected {
@@ -121,6 +115,26 @@ impl<'a, T: HidTransport> LegacyClient<'a, T> {
             )));
         }
         Ok(data[..expected].to_vec())
+    }
+
+    /// Read a profile register block using a 4-byte address.
+    pub fn read_block(&mut self, link: u8, address: u32, length: u8) -> Result<Vec<u8>> {
+        if length == 0 {
+            return Ok(Vec::new());
+        }
+        let payload = legacy::read_request(link, address, length);
+        let reply = self.exchange(&payload)?;
+        Self::parse_read_reply(&reply, address, length)
+    }
+
+    /// Read a direct register using a 2-byte address (vendor `[lo, hi]` form).
+    pub fn read_direct(&mut self, link: u8, address: u16, length: u8) -> Result<Vec<u8>> {
+        if length == 0 {
+            return Ok(Vec::new());
+        }
+        let payload = legacy::read_request_bytes(link, &address.to_le_bytes(), length);
+        let reply = self.exchange(&payload)?;
+        Self::parse_read_reply(&reply, u32::from(address), length)
     }
 
     /// Write a register block.

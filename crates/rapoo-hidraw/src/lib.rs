@@ -12,7 +12,7 @@
 #![forbid(unsafe_code)]
 
 use std::ffi::CString;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use hidapi::{HidApi, HidDevice};
@@ -69,12 +69,11 @@ impl EnumeratedDevice {
     }
 }
 
-/// Match a HID collection to a manifest by VID/PID and usage filter.
-pub fn match_manifest(
+/// Match a manifest using one or more collection usages from a descriptor.
+fn match_manifest_usages(
     vendor_id: u16,
     product_id: u16,
-    usage_page: u16,
-    usage: u16,
+    usages: &[(u16, u16)],
 ) -> Option<&'static CatalogEntry> {
     let catalog = Catalog::global();
     let candidates: Vec<&CatalogEntry> = catalog
@@ -82,21 +81,150 @@ pub fn match_manifest(
         .iter()
         .filter(|entry| entry.vid == vendor_id && entry.pids.contains(&product_id))
         .collect();
-    let default_match = candidates.iter().copied().find(|entry| {
+    let matches_filter = |entry: &&CatalogEntry, kind: Option<&str>| {
         entry.filters.iter().any(|filter| {
-            filter.kind == "default"
-                && filter.usage_page == Some(usage_page)
-                && filter.usage == Some(usage)
+            kind.is_none_or(|kind| filter.kind == kind)
+                && filter
+                    .usage_page
+                    .zip(filter.usage)
+                    .is_some_and(|usage| usages.contains(&usage))
         })
-    });
-    default_match.or_else(|| {
-        candidates.into_iter().find(|entry| {
-            entry
-                .filters
+    };
+    candidates
+        .iter()
+        .copied()
+        .find(|entry| matches_filter(entry, Some("default")))
+        .or_else(|| {
+            candidates
                 .iter()
-                .any(|filter| filter.usage_page == Some(usage_page) && filter.usage == Some(usage))
+                .copied()
+                .find(|entry| matches_filter(entry, None))
         })
+}
+
+/// Match a HID collection to a manifest by VID/PID and usage filter.
+pub fn match_manifest(
+    vendor_id: u16,
+    product_id: u16,
+    usage_page: u16,
+    usage: u16,
+) -> Option<&'static CatalogEntry> {
+    match_manifest_usages(vendor_id, product_id, &[(usage_page, usage)])
+}
+
+/// True when the collection set contains the manifest's default usage.
+fn is_supported_interface(entry: &CatalogEntry, usages: &[(u16, u16)]) -> bool {
+    entry.filters.iter().any(|filter| {
+        filter.kind == "default"
+            && filter
+                .usage_page
+                .zip(filter.usage)
+                .is_some_and(|usage| usages.contains(&usage))
     })
+}
+
+/// Parse a HID report descriptor and collect collection usage pairs.
+pub fn parse_collection_usages(descriptor: &[u8]) -> Vec<(u16, u16)> {
+    let mut usages = Vec::new();
+    let mut usage_page: u32 = 0;
+    let mut local_usages: Vec<u32> = Vec::new();
+    let mut index = 0usize;
+    while index < descriptor.len() {
+        let prefix = descriptor[index];
+        index += 1;
+        if prefix == 0xfe {
+            // Long item: data size, long item tag, payload.
+            if index + 2 > descriptor.len() {
+                break;
+            }
+            let size = usize::from(descriptor[index]);
+            index += 2 + size;
+            continue;
+        }
+        let size = match prefix & 0x03 {
+            0 => 0usize,
+            1 => 1,
+            2 => 2,
+            _ => 4,
+        };
+        if index + size > descriptor.len() {
+            break;
+        }
+        let mut value = 0u32;
+        for offset in 0..size {
+            value |= u32::from(descriptor[index + offset]) << (8 * offset);
+        }
+        index += size;
+        let item_type = (prefix >> 2) & 0x03;
+        let tag = prefix >> 4;
+        match item_type {
+            1 => {
+                if tag == 0 {
+                    usage_page = value;
+                }
+            }
+            2 => {
+                if tag == 0 {
+                    local_usages.push(value);
+                }
+            }
+            0 => {
+                if tag == 0x0a {
+                    let usage = local_usages.first().copied().unwrap_or(0);
+                    let (page, id) = if usage > 0xffff {
+                        ((usage >> 16) & 0xffff, usage & 0xffff)
+                    } else {
+                        (usage_page, usage)
+                    };
+                    usages.push((page as u16, id as u16));
+                }
+                local_usages.clear();
+            }
+            _ => {}
+        }
+    }
+    usages
+}
+
+fn sysfs_descriptor_path(hidraw_path: &str) -> Option<PathBuf> {
+    let name = Path::new(hidraw_path).file_name()?.to_str()?;
+    Some(
+        Path::new("/sys/class/hidraw")
+            .join(name)
+            .join("device/report_descriptor"),
+    )
+}
+
+fn read_collection_usages(hidraw_path: &str) -> Vec<(u16, u16)> {
+    let Some(path) = sysfs_descriptor_path(hidraw_path) else {
+        return Vec::new();
+    };
+    let Ok(bytes) = std::fs::read(path) else {
+        return Vec::new();
+    };
+    parse_collection_usages(&bytes)
+}
+
+fn display_usage(
+    usages: &[(u16, u16)],
+    manifest: Option<&CatalogEntry>,
+    fallback: (u16, u16),
+) -> (u16, u16) {
+    if let Some(entry) = manifest {
+        for filter in &entry.filters {
+            if let (Some(page), Some(usage)) = (filter.usage_page, filter.usage)
+                && usages.contains(&(page, usage))
+            {
+                return (page, usage);
+            }
+        }
+    }
+    usages
+        .iter()
+        .copied()
+        .find(|(page, _)| *page == 0xff00)
+        .or_else(|| usages.first().copied())
+        .unwrap_or(fallback)
 }
 
 /// Enumerate Rapoo HID collections without opening any device.
@@ -107,20 +235,23 @@ pub fn enumerate() -> Result<Vec<EnumeratedDevice>> {
         if device.vendor_id() != VENDOR_ID {
             continue;
         }
+        let path = device.path().to_string_lossy().into_owned();
+        let hidapi_usage = (device.usage_page(), device.usage());
+        let descriptor_usages = read_collection_usages(&path);
+        let usages = if descriptor_usages.is_empty() {
+            vec![hidapi_usage]
+        } else {
+            descriptor_usages
+        };
         let vendor_id = device.vendor_id();
         let product_id = device.product_id();
-        let usage_page = device.usage_page();
-        let usage = device.usage();
-        let manifest = match_manifest(vendor_id, product_id, usage_page, usage).cloned();
-        let matched_default = manifest.as_ref().is_some_and(|entry| {
-            entry.filters.iter().any(|filter| {
-                filter.kind == "default"
-                    && filter.usage_page == Some(usage_page)
-                    && filter.usage == Some(usage)
-            })
-        });
+        let manifest = match_manifest_usages(vendor_id, product_id, &usages).cloned();
+        let matched_default = manifest
+            .as_ref()
+            .is_some_and(|entry| is_supported_interface(entry, &usages));
+        let (usage_page, usage) = display_usage(&usages, manifest.as_ref(), hidapi_usage);
         devices.push(EnumeratedDevice {
-            path: device.path().to_string_lossy().into_owned(),
+            path,
             vendor_id,
             product_id,
             product: device.product_string().unwrap_or("Rapoo device").to_owned(),
@@ -199,9 +330,7 @@ impl HidTransport for HidrawTransport {
     }
 
     fn send_output_report(&mut self, report_id: u8, data: &[u8]) -> Result<()> {
-        let mut buffer = Vec::with_capacity(data.len() + 1);
-        buffer.push(report_id);
-        buffer.extend_from_slice(data);
+        let buffer = legacy_report(report_id, data)?;
         let written = self.device.write(&buffer).map_err(hid_error)?;
         if written != buffer.len() {
             return Err(Error::Transport(format!(
@@ -213,14 +342,12 @@ impl HidTransport for HidrawTransport {
     }
 
     fn send_feature_report(&mut self, report_id: u8, data: &[u8]) -> Result<()> {
-        let mut buffer = Vec::with_capacity(data.len() + 1);
-        buffer.push(report_id);
-        buffer.extend_from_slice(data);
+        let buffer = legacy_report(report_id, data)?;
         self.device.send_feature_report(&buffer).map_err(hid_error)
     }
 
     fn get_feature_report(&mut self, report_id: u8) -> Result<Vec<u8>> {
-        let mut buffer = [0u8; 65];
+        let mut buffer = [0u8; LEGACY_REPORT_SIZE + 1];
         buffer[0] = report_id;
         let read = self
             .device
@@ -307,6 +434,21 @@ impl DeviceSession<HidrawTransport> {
     }
 }
 
+const LEGACY_REPORT_SIZE: usize = 32;
+
+fn legacy_report(report_id: u8, data: &[u8]) -> Result<Vec<u8>> {
+    if data.len() > LEGACY_REPORT_SIZE {
+        return Err(Error::InvalidInput(format!(
+            "report 0x{report_id:02x} payload {} exceeds {LEGACY_REPORT_SIZE} bytes",
+            data.len()
+        )));
+    }
+    let mut buffer = vec![0u8; LEGACY_REPORT_SIZE + 1];
+    buffer[0] = report_id;
+    buffer[1..1 + data.len()].copy_from_slice(data);
+    Ok(buffer)
+}
+
 fn detect_connection(enumerated: &EnumeratedDevice, manifest: &CatalogEntry) -> Connection {
     let receiver_pid = manifest.pids.get(1).copied();
     let product = enumerated.product.to_ascii_lowercase();
@@ -350,7 +492,7 @@ impl<T: HidTransport> DeviceSession<T> {
         let link = self.link;
         let profile = {
             let mut client = LegacyClient::new(&mut self.transport);
-            let block = client.read_block(link, registers::REG_CONFIG_CURRENT, 1)?;
+            let block = client.read_direct(link, registers::REG_CONFIG_CURRENT as u16, 1)?;
             block.first().copied().unwrap_or(0).min(7)
         };
 
@@ -519,7 +661,7 @@ impl<T: HidTransport> DeviceSession<T> {
             registers::validate_profile(target.profile_index)?;
             let value = target.profile_index;
             client.write_block(link, registers::REG_CONFIG_CURRENT, &[value, value])?;
-            let read_back = client.read_block(link, registers::REG_CONFIG_CURRENT, 1)?;
+            let read_back = client.read_direct(link, registers::REG_CONFIG_CURRENT as u16, 1)?;
             if read_back.first() != Some(&value) {
                 return Err(Error::Protocol(
                     "profile switch read-back mismatch".to_owned(),
@@ -768,6 +910,41 @@ mod tests {
         let entry = match_manifest(VENDOR_ID, 0x1b08, 0xff00, 2).expect("match");
         assert_eq!(entry.model, "VT9 MAX V2");
         assert!(match_manifest(VENDOR_ID, 0x1b08, 0x0001, 0).is_none());
+    }
+
+    #[test]
+    fn vt2_vendor_collection_matches_default_interface() {
+        let entry = match_manifest(VENDOR_ID, 0x1422, 0xff00, 1).expect("VT2 match");
+        assert_eq!(entry.model, "VT2");
+        assert_eq!(entry.driver, "VT_nrf54L");
+        let keyboard_interface = [(0x0001, 0x0006)];
+        let config_interface = [(0xff00, 0x0002), (0xff00, 0x000e), (0xff00, 0x000f)];
+        let firmware_interface = [(0xff00, 0x0001)];
+        assert!(!is_supported_interface(entry, &keyboard_interface));
+        assert!(!is_supported_interface(entry, &firmware_interface));
+        assert!(is_supported_interface(entry, &config_interface));
+    }
+
+    #[test]
+    fn descriptor_parser_finds_vendor_collections() {
+        // Tail of the real VT2 receiver interface 1 descriptor (vendor
+        // collections with usages 0x0e, 0x0f, 0x10, 0x11, 0x02, 0x12).
+        let descriptor = [
+            0x06, 0x00, 0xff, 0x09, 0x0e, 0xa1, 0x01, 0x85, 0x06, 0x75, 0x08, 0x95, 0x20, 0x15,
+            0x00, 0x26, 0xff, 0x00, 0x09, 0x01, 0x81, 0x00, 0x09, 0x01, 0x91, 0x00, 0xc0, 0x06,
+            0x00, 0xff, 0x09, 0x0f, 0xa1, 0x01, 0x85, 0x08, 0x75, 0x08, 0x95, 0x20, 0x15, 0x00,
+            0x25, 0xff, 0x09, 0x03, 0xb1, 0x02, 0xc0, 0x06, 0x00, 0xff, 0x09, 0x02, 0xa1, 0x01,
+            0x85, 0x07, 0x75, 0x08, 0x95, 0x12, 0x15, 0x00, 0x26, 0xff, 0x00, 0x09, 0x02, 0x81,
+            0x00, 0x09, 0x02, 0x91, 0x00, 0xc0,
+        ];
+        let usages = parse_collection_usages(&descriptor);
+        assert!(usages.contains(&(0xff00, 0x000e)));
+        assert!(usages.contains(&(0xff00, 0x000f)));
+        assert!(usages.contains(&(0xff00, 0x0002)));
+        assert_eq!(
+            match_manifest_usages(VENDOR_ID, 0x1422, &usages).map(|e| e.model.as_str()),
+            Some("VT2")
+        );
     }
 
     #[test]

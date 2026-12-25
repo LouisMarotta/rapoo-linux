@@ -760,7 +760,17 @@ fn run_devices(out: &Output) -> Result<(), Box<dyn std::error::Error>> {
 
 fn run_read(out: &Output) -> Result<(), Box<dyn std::error::Error>> {
     let mut session = rapoo_hidraw::open_first_supported()?;
-    let snapshot = session.read_snapshot()?;
+    let mut snapshot = session.read_snapshot()?;
+    if snapshot.battery == 0 {
+        for _ in 0..12 {
+            if let Some(telemetry) = session.poll_telemetry(250)? {
+                snapshot.battery = telemetry.battery_percent;
+                snapshot.charging = matches!(telemetry.battery_status, 2 | 3)
+                    || snapshot.connection == rapoo_core::model::Connection::Wired;
+                break;
+            }
+        }
+    }
     out.emit(&snapshot, || {
         let active = &snapshot.dpi.stages[snapshot.dpi.active];
         format!(

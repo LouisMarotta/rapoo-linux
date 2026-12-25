@@ -39,12 +39,21 @@ pub const LINK_WIRED: u8 = 0xFF;
 /// Link byte for a 2.4 GHz receiver.
 pub const LINK_WIRELESS: u8 = 0xA5;
 
-/// Build a legacy read request (without the report ID).
+/// Build a legacy read request with an explicit address byte slice.
 ///
-/// The empty register block is padded to four bytes by the vendor stack.
+/// The vendor bundle sends 2-byte addresses for direct registers (for example
+/// `CONFIG_CURRENT` = `[0x0c, 0x01]`) and 4-byte addresses for profile
+/// registers (for example `0x0880` = `[0x80, 0x08, 0x00, 0x00]`).
+pub fn read_request_bytes(link: u8, address: &[u8], length: u8) -> Vec<u8> {
+    let mut frame = Vec::with_capacity(3 + address.len());
+    frame.extend_from_slice(&[link, CMD_READ, length]);
+    frame.extend_from_slice(address);
+    frame
+}
+
+/// Build a legacy read request with a 4-byte address (without the report ID).
 pub fn read_request(link: u8, address: u32, length: u8) -> Vec<u8> {
-    let addr = address.to_le_bytes();
-    vec![link, CMD_READ, length, addr[0], addr[1], addr[2], addr[3]]
+    read_request_bytes(link, &address.to_le_bytes(), length)
 }
 
 /// Build a legacy write request (without the report ID).
@@ -122,6 +131,8 @@ mod tests {
     fn read_frame_matches_vendor_layout() {
         let frame = read_request(LINK_WIRED, 0x0880, 4);
         assert_eq!(frame, vec![0xFF, 0xA4, 0x04, 0x80, 0x08, 0x00, 0x00]);
+        let direct = read_request_bytes(LINK_WIRELESS, &0x010Cu16.to_le_bytes(), 1);
+        assert_eq!(direct, vec![0xA5, 0xA4, 0x01, 0x0C, 0x01]);
     }
 
     #[test]

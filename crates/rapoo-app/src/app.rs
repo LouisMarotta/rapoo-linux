@@ -1,5 +1,7 @@
 //! Application state, action loop and eframe integration.
 
+use std::time::{Duration, Instant};
+
 use eframe::egui::{self, Frame, Margin};
 use rapoo_core::demo::DemoDevice;
 use rapoo_core::model::{DeviceSnapshot, LightEffect};
@@ -87,6 +89,8 @@ pub struct AppState {
     pub selected_button: u8,
     /// Cached device images loaded into egui textures.
     pub textures: DeviceTextures,
+    /// Last time input telemetry was polled from a real device.
+    pub last_battery_poll: Instant,
 }
 
 impl AppState {
@@ -110,6 +114,7 @@ impl AppState {
             status: None,
             selected_button: 7,
             textures: DeviceTextures::default(),
+            last_battery_poll: Instant::now(),
         }
     }
 
@@ -130,6 +135,23 @@ impl AppState {
         } else {
             "Demo mode"
         }
+    }
+
+    /// Non-blocking poll of input report 7 for battery/telemetry updates.
+    pub fn poll_battery(&mut self) {
+        let Some(session) = self.real.as_mut() else {
+            return;
+        };
+        let Ok(Some(telemetry)) = session.poll_telemetry(0) else {
+            return;
+        };
+        let wired = self.device.snapshot().connection == rapoo_core::model::Connection::Wired;
+        let charging = matches!(telemetry.battery_status, 2 | 3) || wired;
+        let battery = telemetry.battery_percent;
+        self.device.snapshot_mut().battery = battery;
+        self.device.snapshot_mut().charging = charging;
+        self.applied.battery = battery;
+        self.applied.charging = charging;
     }
 
     /// Top-bar mode tooltip.
@@ -425,6 +447,15 @@ impl eframe::App for RapooApp {
 
         for action in actions {
             self.apply(action);
+        }
+
+        if self.state.is_real() {
+            let now = Instant::now();
+            if now.duration_since(self.state.last_battery_poll) >= Duration::from_millis(500) {
+                self.state.last_battery_poll = now;
+                self.state.poll_battery();
+            }
+            ui.ctx().request_repaint_after(Duration::from_millis(1000));
         }
     }
 }
