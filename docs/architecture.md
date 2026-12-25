@@ -33,8 +33,9 @@ rapoo-linux/
 │       └── src/
 │           ├── app.rs        AppState, Action, eframe::App
 │           ├── theme.rs      Palette tokens + style application
+│           ├── icons.rs      Phosphor subset + semantic icon mapping
 │           ├── textures.rs   cached PNG -> egui texture loading
-│           ├── widgets.rs    vector icons + custom widgets
+│           ├── widgets.rs    Phosphor-backed icons + custom widgets
 │           └── views/        top bar, home, device, settings
 └── .github/workflows/ci.yml  fmt + clippy + test + build (no hardware)
 ```
@@ -131,8 +132,11 @@ and makes it easy to move actions onto a worker thread later.
 
 - `eframe` with `glow` renderer, X11 + Wayland features, default fonts, no
   wgpu (smaller dependency tree / binary for this milestone).
-- All chrome is hand-painted: glass cards, pills, sliders, switches, icons,
-  mouse illustration, background glows. No icon fonts are loaded.
+- All chrome is hand-painted: glass cards, pills, sliders, switches, mouse
+  illustration, background glows. Icons use a compile-time subset of
+  [Phosphor](https://phosphoricons.com/) via `egui-phosphor` (only the ~25
+  glyphs referenced in `icons.rs` are embedded), so there is no external icon
+  font or image icon set.
 - Cached device PNGs (`thumb_<key>.png`, `func_<key>.png`) are decoded with the
   pure-Rust `png` crate into egui textures at startup; missing files fall back
   to the vector mouse artwork. The home gallery shows a few featured models.

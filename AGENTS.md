@@ -132,15 +132,18 @@ See `docs/architecture.md` for the full picture.
 - Errors: use `rapoo_core::Error` (`thiserror`); never panic on user/device
   input. Avoid `unwrap`/`expect` outside tests.
 - Keep dependencies minimal. Current: `serde`, `serde_json`, `thiserror`,
-  `ciborium`, `base64`, `clap` (CLI), `eframe`/`egui` (GUI). Justify any new
-  dependency in the PR/commit and prefer a small pure-Rust crate.
+  `ciborium`, `base64`, `clap` (CLI), `curl` (optional CLI `assets-fetch`
+  feature), `eframe`/`egui`, `egui-phosphor` (subset), `png` (GUI). Justify any
+  new dependency in the PR/commit and prefer a small pure-Rust crate.
 - CLI and GUI must share validation/domain logic in `rapoo-core`; do not
   duplicate protocol tables or DPI/polling rules.
 - GUI: use `Palette` tokens, `widgets::card`, `choice_chip`, `slider_row`,
   `toggle_row`, `badge`, `info_row`. Keep the "Demo · hardware off" badge
   visible on every page until a real backend exists.
-- Do not use emoji or external icon fonts in the UI; extend `widgets::Icon`
-  with vector drawing instead.
+- Icons: use the compile-time subsetted **Phosphor** font (`egui-phosphor`,
+  `regular` variant) through `widgets::Icon` + `icons::glyph`. Add new glyphs
+  to the `egui_phosphor::subset!` list in `crates/rapoo-app/src/icons.rs`.
+  Do not hand-draw icons, use emoji, or add image icon assets.
 - Keep source files focused; prefer small pure functions and tests.
 - Formatting: `cargo fmt --all` before finishing. Clippy `-D warnings` clean.
 

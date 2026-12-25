@@ -18,7 +18,8 @@ a native Rust reimplementation inspired by the public **AHUB 2.0** web driver at
 - **`rapoo` CLI** — mock device commands, catalog browser, offline protocol
   encoder/decoder, diagnostics and an interactive `rapoo shell`.
 - **`rapoo-hub` GUI** — fast native desktop shell written in Rust with
-  egui/eframe. No Electron, no WebView, no JS, no telemetry, no account.
+  egui/eframe and a subset of Phosphor icons. No Electron, no WebView, no JS,
+  no telemetry, no account.
 - **Docs** — reverse-engineering notes, protocol reference, architecture, UI
   study, security model, ADRs and roadmap. Start with
   [docs/README.md](docs/README.md) and [AGENTS.md](AGENTS.md).

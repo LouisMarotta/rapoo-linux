@@ -54,6 +54,8 @@
   <https://docs.kernel.org/hid/hidraw.html>
 - hidapi: <https://github.com/libusb/hidapi>
 - egui: <https://docs.rs/egui> / <https://docs.rs/eframe>
+- Phosphor Icons: <https://phosphoricons.com/> (MIT)
+- egui-phosphor: <https://github.com/amPerl/egui-phosphor> / <https://docs.rs/egui-phosphor>
 - Rust desktop comparison (UI/RSS notes):
   <https://github.com/HeyVasily/rust-desktop-comparison>
 - Choosing a Rust GUI stack for Linux:

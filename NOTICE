@@ -9,3 +9,7 @@ They are used here only for identification and interoperability.
 Protocol findings were derived from the public AHUB 2.0 web driver and public
 reverse-engineering documentation. No vendor firmware, artwork or minified
 JavaScript bundles are redistributed in this repository.
+
+UI icons use a subset of Phosphor Icons (MIT License) via the egui-phosphor
+crate. Device images cached from the official AHUB asset tree are stored only
+in the user's local cache, not in this repository.

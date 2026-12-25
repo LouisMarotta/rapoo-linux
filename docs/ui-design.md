@@ -86,16 +86,21 @@ Typography: system default egui fonts; body 14, small 11.5–12.5, headings
 26–34, monospace 12–13. Spacing: 10 px base, 14–18 px card gaps, 20–24 px card
 padding.
 
-### Widgets
+### Widgets and icons
 
 `widgets.rs` provides `card`, `badge`, `nav_pill`, `icon_button`,
 `primary_button`, `ghost_button`, `choice_chip`, `metric_card`, `battery_ring`,
 `mouse_art`, `device_picture` (cached texture or vector fallback), `toggle_row`,
-`slider_row` (custom slider), `info_row`,
-`sidebar_item`, `lighting_preview`, `progress_bar`, and a vector `Icon` set
-(Home, Mouse, Gear, Shield, Sun, Moon, Battery, Bolt, Palette, Sliders,
-Keyboard, Lock, Info, Check, ChevronRight, Sparkle, Warning, Layers,
-Crosshair, Key, Bulb, Chip, Grid, Reset). No image or icon-font dependency.
+`slider_row` (custom slider), `info_row`, `sidebar_item`, `lighting_preview`,
+`progress_bar`, and a semantic `Icon` set (Home, Mouse, Gear, Shield, Sun, Moon,
+Battery, Bolt, Palette, Sliders, Keyboard, Lock, Info, Check, ChevronRight,
+Sparkle, Warning, Layers, Crosshair, Key, Bulb, Chip, Grid, Reset, Terminal).
+
+Icons are rendered from a compile-time subset of
+[Phosphor Icons](https://phosphoricons.com/) Regular via the `egui-phosphor`
+crate: `icons.rs` lists the ~25 glyphs used by the app and the `subset!` macro
+embeds only those into a tiny TTF registered as a proportional-text fallback.
+No hand-drawn icons, emoji or image icon assets are used.
 
 ### Device imagery
 
@@ -152,3 +157,4 @@ state and notes say so; firmware actions are visibly disabled.
 | Slint | Nice declarative UI, but extra language/tooling and license considerations; heavier integration for our custom vector visuals. |
 | iced | Pure Rust retained/Elm UI; good fit but more ceremony for the same result; egui gives faster iteration and easy headless screenshots. |
 | egui/eframe | Chosen: pure Rust, tiny API, custom painting, single binary, fast startup, no webview, headless screenshot support. See ADR 0001. |
+| Icon library | **Phosphor** via `egui-phosphor` (MIT/Apache-2.0, egui 0.38 compatible, compile-time subset). Alternatives considered: Lucide (no first-class egui crate for 0.38), Tabler/Remix via `shadcn-egui-icons-*` (heavier integration), Material icons (dated look), hand-drawn vectors (rejected: inconsistent). |

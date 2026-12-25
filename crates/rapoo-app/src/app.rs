@@ -160,6 +160,10 @@ pub struct RapooApp {
 impl RapooApp {
     /// Create the app and apply the initial style.
     pub fn new(cc: &eframe::CreationContext<'_>, startup: Startup) -> Self {
+        let mut fonts = egui::FontDefinitions::default();
+        crate::icons::install_fonts(&mut fonts);
+        cc.egui_ctx.set_fonts(fonts);
+
         let mut state = AppState::new(startup);
         state.textures = DeviceTextures::load(&cc.egui_ctx, &state.demo.snapshot().model);
         let palette = Palette::new(state.theme, state.accent);

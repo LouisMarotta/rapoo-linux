@@ -143,7 +143,14 @@ pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action
                     "AGENTS.md",
                 ] {
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("›").size(12.5).strong().color(p.accent));
+                        let (icon_rect, _) = ui.allocate_exact_size(vec2(13.0, 13.0), Sense::hover());
+                        widgets::draw_icon(
+                            ui.painter(),
+                            icon_rect,
+                            Icon::ChevronRight,
+                            p.accent,
+                            1.4,
+                        );
                         ui.label(RichText::new(path).monospace().size(11.5).color(p.text));
                     });
                 }

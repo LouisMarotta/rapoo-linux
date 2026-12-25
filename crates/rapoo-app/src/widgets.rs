@@ -40,6 +40,7 @@ pub enum Icon {
     Chip,
     Grid,
     Reset,
+    Terminal,
 }
 
 /// Translucent glass card.
@@ -158,210 +159,19 @@ pub fn draw_background(ui: &Ui, p: &Palette) {
     }
 }
 
-/// Draw a vector icon inside `rect`.
-pub fn draw_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color32, width: f32) {
-    let center = rect.center();
-    let scale = rect.width().min(rect.height()) / 16.0;
-    let p = |x: f32, y: f32| -> Pos2 {
-        Pos2::new(center.x + (x - 8.0) * scale, center.y + (y - 8.0) * scale)
-    };
-    let stroke = Stroke::new(width, color);
-    match icon {
-        Icon::Home => {
-            let roof = vec![p(2.0, 8.0), p(8.0, 2.4), p(14.0, 8.0)];
-            painter.add(Shape::line(roof, stroke));
-            let body = Rect::from_min_max(p(3.6, 7.8), p(12.4, 14.0));
-            painter.rect_stroke(body, 1.5 * scale, stroke, StrokeKind::Middle);
-            let door = Rect::from_min_max(p(6.8, 10.2), p(9.2, 14.0));
-            painter.rect_stroke(door, 1.0 * scale, stroke, StrokeKind::Middle);
-        }
-        Icon::Mouse => {
-            let body = Rect::from_min_max(p(4.0, 1.6), p(12.0, 14.4));
-            painter.rect_stroke(body, 4.0 * scale, stroke, StrokeKind::Middle);
-            painter.line_segment([p(8.0, 1.8), p(8.0, 6.4)], stroke);
-            painter.line_segment([p(4.2, 6.4), p(11.8, 6.4)], stroke);
-            painter.line_segment([p(8.0, 4.2), p(8.0, 5.6)], stroke);
-        }
-        Icon::Gear => {
-            painter.circle_stroke(center, 3.0 * scale, stroke);
-            for step in 0..8 {
-                let angle = std::f32::consts::TAU * (step as f32) / 8.0;
-                let dir = vec2(angle.cos(), angle.sin());
-                painter.line_segment(
-                    [center + dir * (4.6 * scale), center + dir * (6.6 * scale)],
-                    stroke,
-                );
-            }
-        }
-        Icon::Shield => {
-            let points = vec![
-                p(8.0, 1.8),
-                p(13.0, 3.8),
-                p(12.3, 9.8),
-                p(8.0, 14.2),
-                p(3.7, 9.8),
-                p(3.0, 3.8),
-            ];
-            painter.add(Shape::closed_line(points, stroke));
-            let check = vec![p(5.6, 7.8), p(7.3, 9.5), p(10.5, 5.8)];
-            painter.add(Shape::line(check, stroke));
-        }
-        Icon::Sun => {
-            painter.circle_stroke(center, 3.0 * scale, stroke);
-            for step in 0..8 {
-                let angle = std::f32::consts::TAU * (step as f32) / 8.0;
-                let dir = vec2(angle.cos(), angle.sin());
-                painter.line_segment(
-                    [center + dir * (4.8 * scale), center + dir * (6.6 * scale)],
-                    stroke,
-                );
-            }
-        }
-        Icon::Moon => {
-            let mut points = Vec::new();
-            let steps = 28;
-            for index in 0..=steps {
-                let angle = 0.9 + (std::f32::consts::TAU - 1.8) * (index as f32 / steps as f32);
-                points.push(center + vec2(angle.cos(), angle.sin()) * (5.2 * scale));
-            }
-            painter.add(Shape::line(points, stroke));
-            painter.circle_filled(p(11.6, 4.8), 1.0 * scale, color);
-            painter.circle_filled(p(13.0, 7.2), 0.7 * scale, color);
-        }
-        Icon::Battery => {
-            let body = Rect::from_min_max(p(1.8, 4.6), p(12.8, 11.4));
-            painter.rect_stroke(body, 2.0 * scale, stroke, StrokeKind::Middle);
-            painter.line_segment([p(13.8, 7.0), p(13.8, 9.0)], stroke);
-            let fill = Rect::from_min_max(p(3.6, 6.4), p(8.6, 9.6));
-            painter.rect_filled(fill, 1.0 * scale, color);
-        }
-        Icon::Bolt => {
-            let points = vec![
-                p(9.2, 1.4),
-                p(3.4, 9.0),
-                p(7.6, 9.0),
-                p(6.6, 14.6),
-                p(12.6, 6.6),
-                p(8.4, 6.6),
-            ];
-            painter.add(Shape::convex_polygon(points, color, Stroke::NONE));
-        }
-        Icon::Palette => {
-            painter.circle_stroke(center, 5.6 * scale, stroke);
-            for (x, y) in [(5.4, 6.4), (8.2, 4.7), (10.9, 6.2), (5.8, 9.8)] {
-                painter.circle_filled(p(x, y), 1.0 * scale, color);
-            }
-        }
-        Icon::Sliders => {
-            for (y, knob) in [(4.2, 6.0), (8.0, 10.4), (11.8, 5.2)] {
-                painter.line_segment([p(2.0, y), p(14.0, y)], stroke);
-                painter.circle_filled(p(knob, y), 1.6 * scale, color);
-            }
-        }
-        Icon::Keyboard => {
-            let body = Rect::from_min_max(p(1.4, 4.2), p(14.6, 11.8));
-            painter.rect_stroke(body, 2.0 * scale, stroke, StrokeKind::Middle);
-            for row in 0..2 {
-                for col in 0..4 {
-                    let x = 4.0 + col as f32 * 2.6;
-                    let y = 6.4 + row as f32 * 2.2;
-                    painter.circle_filled(p(x, y), 0.65 * scale, color);
-                }
-            }
-        }
-        Icon::Lock => {
-            let body = Rect::from_min_max(p(3.4, 7.0), p(12.6, 14.0));
-            painter.rect_stroke(body, 2.0 * scale, stroke, StrokeKind::Middle);
-            let mut arc = Vec::new();
-            for index in 0..=16 {
-                let angle = std::f32::consts::PI + std::f32::consts::PI * (index as f32 / 16.0);
-                arc.push(
-                    center + vec2(angle.cos(), angle.sin()) * (3.2 * scale) + vec2(0.0, -scale),
-                );
-            }
-            painter.add(Shape::line(arc, stroke));
-        }
-        Icon::Info => {
-            painter.circle_stroke(center, 5.6 * scale, stroke);
-            painter.line_segment([p(8.0, 7.2), p(8.0, 11.2)], stroke);
-            painter.circle_filled(p(8.0, 5.0), 0.9 * scale, color);
-        }
-        Icon::Check => {
-            let points = vec![p(3.4, 8.4), p(6.8, 11.8), p(12.8, 4.8)];
-            painter.add(Shape::line(points, stroke));
-        }
-        Icon::ChevronRight => {
-            let points = vec![p(6.0, 3.4), p(10.6, 8.0), p(6.0, 12.6)];
-            painter.add(Shape::line(points, stroke));
-        }
-        Icon::Sparkle => {
-            painter.line_segment([p(8.0, 2.0), p(8.0, 14.0)], stroke);
-            painter.line_segment([p(2.0, 8.0), p(14.0, 8.0)], stroke);
-            painter.line_segment([p(4.4, 4.4), p(11.6, 11.6)], stroke);
-            painter.line_segment([p(11.6, 4.4), p(4.4, 11.6)], stroke);
-        }
-        Icon::Warning => {
-            let points = vec![p(8.0, 2.0), p(14.4, 13.2), p(1.6, 13.2)];
-            painter.add(Shape::closed_line(points, stroke));
-            painter.line_segment([p(8.0, 6.0), p(8.0, 9.6)], stroke);
-            painter.circle_filled(p(8.0, 11.4), 0.8 * scale, color);
-        }
-        Icon::Layers => {
-            let top = vec![p(8.0, 2.0), p(14.0, 5.4), p(8.0, 8.8), p(2.0, 5.4)];
-            painter.add(Shape::closed_line(top, stroke));
-            let bottom = vec![p(2.0, 9.6), p(8.0, 13.0), p(14.0, 9.6)];
-            painter.add(Shape::line(bottom, stroke));
-        }
-        Icon::Crosshair => {
-            painter.circle_stroke(center, 4.2 * scale, stroke);
-            painter.line_segment([p(8.0, 1.4), p(8.0, 5.0)], stroke);
-            painter.line_segment([p(8.0, 11.0), p(8.0, 14.6)], stroke);
-            painter.line_segment([p(1.4, 8.0), p(5.0, 8.0)], stroke);
-            painter.line_segment([p(11.0, 8.0), p(14.6, 8.0)], stroke);
-            painter.circle_filled(center, 1.2 * scale, color);
-        }
-        Icon::Key => {
-            painter.circle_stroke(p(5.6, 8.0), 3.0 * scale, stroke);
-            painter.line_segment([p(8.4, 8.0), p(14.0, 8.0)], stroke);
-            painter.line_segment([p(11.6, 8.0), p(11.6, 10.6)], stroke);
-            painter.line_segment([p(13.6, 8.0), p(13.6, 10.0)], stroke);
-        }
-        Icon::Bulb => {
-            painter.circle_stroke(p(8.0, 6.4), 3.8 * scale, stroke);
-            painter.line_segment([p(6.0, 11.6), p(10.0, 11.6)], stroke);
-            painter.line_segment([p(6.6, 13.4), p(9.4, 13.4)], stroke);
-            painter.line_segment([p(8.0, 1.6), p(8.0, 2.2)], stroke);
-        }
-        Icon::Chip => {
-            let body = Rect::from_min_max(p(4.2, 4.2), p(11.8, 11.8));
-            painter.rect_stroke(body, 2.0 * scale, stroke, StrokeKind::Middle);
-            let inner = Rect::from_min_max(p(6.4, 6.4), p(9.6, 9.6));
-            painter.rect_filled(inner, 1.0 * scale, color);
-            for offset in [5.2_f32, 8.0, 10.8] {
-                painter.line_segment([p(offset, 1.8), p(offset, 3.8)], stroke);
-                painter.line_segment([p(offset, 12.2), p(offset, 14.2)], stroke);
-                painter.line_segment([p(1.8, offset), p(3.8, offset)], stroke);
-                painter.line_segment([p(12.2, offset), p(14.2, offset)], stroke);
-            }
-        }
-        Icon::Grid => {
-            for (x, y) in [(2.2, 2.2), (8.8, 2.2), (2.2, 8.8), (8.8, 8.8)] {
-                let cell = Rect::from_min_max(p(x, y), p(x + 5.0, y + 5.0));
-                painter.rect_stroke(cell, 1.4 * scale, stroke, StrokeKind::Middle);
-            }
-        }
-        Icon::Reset => {
-            let mut points = Vec::new();
-            for index in 0..=20 {
-                let angle = -0.5 + 5.2 * (index as f32 / 20.0);
-                points.push(center + vec2(angle.cos(), angle.sin()) * (4.8 * scale));
-            }
-            painter.add(Shape::line(points, stroke));
-            let tip = center + vec2(0.4, -5.0) * scale;
-            painter.line_segment([tip, tip + vec2(-2.4, -1.4) * scale], stroke);
-            painter.line_segment([tip, tip + vec2(2.2, -1.6) * scale], stroke);
-        }
-    }
+/// Draw a Phosphor icon centered inside `rect`.
+///
+/// The icon font is a subset of Phosphor Regular registered as a fallback for
+/// proportional text; `size` is taken from the smaller side of `rect`.
+pub fn draw_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color32, _width: f32) {
+    let size = rect.width().min(rect.height());
+    painter.text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        crate::icons::glyph(icon),
+        FontId::proportional(size),
+        color,
+    );
 }
 
 /// Top-bar navigation pill with icon and label.
