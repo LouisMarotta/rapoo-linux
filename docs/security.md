@@ -17,10 +17,16 @@ Adversaries / failure modes:
 - **Supply chain**: unnecessary dependencies, `unsafe` code, unvetted crates.
 - **UI spoofing / confusion**: user thinks mock controls touch hardware.
 
-## 2. Current safety rails (milestone 0)
+## 2. Current safety rails
 
-- Only `DemoDevice` exists; all snapshots have `mocked: true`. No OS/HID crate
-  is compiled into the workspace.
+- `rapoo-hidraw` can enumerate Rapoo HID collections without opening them and
+  open the first supported `VT_nrf54L` device read-only at startup (feature
+  reads + short telemetry poll). If anything fails, the app falls back to the
+  in-memory `DemoDevice`.
+- Settings edits are a draft only; writes happen solely through Apply +
+  confirmation, after a JSON backup, with read-back verification. Buttons,
+  lighting, firmware, factory reset, pairing and admin mode are not written.
+- The user tests real hardware; agents/CI use `--demo` and replay tests only.
 - `AGENTS.md` forbids hardware access, network access and risky commands for
   agents, tests and CI.
 - Top bar shows a subtle `Demo mode` label with a tooltip; Settings states
@@ -38,13 +44,13 @@ Adversaries / failure modes:
   network/telemetry none.
 - No vendor images/firmware/JS bundles are stored in the repository.
 
-## 3. Future hardware access rules (must hold when implemented)
+## 3. Hardware access rules (current implementation)
 
-1. **Opt-in twice**: non-default Cargo feature (`hidraw`) and explicit runtime
-   flag/consent (e.g. `--backend hidraw` or a UI confirmation). Default remains
-   mock.
-2. **Read-only first**: open devices read-only or with read/write only when a
-   write is explicitly requested; never write during scan/probe.
+1. **Explicit demo escape hatch**: `--demo` or `RAPOO_BACKEND=mock` skips all
+   hardware access; default runtime auto-detects and opens a supported device
+   read-only.
+2. **Read-only startup**: no writes during scan, open or snapshot read; writes
+   only via explicit Apply + confirmation.
 3. **No root**: use udev rules or `systemd-hwdb`/`uaccess` tags; never run as
    root. Example rule (not installed automatically):
 
@@ -66,9 +72,9 @@ Adversaries / failure modes:
    snapshot backup, diff preview, explicit user confirmation, read-back
    verification, and rollback on mismatch. Admin/pairing/factory-reset commands
    stay disabled unless explicitly designed and reviewed.
-8. **Firmware flashing stays out of scope** until the above is mature. If ever
-   added: hash/signature checks, model identity, bootloader verification,
-   recovery instructions, battery/USB checks, no flashing in CI/tests.
+8. **Firmware flashing stays out of scope.** Buttons/lighting writes are not
+   implemented for real devices yet. Current I/O is synchronous with short
+   timeouts (a background worker is future work).
 
 ## 4. Input validation
 

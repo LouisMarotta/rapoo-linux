@@ -2,7 +2,8 @@
 
 use eframe::egui::{self, Frame, Margin};
 use rapoo_core::demo::DemoDevice;
-use rapoo_core::model::LightEffect;
+use rapoo_core::model::{DeviceSnapshot, LightEffect};
+use rapoo_hidraw::{DeviceSession, HidrawTransport};
 
 use crate::textures::DeviceTextures;
 use crate::theme::{self, Palette, ThemeMode};
@@ -58,6 +59,8 @@ pub struct Startup {
     pub tab: Option<DeviceTab>,
     /// Initial theme.
     pub theme: Option<ThemeMode>,
+    /// Force the in-memory demo device and do not touch hardware.
+    pub demo: bool,
 }
 
 /// All mutable UI state.
@@ -68,8 +71,18 @@ pub struct AppState {
     pub tab: DeviceTab,
     /// Appearance mode.
     pub theme: ThemeMode,
-    /// In-memory demo device.
-    pub demo: DemoDevice,
+    /// Editable draft snapshot.
+    pub device: DemoDevice,
+    /// Last applied/read device snapshot.
+    pub applied: DeviceSnapshot,
+    /// Real hidraw session when a supported device was opened.
+    pub real: Option<DeviceSession<HidrawTransport>>,
+    /// Why the app is in demo mode (tooltip text).
+    pub demo_reason: String,
+    /// Whether the confirmation dialog for Apply is open.
+    pub pending_apply: bool,
+    /// Last apply/discard message.
+    pub status: Option<String>,
     /// Selected button slot on the Buttons tab.
     pub selected_button: u8,
     /// Cached device images loaded into egui textures.
@@ -79,13 +92,55 @@ pub struct AppState {
 impl AppState {
     /// Build state from startup flags.
     pub fn new(startup: Startup) -> Self {
+        let device = DemoDevice::new();
+        let applied = device.snapshot().clone();
         Self {
             page: startup.page.unwrap_or(Page::Device),
             tab: startup.tab.unwrap_or(DeviceTab::Dpi),
             theme: startup.theme.unwrap_or(ThemeMode::Light),
-            demo: DemoDevice::new(),
+            device,
+            applied,
+            real: None,
+            demo_reason: if startup.demo {
+                "Demo mode was requested with --demo.".to_owned()
+            } else {
+                "No supported Rapoo device was found.".to_owned()
+            },
+            pending_apply: false,
+            status: None,
             selected_button: 7,
             textures: DeviceTextures::default(),
+        }
+    }
+
+    /// True when a real device is open.
+    pub fn is_real(&self) -> bool {
+        self.real.is_some()
+    }
+
+    /// True when the draft differs from the applied snapshot.
+    pub fn is_dirty(&self) -> bool {
+        self.device.snapshot() != &self.applied
+    }
+
+    /// Top-bar mode label.
+    pub fn mode_label(&self) -> &'static str {
+        if self.is_real() {
+            "Connected"
+        } else {
+            "Demo mode"
+        }
+    }
+
+    /// Top-bar mode tooltip.
+    pub fn mode_tooltip(&self) -> String {
+        if self.is_real() {
+            format!(
+                "{} · changes are written only after Apply and confirmation",
+                self.device.snapshot().model
+            )
+        } else {
+            self.demo_reason.clone()
         }
     }
 }
@@ -131,6 +186,14 @@ pub enum Action {
     BindButton { index: u8, action: String },
     /// Select a profile slot.
     SetProfile(u8),
+    /// Request apply (opens confirmation for real devices).
+    Apply,
+    /// Discard draft changes.
+    Discard,
+    /// Confirm the pending apply.
+    ConfirmApply,
+    /// Cancel the pending apply.
+    CancelApply,
 }
 
 /// eframe application.
@@ -147,7 +210,10 @@ impl RapooApp {
         cc.egui_ctx.set_fonts(fonts);
 
         let mut state = AppState::new(startup);
-        state.textures = DeviceTextures::load(&cc.egui_ctx, &state.demo.snapshot().model);
+        if !startup.demo {
+            load_real_device(&mut state);
+        }
+        state.textures = DeviceTextures::load(&cc.egui_ctx, &state.device.snapshot().model);
         let palette = Palette::new(state.theme);
         let applied = state.theme;
         theme::apply_style(&cc.egui_ctx, &palette);
@@ -165,48 +231,134 @@ impl RapooApp {
             Action::ToggleTheme => self.state.theme = self.state.theme.toggled(),
             Action::SelectButton(index) => self.state.selected_button = index,
             Action::DpiUse(stage) => {
-                let _ = self.state.demo.set_active_stage(stage);
+                let _ = self.state.device.set_active_stage(stage);
             }
             Action::DpiSet { stage, x, y } => {
-                let _ = self.state.demo.set_dpi_stage(stage, x, y);
+                let _ = self.state.device.set_dpi_stage(stage, x, y);
             }
             Action::SetPolling(hz) => {
-                let _ = self.state.demo.set_polling_rate(hz);
+                let _ = self.state.device.set_polling_rate(hz);
             }
             Action::ToggleMotion => {
-                let next = !self.state.demo.snapshot().performance.motion_sync;
-                self.state.demo.set_motion_sync(next);
+                let next = !self.state.device.snapshot().performance.motion_sync;
+                self.state.device.set_motion_sync(next);
             }
             Action::ToggleRipple => {
-                let next = !self.state.demo.snapshot().performance.ripple_control;
-                self.state.demo.set_ripple_control(next);
+                let next = !self.state.device.snapshot().performance.ripple_control;
+                self.state.device.set_ripple_control(next);
             }
             Action::ToggleAngle => {
-                let next = !self.state.demo.snapshot().performance.angle_snap;
-                self.state.demo.set_angle_snap(next);
+                let next = !self.state.device.snapshot().performance.angle_snap;
+                self.state.device.set_angle_snap(next);
             }
             Action::SetDebounce(ms) => {
-                let _ = self.state.demo.set_debounce(ms);
+                let _ = self.state.device.set_debounce(ms);
             }
             Action::SetSleep(minutes) => {
-                let _ = self.state.demo.set_sleep_minutes(minutes);
+                let _ = self.state.device.set_sleep_minutes(minutes);
             }
-            Action::SetEffect(effect) => self.state.demo.set_light_effect(effect),
+            Action::SetEffect(effect) => self.state.device.set_light_effect(effect),
             Action::SetColor(color) => {
-                let _ = self.state.demo.set_light_color(&color);
+                let _ = self.state.device.set_light_color(&color);
             }
             Action::SetBrightness(value) => {
-                let _ = self.state.demo.set_brightness(value);
+                let _ = self.state.device.set_brightness(value);
             }
             Action::SetSpeed(value) => {
-                let _ = self.state.demo.set_speed(value);
+                let _ = self.state.device.set_speed(value);
             }
             Action::BindButton { index, action } => {
-                let _ = self.state.demo.set_button_action(index, &action);
+                let _ = self.state.device.set_button_action(index, &action);
             }
             Action::SetProfile(index) => {
-                let _ = self.state.demo.set_profile(index);
+                let _ = self.state.device.set_profile(index);
             }
+            Action::Apply => {
+                if self.state.is_dirty() {
+                    if self.state.is_real() {
+                        self.state.pending_apply = true;
+                    } else {
+                        self.state.applied = self.state.device.snapshot().clone();
+                        self.state.status = Some("Saved (demo)".to_owned());
+                    }
+                }
+            }
+            Action::Discard => {
+                self.state.device = DemoDevice::from_snapshot(self.state.applied.clone());
+                self.state.status = None;
+            }
+            Action::ConfirmApply => {
+                self.state.pending_apply = false;
+                self.apply_pending();
+            }
+            Action::CancelApply => {
+                self.state.pending_apply = false;
+            }
+        }
+    }
+
+    fn apply_pending(&mut self) {
+        let target = self.state.device.snapshot().clone();
+        let current = self.state.applied.clone();
+        if target == current {
+            self.state.status = Some("No changes to apply.".to_owned());
+            return;
+        }
+        let Some(session) = self.state.real.as_mut() else {
+            self.state.applied = target;
+            self.state.status = Some("Saved (demo)".to_owned());
+            return;
+        };
+        let backup = match rapoo_hidraw::backup_snapshot(&current) {
+            Ok(path) => path,
+            Err(error) => {
+                self.state.status = Some(format!("Backup failed; nothing written: {error}"));
+                return;
+            }
+        };
+        match session.apply_changes(&current, &target) {
+            Ok(report) => match session.read_snapshot() {
+                Ok(fresh) => {
+                    self.state.device = DemoDevice::from_snapshot(fresh.clone());
+                    self.state.applied = fresh;
+                    self.state.status = Some(format!(
+                        "Applied {} change(s). Backup: {}",
+                        report.changed,
+                        backup.display()
+                    ));
+                }
+                Err(error) => {
+                    self.state.applied = target;
+                    self.state.status = Some(format!(
+                        "Applied {} change(s), but refreshing failed: {error}",
+                        report.changed
+                    ));
+                }
+            },
+            Err(error) => {
+                self.state.status = Some(format!("Apply failed: {error}"));
+            }
+        }
+    }
+}
+
+fn load_real_device(state: &mut AppState) {
+    let mut session = match rapoo_hidraw::open_first_supported() {
+        Ok(session) => session,
+        Err(error) => {
+            state.demo_reason = format!("Demo mode — {error}");
+            return;
+        }
+    };
+    match session.read_snapshot() {
+        Ok(snapshot) => {
+            state.device = DemoDevice::from_snapshot(snapshot.clone());
+            state.applied = snapshot;
+            state.real = Some(session);
+            state.demo_reason.clear();
+        }
+        Err(error) => {
+            state.demo_reason = format!("Demo mode — could not read device: {error}");
         }
     }
 }
@@ -249,6 +401,27 @@ impl eframe::App for RapooApp {
                             });
                     });
             });
+
+        if self.state.pending_apply {
+            let model = self.state.device.snapshot().model.clone();
+            egui::Window::new("Apply changes")
+                .collapsible(false)
+                .resizable(false)
+                .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
+                .show(ui.ctx(), |ui| {
+                    ui.label(format!("Write the changed settings to {model}?"));
+                    ui.label("A backup of the current settings will be saved first.");
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        if crate::widgets::ghost_button(ui, &palette, "Cancel").clicked() {
+                            actions.push(Action::CancelApply);
+                        }
+                        if crate::widgets::primary_button(ui, &palette, "Apply").clicked() {
+                            actions.push(Action::ConfirmApply);
+                        }
+                    });
+                });
+        }
 
         for action in actions {
             self.apply(action);

@@ -32,6 +32,11 @@ impl Default for DemoDevice {
 }
 
 impl DemoDevice {
+    /// Wrap an existing snapshot (used for real devices as an editable draft).
+    pub fn from_snapshot(snapshot: DeviceSnapshot) -> Self {
+        Self { snapshot }
+    }
+
     /// Build the standard demo device (`VT9 MAX V2`, receiver PID `0x1b08`).
     pub fn new() -> Self {
         let (model, vid, pid, driver) = Catalog::global()
@@ -136,11 +141,11 @@ impl DemoDevice {
         Ok(())
     }
 
-    /// Set sleep timeout in minutes (1..=60).
+    /// Set sleep timeout in minutes (5..=120, matching the vendor UI).
     pub fn set_sleep_minutes(&mut self, minutes: u16) -> Result<()> {
-        if !(1..=60).contains(&minutes) {
+        if !(5..=120).contains(&minutes) {
             return Err(Error::InvalidInput(format!(
-                "sleep timeout {minutes} min outside 1..=60"
+                "sleep timeout {minutes} min outside 5..=120"
             )));
         }
         self.snapshot.performance.sleep_minutes = minutes;
@@ -214,11 +219,11 @@ impl DemoDevice {
         Ok(())
     }
 
-    /// Select an onboard profile slot (0..=4 in the demo).
+    /// Select an onboard profile slot (0..=7).
     pub fn set_profile(&mut self, profile: u8) -> Result<()> {
-        if profile > 4 {
+        if profile > 7 {
             return Err(Error::InvalidInput(format!(
-                "profile index {profile} outside 0..=4"
+                "profile index {profile} outside 0..=7"
             )));
         }
         self.snapshot.profile_index = profile;
@@ -240,7 +245,8 @@ pub fn parse_hex_color(input: &str) -> Option<[u8; 3]> {
     ])
 }
 
-fn default_buttons() -> Vec<ButtonBinding> {
+/// Default button labels used for demo and real-device placeholders.
+pub fn default_buttons() -> Vec<ButtonBinding> {
     [
         (0, "Left click", "Left click"),
         (1, "Right click", "Right click"),

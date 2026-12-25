@@ -1,6 +1,8 @@
 //! Device configuration pages.
 
-use eframe::egui::{self, Align2, Color32, CursorIcon, FontId, RichText, Sense, Stroke, Ui, vec2};
+use eframe::egui::{
+    self, Align, Align2, Color32, CursorIcon, FontId, Layout, RichText, Sense, Stroke, Ui, vec2,
+};
 use rapoo_core::demo::POLLING_RATES;
 use rapoo_core::model::{DeviceSnapshot, LightEffect};
 
@@ -21,7 +23,7 @@ const LIGHT_COLORS: [(&str, &str); 8] = [
 
 /// Render the device page.
 pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action>) {
-    let snapshot = state.demo.snapshot();
+    let snapshot = state.device.snapshot();
     let available = ui.available_width();
     let (sidebar_w, main_w) = widgets::split_widths(available, 24.0, 0.24);
     ui.horizontal_top(|ui| {
@@ -30,14 +32,50 @@ pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action
             sidebar(ui, p, state, snapshot, actions);
         });
         ui.add_space(24.0);
-        widgets::column(ui, main_w, |ui| match state.tab {
-            DeviceTab::Dpi => tab_dpi(ui, p, snapshot, actions),
-            DeviceTab::Performance => tab_performance(ui, p, snapshot, actions),
-            DeviceTab::Buttons => tab_buttons(ui, p, state, snapshot, actions),
-            DeviceTab::Lighting => tab_lighting(ui, p, snapshot, actions),
-            DeviceTab::Firmware => tab_firmware(ui, p, snapshot),
-            DeviceTab::Device => tab_device(ui, p, snapshot, actions),
+        widgets::column(ui, main_w, |ui| {
+            status_bar(ui, p, state, actions);
+            match state.tab {
+                DeviceTab::Dpi => tab_dpi(ui, p, snapshot, actions),
+                DeviceTab::Performance => tab_performance(ui, p, snapshot, actions),
+                DeviceTab::Buttons => tab_buttons(ui, p, state, snapshot, actions),
+                DeviceTab::Lighting => tab_lighting(ui, p, state, snapshot, actions),
+                DeviceTab::Firmware => tab_firmware(ui, p, snapshot),
+                DeviceTab::Device => tab_device(ui, p, state, snapshot, actions),
+            }
         });
+    });
+}
+
+fn status_bar(ui: &mut Ui, p: &Palette, state: &AppState, actions: &mut Vec<Action>) {
+    if state.is_dirty() {
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Unsaved changes").size(12.5).color(p.muted));
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                if widgets::primary_button(ui, p, "Apply").clicked() {
+                    actions.push(Action::Apply);
+                }
+                if widgets::ghost_button(ui, p, "Discard").clicked() {
+                    actions.push(Action::Discard);
+                }
+            });
+        });
+        ui.add_space(8.0);
+    } else if let Some(status) = state.status.as_deref() {
+        ui.label(RichText::new(status).size(12.5).color(p.muted));
+        ui.add_space(8.0);
+    }
+}
+
+fn unsupported_card(ui: &mut Ui, p: &Palette, section: &str) {
+    widgets::section_title(ui, p, section, "");
+    ui.add_space(10.0);
+    widgets::card(ui, p, |ui| {
+        ui.set_min_width(ui.available_width());
+        ui.label(
+            RichText::new("This section is not available for your device yet.")
+                .size(13.0)
+                .color(p.muted),
+        );
     });
 }
 
@@ -62,11 +100,12 @@ fn sidebar(
                     .strong()
                     .color(p.text),
             );
-            ui.label(
-                RichText::new(format!("{}% battery", snapshot.battery))
-                    .size(12.0)
-                    .color(p.muted),
-            );
+            let battery_text = if snapshot.battery == 0 && state.is_real() {
+                "Battery —".to_owned()
+            } else {
+                format!("{}% battery", snapshot.battery)
+            };
+            ui.label(RichText::new(battery_text).size(12.0).color(p.muted));
         });
         ui.add_space(8.0);
         widgets::progress_bar(ui, p, f32::from(snapshot.battery) / 100.0, p.good);
@@ -226,7 +265,7 @@ fn tab_performance(ui: &mut Ui, p: &Palette, snapshot: &DeviceSnapshot, actions:
             p,
             "Sleep timeout",
             &mut sleep,
-            1.0..=60.0,
+            5.0..=120.0,
             1.0,
             |value| format!("{} min", value.round() as u16),
         ) {
@@ -242,6 +281,10 @@ fn tab_buttons(
     snapshot: &DeviceSnapshot,
     actions: &mut Vec<Action>,
 ) {
+    if state.is_real() {
+        unsupported_card(ui, p, "Buttons");
+        return;
+    }
     let selected = state.selected_button;
     let binding = snapshot
         .buttons
@@ -335,7 +378,17 @@ fn tab_buttons(
     });
 }
 
-fn tab_lighting(ui: &mut Ui, p: &Palette, snapshot: &DeviceSnapshot, actions: &mut Vec<Action>) {
+fn tab_lighting(
+    ui: &mut Ui,
+    p: &Palette,
+    state: &AppState,
+    snapshot: &DeviceSnapshot,
+    actions: &mut Vec<Action>,
+) {
+    if state.is_real() {
+        unsupported_card(ui, p, "Lighting");
+        return;
+    }
     widgets::section_title(ui, p, "Lighting", "Effect, color and brightness.");
     ui.add_space(10.0);
     widgets::card(ui, p, |ui| {
@@ -443,14 +496,21 @@ fn tab_firmware(ui: &mut Ui, p: &Palette, snapshot: &DeviceSnapshot) {
     });
 }
 
-fn tab_device(ui: &mut Ui, p: &Palette, snapshot: &DeviceSnapshot, actions: &mut Vec<Action>) {
+fn tab_device(
+    ui: &mut Ui,
+    p: &Palette,
+    state: &AppState,
+    snapshot: &DeviceSnapshot,
+    actions: &mut Vec<Action>,
+) {
     widgets::section_title(ui, p, "Device", "Profile and connection.");
     ui.add_space(10.0);
     widgets::card(ui, p, |ui| {
+        ui.set_min_width(ui.available_width());
         ui.label(RichText::new("Profile").size(14.0).strong().color(p.text));
         ui.add_space(4.0);
         ui.horizontal_wrapped(|ui| {
-            for index in 0..5_u8 {
+            for index in 0..8_u8 {
                 let label = format!("Profile {}", index + 1);
                 if widgets::choice_chip(ui, p, &label, snapshot.profile_index == index).clicked() {
                     actions.push(Action::SetProfile(index));
@@ -462,7 +522,17 @@ fn tab_device(ui: &mut Ui, p: &Palette, snapshot: &DeviceSnapshot, actions: &mut
         ui.add_space(8.0);
         widgets::info_row(ui, p, "Name", &snapshot.model, false);
         widgets::info_row(ui, p, "Battery", &format!("{}%", snapshot.battery), false);
-        widgets::info_row(ui, p, "Connection", "Demo device", false);
+        widgets::info_row(
+            ui,
+            p,
+            "Connection",
+            if state.is_real() {
+                snapshot.connection.label()
+            } else {
+                "Demo device"
+            },
+            false,
+        );
         widgets::info_row(ui, p, "Firmware", &snapshot.firmware.current, false);
         ui.add_space(8.0);
         widgets::divider(ui, p);

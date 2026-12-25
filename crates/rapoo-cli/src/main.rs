@@ -20,7 +20,7 @@ use serde_json::json;
     name = "rapoo",
     version,
     about = "Local-first Rapoo device toolkit (mock backend, no hardware access)",
-    long_about = "Unofficial Linux companion for Rapoo HID peripherals.\n\nThis build only uses an in-memory demo device and never opens /dev/hidraw or issues USB/HID requests."
+    long_about = "Unofficial Linux companion for Rapoo HID peripherals.\n\n`devices` lists Rapoo HID collections without opening them; `read` opens the first supported device read-only and prints its state. The remaining editing commands operate on the in-memory demo device only."
 )]
 struct Cli {
     /// Emit machine-readable JSON.
@@ -37,6 +37,10 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// List Rapoo HID devices on this machine (does not open them).
+    Devices,
+    /// Read the current state of the first supported Rapoo device (read-only).
+    Read,
     /// List devices from the mock backend.
     List,
     /// Show the demo device overview.
@@ -74,7 +78,7 @@ enum Command {
         /// New action label.
         action: String,
     },
-    /// Select the active onboard profile (0-4).
+    /// Select the active onboard profile (0-7).
     Profile {
         /// Zero-based profile index.
         index: u8,
@@ -336,6 +340,8 @@ fn main() -> ExitCode {
 fn run(cli: &Cli, out: &Output) -> Result<(), Box<dyn std::error::Error>> {
     let mut demo = DemoDevice::new();
     match &cli.command {
+        Command::Devices => run_devices(out)?,
+        Command::Read => run_read(out)?,
         Command::List => {
             let snapshot = demo.snapshot();
             out.emit(
@@ -706,6 +712,76 @@ fn run_protocol(action: &ProtocolAction, out: &Output) -> Result<(), Box<dyn std
     Ok(())
 }
 
+fn run_devices(out: &Output) -> Result<(), Box<dyn std::error::Error>> {
+    let devices = rapoo_hidraw::enumerate()?;
+    let payload: Vec<serde_json::Value> = devices
+        .iter()
+        .map(|device| {
+            json!({
+                "path": device.path,
+                "product": device.product,
+                "vid": format!("0x{:04x}", device.vendor_id),
+                "pid": format!("0x{:04x}", device.product_id),
+                "usage_page": format!("0x{:04x}", device.usage_page),
+                "usage": format!("0x{:04x}", device.usage),
+                "model": device.model(),
+                "driver": device.driver(),
+                "supported": device.is_supported(),
+            })
+        })
+        .collect();
+    out.emit(&payload, || {
+        if devices.is_empty() {
+            return "No Rapoo HID devices found.".to_owned();
+        }
+        let mut text = String::new();
+        for device in &devices {
+            text.push_str(&format!(
+                "{:<16} {:<22} {:<16} {:04x}:{:04x} usage {:04x}:{:04x} {}\n",
+                device.path,
+                device.product,
+                device.model().unwrap_or("unknown"),
+                device.vendor_id,
+                device.product_id,
+                device.usage_page,
+                device.usage,
+                if device.is_supported() {
+                    "supported"
+                } else {
+                    ""
+                }
+            ));
+        }
+        text.push_str("(no device was opened)");
+        text
+    });
+    Ok(())
+}
+
+fn run_read(out: &Output) -> Result<(), Box<dyn std::error::Error>> {
+    let mut session = rapoo_hidraw::open_first_supported()?;
+    let snapshot = session.read_snapshot()?;
+    out.emit(&snapshot, || {
+        let active = &snapshot.dpi.stages[snapshot.dpi.active];
+        format!(
+            "device      : {} ({:04x}:{:04x})\nconnection  : {}\nbattery     : {}% ({})\nprofile     : {}\ndpi         : {} / {} (stage {})\npolling     : {} Hz\nfirmware    : {}\nsource      : real device (read-only, no settings written)",
+            snapshot.model,
+            snapshot.vid,
+            snapshot.pid,
+            snapshot.connection.label(),
+            snapshot.battery,
+            snapshot.battery_label(),
+            snapshot.profile_index + 1,
+            active.x,
+            active.y,
+            snapshot.dpi.active + 1,
+            snapshot.performance.polling_hz,
+            snapshot.firmware.current
+        )
+    });
+    Ok(())
+}
+
 fn run_assets(
     action: &AssetsAction,
     out: &Output,
@@ -906,8 +982,8 @@ fn run_doctor(out: &Output) {
     let stats = Catalog::global().stats();
     let report = json!({
         "version": env!("CARGO_PKG_VERSION"),
-        "hardware_backend": "disabled (mock only)",
-        "hidraw_access": "not attempted",
+        "hardware_backend": "hidraw available (read-only until explicit Apply)",
+        "hidraw_access": "not attempted by doctor",
         "telemetry": false,
         "network": false,
         "catalog_models": stats.global,
@@ -919,7 +995,7 @@ fn run_doctor(out: &Output) {
     });
     out.emit(&report, || {
         format!(
-            "rapoo-linux {}\n  hardware backend : disabled (mock only; /dev/hidraw is never opened)\n  network          : none\n  telemetry        : none\n  catalog          : {} global models ({} mice, {} keyboards, {} bases, {} dongles)\n  safety           : real device writes disabled in this build",
+            "rapoo-linux {}\n  hardware backend : hidraw available (read-only until explicit Apply)\n  network          : none\n  telemetry        : none\n  catalog          : {} global models ({} mice, {} keyboards, {} bases, {} dongles)\n  safety           : writes require Apply + confirmation and save a backup",
             env!("CARGO_PKG_VERSION"),
             stats.global,
             stats.mice,

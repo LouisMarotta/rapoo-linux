@@ -5,6 +5,8 @@
 
 pub mod cbor;
 pub mod legacy;
+pub mod operations;
+pub mod registers;
 pub mod smp;
 
 use crate::error::{Error, Result};

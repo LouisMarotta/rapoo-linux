@@ -107,6 +107,53 @@ pub fn icon_button(ui: &mut Ui, p: &Palette, icon: Icon, tooltip: &str) -> Respo
         .on_hover_text(tooltip)
 }
 
+/// Primary action button.
+pub fn primary_button(ui: &mut Ui, p: &Palette, label: &str) -> Response {
+    paint_text_button(ui, p, label, true)
+}
+
+/// Secondary outlined button.
+pub fn ghost_button(ui: &mut Ui, p: &Palette, label: &str) -> Response {
+    paint_text_button(ui, p, label, false)
+}
+
+fn paint_text_button(ui: &mut Ui, p: &Palette, label: &str, primary: bool) -> Response {
+    let font = FontId::proportional(14.0);
+    let galley = ui.painter().layout_no_wrap(label.to_owned(), font, p.text);
+    let width = galley.size().x + 28.0;
+    let (rect, response) = ui.allocate_exact_size(vec2(width, 34.0), Sense::click());
+    let hovered = response.hovered();
+    let (fill, stroke, fg) = if primary {
+        (
+            if hovered { p.accent_hover } else { p.accent },
+            Stroke::new(1.0, if hovered { p.accent_hover } else { p.accent }),
+            p.on_accent,
+        )
+    } else {
+        (
+            if hovered {
+                p.subtle_fill()
+            } else {
+                p.panel_strong
+            },
+            Stroke::new(1.0, p.border),
+            p.text,
+        )
+    };
+    let painter = ui.painter();
+    painter.rect_filled(rect, 8.0, fill);
+    painter.rect_stroke(rect, 8.0, stroke, StrokeKind::Inside);
+    painter.galley(
+        Pos2::new(
+            rect.center().x - galley.size().x / 2.0,
+            rect.center().y - galley.size().y / 2.0,
+        ),
+        galley,
+        fg,
+    );
+    response.on_hover_cursor(CursorIcon::PointingHand)
+}
+
 /// Compact segmented-choice button.
 pub fn choice_chip(ui: &mut Ui, p: &Palette, label: &str, selected: bool) -> Response {
     let font = FontId::proportional(13.0);

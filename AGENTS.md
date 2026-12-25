@@ -14,26 +14,32 @@ Rust workspace (edition 2024, MSRV 1.95 — required by eframe 0.38):
 
 | Crate | Binary / role |
 | --- | --- |
-| `crates/rapoo-core` | Shared library: protocol codecs, device catalog, domain model, validation, transport trait, in-memory demo backend. No OS/GUI/network deps. |
+| `crates/rapoo-core` | Shared library: protocol codecs, register map/operations, device catalog, domain model, validation, transport trait, in-memory demo backend. No OS/GUI/network deps. |
+| `crates/rapoo-hidraw` | Linux `hidraw` backend (hidapi, pure-Rust native backend), enumeration without opening, read snapshot, explicit validated writes with read-back, JSON backups. |
 | `crates/rapoo-cli` | `rapoo` CLI, JSON output, offline protocol tools, `rapoo shell` interactive shell. |
 | `crates/rapoo-app` | `rapoo-hub` native desktop shell (egui/eframe, glow renderer, no webview). |
 
-**Current milestone (0): planning, documentation, mock-only CLI and basic UI.**
-The real Linux HID transport is deliberately not implemented yet.
+**Current state:** shared core, native UI, demo backend, and a Linux `hidraw`
+backend for `VT_nrf54L` mice. Startup/reading is read-only; writes happen only
+after an explicit Apply + confirmation and save a backup first.
 
 ## Absolute safety rules (non-negotiable)
 
-1. **Never touch real hardware in this milestone.** Do not open, enumerate,
-   read, write or probe `/dev/hidraw*`, `/dev/usb*`, `/sys/bus/usb`, usbhid,
-   WebHID, WebUSB, vendor control requests or any real mouse/keyboard/dock.
-   This includes "just testing", examples, tests and CI.
-2. **The default backend is always `DemoDevice`** (in-memory, deterministic).
-   Never add a default code path that opens hardware. A future real backend
-   must be behind a non-default Cargo feature **and** an explicit runtime flag
-   / user consent, starting read-only.
-3. **Never send risky commands** (firmware erase/write/reset, pairing, admin
-   mode, factory reset, config/DPI/lighting/macro writes) to real hardware from
-   agents, tests, scripts or CI. Firmware flashing is explicitly out of scope.
+1. **Agents must not touch real hardware.** During development/verification do
+   not run `rapoo devices`, `rapoo read`, or `rapoo-hub` without `--demo`; do
+   not open, enumerate, read, write or probe `/dev/hidraw*`, `/dev/usb*`,
+   `/sys/bus/usb`, usbhid, WebHID/WebUSB or any real mouse/keyboard/dock. The
+   user tests real hardware themselves later. Use `--demo` / `RAPOO_BACKEND=mock`
+   and mock CLI commands only.
+2. **Read-only by default at runtime.** The app may auto-detect and open the
+   first supported Rapoo device read-only at startup; if that fails it falls
+   back to `DemoDevice`. Enumeration must not open devices. Tests/CI must never
+   call `hidapi`/`enumerate`/`open`; use `ReplayTransport` or synthetic data.
+3. **Writes require explicit user action.** Never auto-apply settings while
+   dragging sliders or on startup. GUI writes happen only via Apply +
+   confirmation, after a JSON backup and with read-back verification. Never add
+   automatic writes, firmware flashing, factory reset, pairing or admin-mode
+   commands from agents, tests, scripts or CI. Firmware flashing is out of scope.
 4. **No runtime network access by default.** No telemetry, analytics, ads,
    cloud accounts, WeChat/QR login, auto-update or remote asset loading. The
    official site's `/apiAuth`, `/apiDriver`, `/apiAds`, cnzz and firmware
@@ -59,7 +65,7 @@ cargo test --workspace
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
-# CLI (mock only, no hardware)
+# CLI (mock commands; real-device commands are for the user to test)
 cargo run -p rapoo-cli -- --help
 cargo run -p rapoo-cli -- list
 cargo run -p rapoo-cli -- info
@@ -73,10 +79,14 @@ cargo run -p rapoo-cli -- assets status
 cargo run -p rapoo-cli --features assets-fetch -- assets fetch
 cargo run -p rapoo-cli --features assets-fetch -- assets fetch --model "VT9 MAX V2" --all-colors
 
-# Native UI
-cargo run -p rapoo-app
-cargo run -p rapoo-app -- --page device --tab dpi
-cargo run -p rapoo-app -- --page settings --theme dark
+# Native UI (always pass --demo during agent work)
+cargo run -p rapoo-app -- --demo
+cargo run -p rapoo-app -- --demo --page device --tab dpi
+cargo run -p rapoo-app -- --demo --page settings --theme dark
+
+# User-only real-device checks (do not run as an agent)
+# cargo run -p rapoo-cli -- devices     # enumerate, no open
+# cargo run -p rapoo-cli -- read        # open first supported device read-only
 ```
 
 Headless UI screenshot (developer check; never touches HID):
@@ -86,7 +96,7 @@ cargo build -p rapoo-app --features screenshot
 env -u WAYLAND_DISPLAY -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 \
   EFRAME_SCREENSHOT_TO=/tmp/rapoo-home.png \
   xvfb-run -a -s "-screen 0 1440x900x24" \
-  ./target/debug/rapoo-hub --page home
+  ./target/debug/rapoo-hub --demo --page device
 ```
 
 `EFRAME_SCREENSHOT_TO` requires the `screenshot` feature and the `glow`
@@ -101,7 +111,13 @@ Dependency direction is strict: `rapoo-cli` and `rapoo-app` depend on
   feature `0x08` register transport), `smp.rs` (chunked base64 + CRC-16/XMODEM),
   `cbor.rs` (ciborium helpers). Every frame/codec change needs unit tests.
 - `rapoo-core/src/transport/` — narrow synchronous `HidTransport` trait and
-  `ReplayTransport` for tests. The real hidraw backend does not exist yet.
+  `ReplayTransport` for tests.
+- `rapoo-core/src/protocol/registers.rs` + `operations.rs` — `VT_nrf54L`
+  profile register map, polling/DPI codecs, legacy request client, telemetry
+  parsing.
+- `rapoo-hidraw` — hidapi Linux-native backend, sysfs/udev enumeration,
+  read-only snapshot, explicit `apply_changes` with per-write read-back,
+  backups. Real hardware tests are forbidden; use replay tests only.
 - `rapoo-core/src/catalog.rs` + `data/catalog.json` — embedded metadata for 108
   manifests extracted from the official bundle (86 flagged global), including
   `assets_dir`, `colors`, `current_color` and `layout_image`. Do not add
@@ -151,13 +167,14 @@ See `docs/architecture.md` for the full picture.
 
 ## Testing and verification
 
-1. `cargo test --workspace` — must pass; no test may open real hardware.
-2. Add tests for every new protocol frame, CRC, validation rule or catalog
-   invariant. Use `ReplayTransport` for scripted exchanges.
-3. For UI changes: build with `--features screenshot`, capture affected pages
-   (light + dark where relevant) under Xvfb, inspect the PNG, then remove
-   temporary files. Check text overlap, clipping and consistency at the
-   1100×760 default and 900×620 minimum window sizes.
+1. `cargo test --workspace` — must pass; no test may call enumerate/open or
+   touch real hardware. Use `ReplayTransport` / synthetic sysfs data.
+2. Add tests for every new protocol frame, CRC, register codec, validation rule
+   or catalog invariant.
+3. For UI changes: build with `--features screenshot`, run with `--demo`, capture
+   affected pages (light + dark where relevant) under Xvfb, inspect the PNG,
+   then remove temporary files. Check text overlap, clipping and consistency at
+   the 1100×760 default and 900×620 minimum window sizes.
 4. `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets -- -D warnings`.
 5. Update docs (`docs/protocol.md`, `docs/ui-design.md`, `docs/roadmap.md`) when
    behavior, protocol understanding or UI structure changes.

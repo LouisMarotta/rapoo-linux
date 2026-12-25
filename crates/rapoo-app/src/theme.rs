@@ -42,6 +42,8 @@ pub struct Palette {
     pub faint: Color32,
     /// Accent fill.
     pub accent: Color32,
+    /// Accent hover fill.
+    pub accent_hover: Color32,
     /// Low-alpha accent wash.
     pub accent_soft: Color32,
     /// Text/icon color on top of accent.
@@ -68,6 +70,7 @@ impl Palette {
                 muted: rgb(0x5F, 0x6B, 0x7A),
                 faint: rgb(0x8A, 0x94, 0xA3),
                 accent: rgb(0x25, 0x63, 0xEB),
+                accent_hover: rgb(0x1D, 0x4E, 0xD8),
                 accent_soft: rgb(0xEA, 0xF1, 0xFF),
                 on_accent: Color32::WHITE,
                 good: rgb(0x12, 0x80, 0x5C),
@@ -84,6 +87,7 @@ impl Palette {
                 muted: rgb(0x9A, 0xA3, 0xAF),
                 faint: rgb(0x6B, 0x72, 0x80),
                 accent: rgb(0x4D, 0x8D, 0xFF),
+                accent_hover: rgb(0x6A, 0xA0, 0xFF),
                 accent_soft: rgba(77, 141, 255, 36),
                 on_accent: Color32::WHITE,
                 good: rgb(0x34, 0xC3, 0x8F),

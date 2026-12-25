@@ -21,6 +21,7 @@ USAGE:
     rapoo-hub [OPTIONS]
 
 OPTIONS:
+    --demo                   Force the in-memory demo device (no hardware access)
     --theme <light|dark>     Start with a specific appearance
     --page <device|settings>
     --tab <dpi|performance|buttons|lighting|firmware|device>
@@ -30,12 +31,20 @@ OPTIONS:
     -V, --version            Print version
 
 SAFETY:
-    This build only renders an in-memory demo device. It never opens
-    /dev/hidraw, never sends USB/HID reports and makes no network requests.
+    By default the app opens the first supported Rapoo device read-only.
+    Settings are written only after you press Apply and confirm; a backup is
+    saved first. Use --demo to force the in-memory demo device and avoid all
+    hardware access.
 ";
 
 fn main() -> ExitCode {
     let mut startup = Startup::default();
+    if std::env::var("RAPOO_BACKEND")
+        .map(|value| value.eq_ignore_ascii_case("mock"))
+        .unwrap_or(false)
+    {
+        startup.demo = true;
+    }
     let mut window_width = 1100.0_f32;
     let mut window_height = 760.0_f32;
     let mut args = std::env::args().skip(1);
@@ -49,6 +58,7 @@ fn main() -> ExitCode {
                 println!("rapoo-hub {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
+            "--demo" => startup.demo = true,
             "--theme" => match args.next().as_deref() {
                 Some("light") => startup.theme = Some(ThemeMode::Light),
                 Some("dark") => startup.theme = Some(ThemeMode::Dark),

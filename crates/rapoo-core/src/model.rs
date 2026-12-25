@@ -138,7 +138,7 @@ impl Default for PerformanceState {
             ripple_control: false,
             angle_snap: false,
             debounce_ms: 8,
-            sleep_minutes: 3,
+            sleep_minutes: 10,
         }
     }
 }

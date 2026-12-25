@@ -14,9 +14,12 @@ The native shell is a **device settings app**, not a dashboard or landing page.
   protocol details, Rust/egui/CLI references or safety matrices.
 - Keep the interface usable without images: cached official device pictures
   are shown when present, otherwise a simple icon placeholder.
-- A single muted `Demo mode` label in the top bar (with tooltip) and one line
-  in Settings communicate that hardware access is disabled; nothing else is
-  plastered across the UI.
+- The top bar shows `Connected` when a real device is open, or a muted
+  `Demo mode` label with a tooltip explaining why. Settings repeats the mode.
+- Real-device edits stay in a draft: an **Unsaved changes** bar with Apply /
+  Discard appears; Apply opens a confirmation dialog, saves a backup first and
+  writes only after confirmation. Buttons and Lighting show "not available"
+  for real devices until their codecs exist.
 
 ## Layout
 

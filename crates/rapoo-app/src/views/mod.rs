@@ -52,8 +52,8 @@ pub fn top_bar(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Act
             if widgets::icon_button(ui, p, theme_icon, "Toggle light/dark").clicked() {
                 actions.push(Action::ToggleTheme);
             }
-            ui.label(RichText::new("Demo mode").size(12.0).color(p.faint))
-                .on_hover_text("Hardware access is disabled in this build.");
+            ui.label(RichText::new(state.mode_label()).size(12.0).color(p.faint))
+                .on_hover_text(state.mode_tooltip());
         });
     });
     ui.add_space(4.0);

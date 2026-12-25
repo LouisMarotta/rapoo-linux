@@ -29,37 +29,32 @@ Acceptance: docs reviewed, catalog parses, no hardware/network access performed.
 Acceptance: `cargo test --workspace`, `clippy -D warnings`, screenshots at
 1100×760, subtle Demo mode label, no HID/network calls.
 
-## Phase 2 — Read-only `hidraw` backend (next, opt-in)
+## Phase 2 — Read-only `hidraw` backend ✅ (user verification pending)
 
-- New feature `hidraw` (non-default) + explicit `--backend hidraw` / UI consent.
-- Enumerate `/sys/class/hidraw` without opening; match catalog filters.
-- Implement `HidTransport` with hidraw; report-ID inclusion handling; timeouts
-  and request worker with serialized queue.
-- Read-only operations: GetInfo/version, battery (input report 0x07 + 0xaa
-  query where applicable), DPI stages, polling, debounce, sleep, sensor flags,
-  device identity, config names.
-- `ReplayTransport` fixtures from hex transcripts; no live device tests.
-- UI: real device cards, read-only badges, disconnect handling; mock remains
-  default.
-- Document udev rule installation as manual, reversible.
+- `rapoo-hidraw` crate using `hidapi` Linux-native backend; enumeration does
+  not open devices; matches catalog manifest filters.
+- Opens first supported `VT_nrf54L` mouse read-only at startup; falls back to
+  demo on failure/permission error.
+- Reads profile index, 7 DPI stages/active stage, polling rate, motion sync,
+  ripple/angle flags, debounce, sleep, firmware version, battery telemetry.
+- `rapoo devices` (no open) and `rapoo read` (read-only) CLI commands.
+- Replay-transport unit tests cover snapshot parsing and write verification.
+- Manual udev rule in `packaging/udev/70-rapoo-linux.rules`; never installed
+  automatically.
 
-Acceptance: with feature disabled, no HID crate compiled; with it enabled,
-tests use replay only; manual user-verified read-only session on one model
-(recorded in docs) without any write frames. **Requires explicit user consent.**
+Acceptance remaining: user-tested read-only session on their mouse.
 
-## Phase 3 — Validated settings writes
+## Phase 3 — Validated settings writes (partial)
 
-- Per-driver read-modify-write codecs, capability gating from manifests.
-- Automatic JSON backup before first change; restore command; diff preview;
-  confirmation; read-back verification; rollback on mismatch.
-- CLI write commands require `--allow-hardware-write` (and confirmation);
-  GUI uses explicit confirm dialogs.
-- Guard rails: refuse admin/pairing/factory-reset unless separately designed;
-  refuse writes when model/PID does not match manifest.
-- Tests: golden frames + replay round trips + error paths.
+- Implemented for `VT_nrf54L`: profile switch, DPI stage X/Y + active stage,
+  polling rate, motion sync, ripple/angle flags, debounce, sleep.
+- GUI edits a draft; Apply + confirmation required; JSON backup saved first;
+  every write verified by read-back; errors surface in the status line.
+- Not yet: buttons, lighting, macros, restore-from-backup CLI, background I/O
+  worker, rollback UI, non-`VT_nrf54L` drivers.
+- Tests: replay-transport write frame + read-back verification; no live tests.
 
-Acceptance: backups/restore tested, dry-run default, no unvalidated writes,
-safety docs updated.
+Acceptance remaining: user tests writes and backup/restore workflow.
 
 ## Phase 4 — Advanced configuration
 

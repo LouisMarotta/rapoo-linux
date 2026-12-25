@@ -39,7 +39,7 @@ pub fn show(ui: &mut Ui, state: &AppState, p: &Palette, actions: &mut Vec<Action
         ui.label(RichText::new("About").size(14.0).strong().color(p.text));
         ui.add_space(6.0);
         widgets::info_row(ui, p, "Version", env!("CARGO_PKG_VERSION"), false);
-        widgets::info_row(ui, p, "Mode", "Demo mode", false);
+        widgets::info_row(ui, p, "Mode", state.mode_label(), false);
         ui.add_space(6.0);
         ui.label(
             RichText::new("Unofficial community project. Not affiliated with Rapoo.")

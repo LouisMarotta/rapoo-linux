@@ -19,6 +19,7 @@ assets-fetch = ["dep:curl"]
 clap.workspace = true
 curl = { version = "0.4", optional = true }
 rapoo-core.workspace = true
+rapoo-hidraw.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

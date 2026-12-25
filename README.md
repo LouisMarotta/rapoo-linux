@@ -4,9 +4,12 @@ Unofficial, local-first Linux companion for Rapoo mice, keyboards and docks —
 a native Rust reimplementation inspired by the public **AHUB 2.0** web driver at
 [hub.rapoo.com](https://hub.rapoo.com).
 
-> **Milestone 0 — planning + basic UI.** This build only renders an in-memory
-> demo device. It never opens `/dev/hidraw`, never sends USB/HID reports, and
-> makes no network requests. See [docs/roadmap.md](docs/roadmap.md).
+> **Real-device support (read-only startup, explicit Apply).** On Linux the app
+> opens the first supported Rapoo `VT_nrf54L` mouse read-only and shows its
+> current settings. Nothing is written until you press **Apply** and confirm;
+> a JSON backup is saved first and every write is verified by read-back.
+> Use `--demo` to force the in-memory demo device. See
+> [docs/roadmap.md](docs/roadmap.md) and [docs/security.md](docs/security.md).
 
 ![Device settings](docs/assets/device-dpi-light.png)
 
@@ -59,12 +62,40 @@ cargo run -p rapoo-cli --features assets-fetch -- assets fetch
 
 The downloaded images are not stored in this repository.
 
+## Using a real mouse
+
+- Supported today: `VT_nrf54L` mice (most catalog models). Startup reads
+  profile, DPI, polling, motion sync, ripple/angle flags, debounce, sleep and
+  battery telemetry. Buttons and lighting are not written for real devices yet.
+- If the app shows **Demo mode** because of a permission error, install the
+  udev rule manually (never done automatically):
+
+  ```bash
+  sudo cp packaging/udev/70-rapoo-linux.rules /etc/udev/rules.d/
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+  # then unplug and replug the mouse
+  ```
+
+- Test later with read-only commands first:
+
+  ```bash
+  cargo run -p rapoo-cli -- devices   # enumerate (does not open)
+  cargo run -p rapoo-cli -- read      # read current state (no writes)
+  cargo run -p rapoo-app              # GUI; Apply opens a confirmation dialog
+  ```
+
+- Backups are written to `~/.local/share/rapoo-linux/backups/`.
+- Force demo mode with `cargo run -p rapoo-app -- --demo` or
+  `RAPOO_BACKEND=mock`.
+
 ## Safety
 
-- Default and only backend: `DemoDevice` (in-memory, `mocked: true`).
-- No hardware access, no firmware flashing, no cloud login, no ads, no
-  analytics, no auto-update. The only network-capable code is the optional
-  `assets-fetch` CLI feature invoked explicitly by the user.
+- Read-only startup; no settings are changed on the fly. Writes happen only
+  after Apply + confirmation, with backup and read-back verification.
+- No firmware flashing, factory reset, pairing or admin commands.
+- No cloud login, no ads, no analytics, no auto-update. The only
+  network-capable code is the optional `assets-fetch` CLI feature invoked
+  explicitly by the user.
 - Workspace crates forbid `unsafe`.
 - A future `hidraw` backend must be opt-in, read-only first, feature-gated and
   covered by replay fixtures before any write support is considered.

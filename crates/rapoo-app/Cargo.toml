@@ -16,6 +16,7 @@ eframe.workspace = true
 egui-phosphor.workspace = true
 png = "0.18"
 rapoo-core.workspace = true
+rapoo-hidraw.workspace = true
 
 [features]
 # Enables eframe's built-in `EFRAME_SCREENSHOT_TO=...png` developer hook.

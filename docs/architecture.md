@@ -28,6 +28,7 @@ rapoo-linux/
 │   │       ├── model.rs      DeviceSnapshot, settings structs
 │   │       ├── demo.rs       DemoDevice + validation
 │   │       └── error.rs      Error/Result
+│   ├── rapoo-hidraw/         Linux hidapi/hidraw backend + session logic
 │   ├── rapoo-cli/            `rapoo` binary (clap + shell REPL)
 │   └── rapoo-app/            `rapoo-hub` binary (egui/eframe)
 │       └── src/
@@ -40,8 +41,9 @@ rapoo-linux/
 └── .github/workflows/ci.yml  fmt + clippy + test + build (no hardware)
 ```
 
-Dependency direction: `rapoo-cli` → `rapoo-core`, `rapoo-app` → `rapoo-core`.
-`rapoo-core` has no workspace dependencies and no `std::fs`/network usage.
+Dependency direction: `rapoo-cli` and `rapoo-app` depend on `rapoo-core` and
+`rapoo-hidraw`; `rapoo-hidraw` depends on `rapoo-core`. `rapoo-core` has no
+workspace dependencies and no OS/network usage.
 
 ## 3. Core design
 
@@ -73,7 +75,11 @@ pub trait HidTransport {
 ```
 
 `ReplayTransport` queues feature/input replies and records output/feature
-writes for tests. The real backend is deliberately absent in milestone 0.
+writes for tests. The real backend lives in `rapoo-hidraw`:
+`HidrawTransport` wraps `hidapi` (Linux-native backend) and `DeviceSession`
+implements register reads, telemetry, and explicit `apply_changes` with
+per-write read-back. Only `VT_nrf54L` mice are opened for configuration; other
+drivers are listed but not written.
 
 ### Device catalog
 
@@ -151,27 +157,27 @@ and makes it easy to move actions onto a worker thread later.
   "abort"`, `strip = true`.
 - Workspace `unsafe_code = "forbid"`; `unwrap_used`/`expect_used` are warnings.
 
-## 6. Future hardware backend (not implemented)
+## 6. Hardware backend
 
-Planned design, to be built only in a later phase and only with explicit user
-consent:
+Implemented for `VT_nrf54L` mice with safety rails:
 
-1. New crate `rapoo-hidraw` (or a module gated by non-default feature
-   `hidraw`) implementing `HidTransport` using the kernel hidraw API (pure-Rust
-   `hidraw` crate or direct ioctls; evaluate both).
-2. Enumeration reads `/sys/class/hidraw/*/device/uevent` for VID/PID and matches
-   `Catalog` filters (`usage_page`, `usage`). No device is opened during scan.
-3. Read-only mode first: open with read/write only when the user requests a
-   write; support `HIDIOCGFEATURE`/`HIDIOCSFEATURE`/`HIDIOCGINPUT` and handle
-   report-ID inclusion differences.
-4. Serialized request worker with the observed timeouts/retries; cancellable
-   from the UI; no blocking on the render thread.
-5. udev rules installed only on explicit user action; never run as root.
-6. Write operations require: capability check from manifest, model identity
-   verification, automatic backup, dry-run diff preview, explicit confirmation,
-   read-back verification, and rollback.
-7. Firmware flashing stays out of scope until the above is mature and the user
-   explicitly asks for it.
+1. `rapoo-hidraw` uses `hidapi` with the pure-Rust Linux-native backend.
+   Enumeration reads udev/sysfs metadata only and never opens devices.
+2. `open_first_supported()` opens the first `VT_nrf54L` device whose manifest
+   default filter matches the collection; startup reads only registers and
+   briefly polls input report `0x07` for telemetry.
+3. `apply_changes()` compares applied vs draft snapshots and writes only
+   supported changed registers (profile switch, DPI stages/active, polling,
+   motion sync, ripple/angle flags, debounce, sleep). Every write is read back
+   and compared.
+4. The GUI edits a draft snapshot; nothing is written until Apply +
+   confirmation. A JSON backup is saved before writing.
+5. Buttons, lighting, firmware, factory reset and pairing are not written for
+   real devices yet. Non-`VT_nrf54L` drivers are listed but not configured.
+6. udev rules are provided under `packaging/udev/` for manual installation; the
+   app never installs them or runs as root.
+7. Remaining work: background I/O worker (current reads/writes are synchronous
+   with short timeouts), more drivers, button/lighting codecs, rollback UI.
 
 ## 7. Testing strategy
 
