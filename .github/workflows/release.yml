@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux-x86_64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test (replay/mock only, no hardware)
+        run: cargo test --workspace --locked
+
+      - name: Build release binaries
+        run: cargo build --release --workspace --locked
+
+      - name: Package release tarball
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(grep -m1 '^version = ' Cargo.toml | cut -d '"' -f2)-dev.${GITHUB_SHA::7}"
+          fi
+          NAME="rapoo-linux-${VERSION}-linux-x86_64"
+          mkdir -p "dist/${NAME}/bin" "dist/${NAME}/packaging/udev" "dist/${NAME}/packaging/systemd"
+          cp target/release/rapoo target/release/rapoo-hub target/release/rapoo-battery "dist/${NAME}/bin/"
+          cp packaging/udev/70-rapoo-linux.rules packaging/udev/60-rapoo-battery.rules "dist/${NAME}/packaging/udev/"
+          cp packaging/systemd/rapoo-battery.service "dist/${NAME}/packaging/systemd/"
+          cp README.md NOTICE LICENSE "dist/${NAME}/"
+          tar -C dist -czf "dist/${NAME}.tar.gz" "${NAME}"
+          (cd dist && sha256sum "${NAME}.tar.gz" > "${NAME}.tar.gz.sha256")
+          echo "ARTIFACT_TAR=dist/${NAME}.tar.gz" >> "$GITHUB_ENV"
+          echo "ARTIFACT_SHA=dist/${NAME}.tar.gz.sha256" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapoo-linux-linux-x86_64
+          path: |
+            ${{ env.ARTIFACT_TAR }}
+            ${{ env.ARTIFACT_SHA }}
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.ARTIFACT_TAR }}
+            ${{ env.ARTIFACT_SHA }}
+          generate_release_notes: true

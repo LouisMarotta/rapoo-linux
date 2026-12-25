@@ -129,6 +129,22 @@ The daemon only reads report `0x07`; it never changes mouse settings.
 - A future `hidraw` backend must be opt-in, read-only first, feature-gated and
   covered by replay fixtures before any write support is considered.
 
+## Release artifacts
+
+Tagging a release (`git tag v0.1.0 && git push --tags`) or running the
+`Release` workflow manually builds and uploads:
+
+- `rapoo-linux-<version>-linux-x86_64.tar.gz`
+- the corresponding `.sha256`
+
+The archive contains `bin/rapoo`, `bin/rapoo-hub`, `bin/rapoo-battery`, the
+udev/systemd files under `packaging/`, and the README/NOTICE/LICENSE.
+
+Flatpak feasibility and limitations are documented in
+[docs/flatpak.md](docs/flatpak.md): the GUI can be packaged only with
+`--device=all` for hidraw (not Flathub-friendly), and `rapoo-battery` must stay
+a host service.
+
 ## Status
 
 - [x] Reverse-engineer the public AHUB 2.0 bundle (see

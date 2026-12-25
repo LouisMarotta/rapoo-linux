@@ -15,7 +15,8 @@ Reading order for contributors and coding agents:
    hidraw/udev and firmware risks.
 7. [roadmap.md](roadmap.md) — phased plan with acceptance criteria.
 8. [adr/](adr/) — architecture decision records.
-9. [references/README.md](references/README.md) — external sources, prior art and
+9. [flatpak.md](flatpak.md) — Flatpak feasibility and constraints.
+10. [references/README.md](references/README.md) — external sources, prior art and
    snapshot hashes.
 
 Screenshots of the current native shell live in [assets/](assets/).

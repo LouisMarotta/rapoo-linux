@@ -209,6 +209,8 @@ See `docs/architecture.md` for the full picture.
 - `docs/security.md` — threat model, safety rails, future udev/hidraw rules.
 - `docs/roadmap.md` — phased plan with acceptance criteria.
 - `docs/adr/` — architecture decision records.
+- `docs/flatpak.md` — Flatpak feasibility (`--device=all` for hidraw; host
+  helper cannot be bundled).
 - `docs/references/README.md` — external sources and snapshot hashes.
 - `docs/assets/` — screenshots of the native shell.
 
